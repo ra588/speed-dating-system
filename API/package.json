@@ -1,0 +1,11 @@
+{
+  "name": "speed-dating-api",
+  "version": "1.0.0",
+  "description": "API for dt198g",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "",
+  "license": "ISC"
+}
