@@ -1,0 +1,74 @@
+import { Router } from 'express';
+import eventSchema from '../modules/Event';
+const router = Router();
+
+router.route("").get((req, res) => {
+    eventSchema.find(function(err, event) {
+        if (err) {
+            res.send(err);
+        }
+        res.json(event)
+    })
+})
+
+router.route("/:id").get((req, res) => {
+    eventSchema.findById(function(err, event) {
+        if (err) {
+            res.send(err);
+        }
+        res.json(event);
+    });
+})
+
+router.route("/:id").post(function(req, res) {
+    var newEvent = new eventSchema();
+    var data = req.body;
+
+    eventSchema.findById( function(err, event) {
+        if (err) {
+            res.send(err);
+        }
+        if (event === null) {
+            newEvent.Location = data.Location;
+            newEvent.Map = data.Map;
+            newEvent.Date = data.Date;
+            newEvent.Participants = data.Participants;
+            newEvent.Meetings = data.Meetings;
+
+            newEvent.save(function (err) {
+                if (err) {
+                    res.send(err);
+                }
+            })
+            res.json(newEvent);
+        } else {
+            res.send({"message" : "event id already exists"})
+        }
+    })
+})
+
+router.route("/:id").put(function(req, res) {
+    const data = req.body;
+
+    eventSchema.findByIdAndUpdate({
+        $set: { Location: data.Location},
+        $set: { Map: data.Map},
+        $set: { Date: data.Date},
+        $set: { Participants: data.Participants},
+        $set: { Meetings: data.Meetings}
+    }, function(err, event) {
+        if (err) {
+            res.send({"error" : "event not found"});
+        }
+        res.json(event);
+    });
+})
+
+router.route("/:id").delete(function(req, res) {
+    eventSchema.findByIdAndDelete(function(err, event) {
+        if (err) {
+            res.send(err);
+        }
+        res.json({"message" : "event deleted"})
+    })
+})

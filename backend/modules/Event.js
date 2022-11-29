@@ -1,12 +1,12 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 var eventSchema = new Schema({
     Location: {type: String, required: true},
     Map: Image,
     Date: Date,
-    Participants: [{type: mongoose.Schema.Types.ObjectId, ref: 'Profile' ,  required: true}],
-    Meetings: [{type: mongoose.Schema.Types.ObjectId, ref: 'Meeting', required: true}]
+    Participants: [{type: _Schema.Types.ObjectId, ref: 'Profile'}],
+    Meetings: [{type: _Schema.Types.ObjectId, ref: 'Meeting'}]
 })
 
-module.exports = mongoose.model('Event', eventSchema)
+export default model('Event', eventSchema)

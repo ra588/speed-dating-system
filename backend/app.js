@@ -30,3 +30,13 @@ const port = process.env.PORT || 3000;
 app.listen(port, function() {
   console.log(`Server is running on port ${port}`);
 });
+
+const Profile = require("./routes/Profile");
+const Event = require("./routes/Event");
+const Meeting = require("./routes/Meeting");
+const DateResults = require("./routes/Date-results");
+
+app.use('/database/profile', Profile);
+app.use('/database/event', Event);
+app.use('/database/meeting', Meeting);
+app.use('/database/dateResults', DateResults);
