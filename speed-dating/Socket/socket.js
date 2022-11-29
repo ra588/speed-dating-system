@@ -1,4 +1,3 @@
-import { Worker } from 'node:worker_threads';
 import { WebSocket } from 'ws';
 console.log(__filename)
 
@@ -8,16 +7,9 @@ console.log(__filename)
   * @param address is the address for the socket to listen on
   * @return a WebSocket-object living in a worker-thread
   */
-export function getSocket(port, address, document) {
+export function getSocket(port, address) {
   console.log("STARTER");
-  const worker = new Worker(__filename, {
-    workerData: message(port, address, document)
-  });
-  worker.on('error', reject);
-  worker.on('exit', (code) => {
-    if (code !== 0)
-      reject(new Error('Worker stopped with exit code ${code}'));
-  });
+  message(port, address);
 }
 
 /**
@@ -26,7 +18,7 @@ export function getSocket(port, address, document) {
   * @param address is the address for the websocket to listen in on
   * @return a WebSocket-object
   */
-function message(socket, address, document) {
+function message(socket, address) {
   const client = new WebSocket(`wss://${address}:${socket}`);
 
   const textArea = null;
