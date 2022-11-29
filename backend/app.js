@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 // Mongo database url
-const url = "mongodb+srv://miunStudentAnton:Speed69Dating@dt190g.lpdi2.mongodb.net/Speed-Dating"
+const url = "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.net/Speed-Dating"
 
 // Mongo database connection
 mongoose.connect(url, { useNewUrlParser: true });
@@ -30,4 +30,3 @@ const port = process.env.PORT || 3000;
 app.listen(port, function() {
   console.log(`Server is running on port ${port}`);
 });
-
