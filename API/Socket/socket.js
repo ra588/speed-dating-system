@@ -4,6 +4,11 @@ import { Worker } from 'node:worker_threads';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+  * SocketHandler that handles listening to a socket
+  * Internally uses reactive programming to handle the passing information
+  * @author Sven Englsperger Raswill
+  */
 class SocketHandler {
   #port;
   #connections;
@@ -27,6 +32,9 @@ class SocketHandler {
       .subscribe(e => this.#listenToSocket(e))
   }
 
+  /**
+    * Method to start the socket, to add any new listeners
+    */
   connect() {
     this.#server.on('connection', (socket) => {
       console.log('------')
@@ -35,11 +43,19 @@ class SocketHandler {
     })
   }
 
+  /**
+    * Method to close the Socket
+    */
   close() {
-    this.#server.complete();
     this.#connections.complete();
+    this.#stream.complete();
+    this.#server.close();
   }
 
+  /**
+    * Methd to listen for any connections
+    * @param socket is the socket to add to the internal Subject
+    */
   #listenToSocket(socket) {
     new Observable(em => {
       socket.on('message', msg => {
@@ -56,8 +72,8 @@ class SocketHandler {
 
 export function getSocket(port) {
   const __filename = basename(fileURLToPath(import.meta.url));
-  console.log(__filename);
-  console.log(port)
+  // console.log(__filename);
+  // console.log(port)
   const worker = new SocketHandler(port);
   // const worker = new Worker(__filename, new SocketHandler(port).connect());
   // worker.on('message', resolve);
