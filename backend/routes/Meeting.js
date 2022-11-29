@@ -1,7 +1,8 @@
-import { Router } from 'express';
-import meetingSchema from '../modules/Meeting';
-const router = Router();
+const express = require('express');
+const meetingSchema = require('../modules/Meeting')
+const router = express.Router();
 
+// Fetches all meetings
 router.route("").get((req, res) => {
     meetingSchema.find(function(err, meeting) {
         if (err) {
@@ -11,6 +12,7 @@ router.route("").get((req, res) => {
     })
 })
 
+// Fetches specified meeting from specified id
 router.route("/:id").get((req, res) => {
     meetingSchema.findById(function(err, meeting) {
         if (err) {
@@ -20,7 +22,8 @@ router.route("/:id").get((req, res) => {
     });
 })
 
-router.route("/:id").post(function(req, res) {
+// Creates a new meeting
+router.route("").post(function(req, res) {
     var newMeeting = new meetingSchema();
     var data = req.body;
 
@@ -47,6 +50,7 @@ router.route("/:id").post(function(req, res) {
     })
 })
 
+// Updates existing meeting with specified id
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
@@ -64,6 +68,7 @@ router.route("/:id").put(function(req, res) {
     });
 })
 
+// Deletes meeting with specified id
 router.route("/:id").delete(function(req, res) {
     meetingSchema.findByIdAndDelete(function(err, meeting) {
         if (err) {
@@ -72,3 +77,5 @@ router.route("/:id").delete(function(req, res) {
         res.json({"message" : "meeting deleted"})
     })
 })
+
+module.exports = router;

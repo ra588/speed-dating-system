@@ -1,14 +1,14 @@
-import { Schema as _Schema, model } from 'mongoose';
-const Schema = _Schema;
+const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
 
 var profileSchema = new Schema({
     Name: {type: String, required: true},
     Organizer: {type: Boolean, required: true},
-    Picture: Image,
+    Picture: String,
     PhoneNumber: Number,
     Description: String,
     Interests: [String],
-    Events: [ {type: _Schema.Types.ObjectId, ref: 'Event'}]
+    Events: [{type: mongoose.Schema.Types.ObjectId, ref: 'Event'}]
 })
 
-export default model('Profile', profileSchema)
+module.exports = mongoose.model('Profile', profileSchema);

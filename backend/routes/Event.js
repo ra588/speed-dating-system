@@ -1,7 +1,8 @@
-import { Router } from 'express';
-import eventSchema from '../modules/Event';
-const router = Router();
+const express = require('express');
+const eventSchema = require('../modules/Event')
+const router = express.Router();
 
+// Fetches all events
 router.route("").get((req, res) => {
     eventSchema.find(function(err, event) {
         if (err) {
@@ -11,6 +12,7 @@ router.route("").get((req, res) => {
     })
 })
 
+// Fetches route with specified id
 router.route("/:id").get((req, res) => {
     eventSchema.findById(function(err, event) {
         if (err) {
@@ -20,7 +22,8 @@ router.route("/:id").get((req, res) => {
     });
 })
 
-router.route("/:id").post(function(req, res) {
+// Creates a new event
+router.route("").post(function(req, res) {
     var newEvent = new eventSchema();
     var data = req.body;
 
@@ -47,6 +50,7 @@ router.route("/:id").post(function(req, res) {
     })
 })
 
+// Updates a existing event
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
@@ -64,6 +68,7 @@ router.route("/:id").put(function(req, res) {
     });
 })
 
+// Deletes a existing event
 router.route("/:id").delete(function(req, res) {
     eventSchema.findByIdAndDelete(function(err, event) {
         if (err) {
@@ -72,3 +77,5 @@ router.route("/:id").delete(function(req, res) {
         res.json({"message" : "event deleted"})
     })
 })
+
+module.exports = router;

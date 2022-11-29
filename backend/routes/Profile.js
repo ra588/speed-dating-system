@@ -1,7 +1,8 @@
-import { Router } from 'express';
-import profileSchema from '../modules/Profile';
-const router = Router();
+const express = require('express');
+const profileSchema = require('../modules/Profile')
+const router = express.Router();
 
+// Fetches all profiles
 router.route("").get((req, res) => {
     profileSchema.find(function(err, profile) {
         if (err) {
@@ -11,6 +12,7 @@ router.route("").get((req, res) => {
     })
 })
 
+// Fetches profile with specified id
 router.route("/:id").get((req, res) => {
     profileSchema.findById(function(err, profile) {
         if (err) {
@@ -20,7 +22,8 @@ router.route("/:id").get((req, res) => {
     });
 })
 
-router.route("/:id").post(function(req, res) {
+// Creates a new profile
+router.route("").post(function(req, res) {
     var newProfile = new profileSchema();
     var data = req.body;
 
@@ -49,6 +52,7 @@ router.route("/:id").post(function(req, res) {
     })
 })
 
+// Updates profile of specified profile
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
@@ -68,6 +72,7 @@ router.route("/:id").put(function(req, res) {
     });
 })
 
+// Deletes specified profile
 router.route("/:id").delete(function(req, res) {
     profileSchema.findByIdAndDelete(function(err, profile) {
         if (err) {
@@ -76,3 +81,5 @@ router.route("/:id").delete(function(req, res) {
         res.json({"message" : "Profile deleted"})
     })
 })
+
+module.exports = router;

@@ -1,7 +1,8 @@
-import { Router } from 'express';
-import resultsSchema from '../modules/Date-results';
-const router = Router();
+const express = require('express');
+const resultsSchema = require('../modules/Date-results')
+const router = express.Router();
 
+// Fetches all Date-results
 router.route("").get((req, res) => {
     resultsSchema.find(function(err, results) {
         if (err) {
@@ -11,6 +12,7 @@ router.route("").get((req, res) => {
     })
 })
 
+// Fetches Date-results for user with specified id
 router.route("/:id").get((req, res) => {
     resultsSchema.findById(function(err, results) {
         if (err) {
@@ -20,7 +22,8 @@ router.route("/:id").get((req, res) => {
     });
 })
 
-router.route("/:id").post(function(req, res) {
+// Creates a data-result
+router.route("").post(function(req, res) {
     var newResults = new resultsSchema();
     var data = req.body;
 
@@ -46,6 +49,7 @@ router.route("/:id").post(function(req, res) {
     })
 })
 
+// Updates information for user with specified id
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
@@ -63,6 +67,7 @@ router.route("/:id").put(function(req, res) {
     });
 })
 
+// Deletes user with specified id
 router.route("/:id").delete(function(req, res) {
     resultsSchema.findByIdAndDelete(function(err, results) {
         if (err) {
@@ -71,3 +76,5 @@ router.route("/:id").delete(function(req, res) {
         res.json({"message" : "results deleted"})
     })
 })
+
+module.exports = router;
