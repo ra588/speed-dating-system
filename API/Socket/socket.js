@@ -1,7 +1,6 @@
 import { WebSocketServer } from 'ws';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, map } from 'rxjs';
 import { Worker } from 'node:worker_threads';
-import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
@@ -37,7 +36,7 @@ class SocketHandler {
     */
   connect() {
     this.#server.on('connection', (socket) => {
-      console.log('------')
+      // console.log(socket)
       new Observable(e => e.next(socket))
         .subscribe(this.#connections);
     })
@@ -59,28 +58,26 @@ class SocketHandler {
   #listenToSocket(socket) {
     new Observable(em => {
       socket.on('message', msg => {
-        var msg = JSON.parse(msg);
-        em.next(msg)
+        var new_msg = JSON.parse(msg);
+        em.next(new_msg)
       })
     })
       .subscribe(e => this.#stream.next(e))
 
     this.#stream
+      // .pipe(map(e => { console.log(e); return e; }))
       .subscribe(event => socket.send(JSON.stringify(event)));
+      // .subscribe(event => socket.send(event));
   }
 }
 
 export function getSocket(port) {
-  const __filename = basename(fileURLToPath(import.meta.url));
-  // console.log(__filename);
-  // console.log(port)
-  const worker = new SocketHandler(port);
-  // const worker = new Worker(__filename, new SocketHandler(port).connect());
-  // worker.on('message', resolve);
-  // worker.on('error', reject);
-  // worker.on('exit', (code) => {
-  //   if (code !== 0)
-  //     reject(new Error(`Worker stopped with exit code ${code}`));
-  // });
+  // const worker = new SocketHandler(port);
+  const __filename = fileURLToPath(import.meta.url);
+  const socket = new SocketHandler(port);
+  const worker = new Worker(__filename, socket.connect());
+  worker.on('exit', (code) => {
+    socket.close();
+  });
   return worker;
 }
