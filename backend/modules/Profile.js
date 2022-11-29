@@ -1,7 +1,6 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-
 var profileSchema = new Schema({
     Name: {type: String, required: true},
     Organizer: {type: Boolean, required: true},
