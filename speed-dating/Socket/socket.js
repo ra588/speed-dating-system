@@ -1,5 +1,4 @@
 import { WebSocket } from 'ws';
-console.log(__filename)
 
 /**
   * Function to get and start a socket on

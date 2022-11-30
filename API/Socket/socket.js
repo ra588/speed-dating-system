@@ -2,6 +2,7 @@ import { WebSocketServer } from 'ws';
 import { Observable, Subject, map } from 'rxjs';
 import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
+import { exit } from 'node:process';
 
 /**
   * SocketHandler that handles listening to a socket
@@ -46,8 +47,8 @@ class SocketHandler {
     * Method to close the Socket
     */
   close() {
-    this.#connections.complete();
-    this.#stream.complete();
+    this.#connections.unsubscribe();
+    this.#stream.unsubscribe();
     this.#server.close();
   }
 
@@ -67,7 +68,7 @@ class SocketHandler {
     this.#stream
       // .pipe(map(e => { console.log(e); return e; }))
       .subscribe(event => socket.send(JSON.stringify(event)));
-      // .subscribe(event => socket.send(event));
+    // .subscribe(event => socket.send(event));
   }
 }
 
