@@ -2,7 +2,6 @@ import { WebSocketServer } from 'ws';
 import { Observable, Subject, map } from 'rxjs';
 import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
-import { exit } from 'node:process';
 
 /**
   * SocketHandler that handles listening to a socket
@@ -45,6 +44,7 @@ class SocketHandler {
 
   /**
     * Method to close the Socket
+    * shuts down everything internally as well
     */
   close() {
     this.#connections.complete();
@@ -66,12 +66,16 @@ class SocketHandler {
       .subscribe(e => this.#stream.next(e))
 
     this.#stream
-      // .pipe(map(e => { console.log(e); return e; }))
       .subscribe(event => socket.send(JSON.stringify(event)));
-    // .subscribe(event => socket.send(event));
   }
 }
 
+/**
+ * Function to get a workerThread with a socket
+ * @param port is the given port to run the socket on
+ * @return a workerThread with the socket in it
+ *        close the socket with .terminate() and it will close the internal socket as well
+ */
 export function getSocket(port) {
   // const worker = new SocketHandler(port);
   const __filename = fileURLToPath(import.meta.url);

@@ -4,10 +4,15 @@ import { getSocket } from '../Socket/socket.js';
 import { WebSocket } from 'ws';
 
 const socket_port = 12345;
-// var message = { message: "Hello" };
 const socket = getSocket(socket_port);
 var num = 0;
 
+/**
+ * Method to get a WebSocket
+ * Tries to close the socket after getting a message
+ * @param message is the message to send
+ * @param testFunc is the function to run when testing
+ */
 function getWSocket(message, testFunc) {
   num++;
   const wsSocket = new WebSocket(`ws://localhost:${socket_port}`);
