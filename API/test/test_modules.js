@@ -88,8 +88,6 @@ var eventB = new eventSchema();
 
 
 profileA.Events = [eventA];
-console.log(meetingA.User1Results);
-console.log(resultA);
 
 
 test('test phone number', (t) => {
