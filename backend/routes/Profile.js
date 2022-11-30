@@ -58,6 +58,7 @@ router.route("/:id").put(function(req, res) {
 
     profileSchema.findByIdAndUpdate({
         $set: { Name: data.Name},
+        $set: { Password: data.Password},
         $set: { Organizer: data.Organizer},
         $set: { Picture: data.Picture},
         $set: { PhoneNumber: data.PhoneNumber},
