@@ -4,8 +4,13 @@
   "description": "API for dt198g",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "start": "node index.js",
+    "test": "node --test",
+    "testModules": "node test/test_modules.js"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^6.7.4"
+  }
 }
