@@ -1,60 +1,50 @@
+import { Observer, Subject } from 'rxjs';
 import { WebSocket } from 'ws';
+import { Message } from './Message';
 
 /**
-  * Function to get and start a socket on
-  * @param port is the port to start the socket on
-  * @param address is the address for the socket to listen on
-  * @return a WebSocket-object living in a worker-thread
-  */
-export function getSocket(port: Number, address: String) {
-  console.log("STARTER");
-  message(port, address);
-}
+ * Class that handles the connection to a given socket
+ * @author Sven Englsperger Raswill
+ */
+export class Socket {
+  private client: WebSocket;
+  private messageObservable: Subject<Message> = new Subject();
 
-/**
-  * Function to get a websocket
-  * @param socket is the socket to start the websocket on
-  * @param address is the address for the websocket to listen in on
-  * @return a WebSocket-object
-  */
-function message(socket: Number, address: String) {
-  const client = new WebSocket(`wss://${address}:${socket}`);
+  /**
+   * Constructor for the class
+   * @param socket is the socket-number to use
+   * @param listener is the listener that will listen to the incoming messages from the socket
+   *        All messages come as {@link Message} objects
+   */
+  constructor(socket: Number, address: String, listener: Observer<Message>) {
 
-  const textArea = document.getElementById('textarea');
+    this.client = new WebSocket(`wss://${address}:${socket}`);
 
-  client.onmessage = msg => {
-    const newMessage = document.createElement('tr');
-    const user = document.createElement('td');
-    const message = document.createElement('td');
-    var msg = JSON.parse(msg.data);
-    message.innerText = msg.data;
-    user.innerText = msg.user;
+    this.client.onmessage = (msg) => {
+      const gotten_message: Message = JSON.parse(msg.data.toString());
+      this.messageObservable.next(gotten_message);
+    };
 
-    newMessage.appendChild(user);
-    newMessage.appendChild(message);
+    // Wait for the client to connect using async/await
+    this.client.onopen = () => {
+      this.messageObservable.subscribe(listener);
+    }
 
-    textArea.appendChild(newMessage);
-  };
-
-  // Wait for the client to connect using async/await
-  client.onopen = () => {
-    const printer = document.getElementById('text');
-    printer.disabled = false;
-    document.getElementById('submit').addEventListener('click', () => {
-      const content = {
-        user: "name",
-        data: printer.value
+    this.client.onclose = (_) => {
+      const userAgent = navigator.userAgent.toLowerCase();
+      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iphone") > -1;
+      if (phone) {
+        setTimeout(connect, 500);
       }
-      client.send(JSON.stringify(content));
-      printer.value = "";
-    })
+    }
   }
 
-  client.onclose = (msg) => {
-    const userAgent = navigator.userAgent.toLowerCase();
-    const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iphone") > -1;
-    if (phone) {
-      setTimeout(connect, 500);
-    }
+  /**
+    * Function to send a message
+    * @param content is the content to send
+    * @return a WebSocket-object
+    */
+  public sendMessage(content: Message) {
+    this.client.send(JSON.stringify(content))
   }
 }
