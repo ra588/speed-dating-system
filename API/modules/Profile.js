@@ -1,5 +1,5 @@
-const mongoose = require('mongoose');
-const Schema = mongoose.Schema;
+import { Schema as _Schema, model } from 'mongoose';
+const Schema = _Schema;
 
 var profileSchema = new Schema({
     Name: {type: String, required: true},
@@ -9,7 +9,7 @@ var profileSchema = new Schema({
     PhoneNumber: Number,
     Description: String,
     Interests: [String],
-    Events: [{type: mongoose.Schema.Types.ObjectId, ref: 'Event'}]
+    Events: [{type: _Schema.Types.ObjectId, ref: 'Event'}]
 })
 
-module.exports = mongoose.model('Profile', profileSchema);
+export default model('Profile', profileSchema);
