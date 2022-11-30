@@ -47,8 +47,8 @@ class SocketHandler {
     * Method to close the Socket
     */
   close() {
-    this.#connections.unsubscribe();
-    this.#stream.unsubscribe();
+    this.#connections.complete();
+    this.#stream.complete();
     this.#server.close();
   }
 
@@ -78,7 +78,8 @@ export function getSocket(port) {
   const socket = new SocketHandler(port);
   const worker = new Worker(__filename, socket.connect());
   worker.on('exit', (code) => {
-    socket.close();
+    if(code === 0)
+      socket.close();
   });
   return worker;
 }
