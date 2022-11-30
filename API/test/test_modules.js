@@ -1,11 +1,11 @@
 import  assert  from 'node:assert';
 import { test } from 'node:test';
-import { connect, disconnect } from 'mongoose';
 import profileSchema from '../modules/Profile.js';
 import meetingSchema from '../modules/Meeting.js';
 import eventSchema from '../modules/Event.js';
 import resultSchema from '../modules/Date-results.js';
 
+// profiles
 var profileA = new profileSchema();
     profileA.Name = "anton";
     profileA.Password = "partyIntheHouse";
@@ -13,7 +13,7 @@ var profileA = new profileSchema();
     profileA.Picture  = "img.jpg";
     profileA.PhoneNumber = 694208008;
     profileA.Description = "Det var bara ett helvete med det här";
-    profileA.Interests = ["dator", "film", "ost"];
+    profileA.Interests = ["dator", "moln", "ost"];
     profileA.Events = [];
 
 var profileB = new profileSchema();
@@ -23,9 +23,54 @@ var profileB = new profileSchema();
     profileB.Picture  = "img.jpg";
     profileB.PhoneNumber = 694208008;
     profileB.Description = "Det var bara ett helvete med det här";
-    profileB.Interests = ["flyga", "film", "ost"];
+    profileB.Interests = ["flyga", "film", "vandra"];
     profileB.Events = [];
 
+var profileC = new profileSchema();
+    profileC.Name = "alexander";
+    profileC.Password = "codingIslife";
+    profileC.Organizer = false;
+    profileC.Picture  = "img.jpg";
+    profileC.PhoneNumber = 555222111;
+    profileC.Description = "hej alla fyllon";
+    profileC.Interests = ["x", "vatten", "kyl"];
+    profileC.Events = [];
+
+// results
+var resultA = new resultSchema();
+    resultA.User = profileA;
+    resultA.ShareDetails = true;
+    resultA.Disinterests = ["vatten", "vandra"];
+    resultA.Description = "Ja det här va ju kul";
+
+var resultB = new resultSchema();
+    resultB.User = profileB;
+    resultB.ShareDetails = false;
+    resultB.Disinterests = ["x"];
+    resultB.Description = "a b c d e f g";
+
+var resultC = new resultSchema();
+    resultC.User = profileC;
+    resultC.ShareDetails = false;
+    resultC.Disinterests = ["film"];
+    resultC.Description = "många tester här";
+
+// meetings
+var meetingA = new meetingSchema();
+    meetingA.User1 = profileA;
+    meetingA.User2 = profileB;
+    meetingA.Table = 3;
+    meetingA.User1Results = resultA;
+    meetingA.User2Results = resultB;
+
+var meetingB = new meetingSchema();
+    meetingB.User1 = profileC;
+    meetingB.User2 = profileB;
+    meetingB.Table = 2;
+    meetingB.User1Results = resultC;
+    meetingB.User2Results = resultB;
+    
+// events
 var eventA = new eventSchema();
     eventA.Location = "rymden";
     eventA.Map = "mapImg";
@@ -40,15 +85,12 @@ var eventB = new eventSchema();
     eventB.Participants = [profileB, profileA];
     eventB.Meetings = [meetingA];
 
-var meetingA = new meetingSchema();
-    meetingA.User1 = profileA;
-    meetingA.User2 = profileB;
-    meetingA.Table = 3;
-    meetingA.User1Results = "";
-    meetingA.User2Results = "";
+
 
 profileA.Events = [eventA];
-console.log(profileA);
+console.log(meetingA.User1Results);
+console.log(resultA);
+
 
 test('test phone number', (t) => {
   assert.equal(profileA.PhoneNumber, profileB.PhoneNumber);
@@ -62,8 +104,22 @@ test('event participants', (t) => {
     assert.deepEqual(eventA.Participants.sort(), eventB.Participants.sort());
 })
 
+test('event', (t) => {
+    assert.notDeepEqual(eventA, eventB);
+})
 
-function checkUsers(event) {
-    event.Participants.sort();
-    return event.Participants;
-}
+test('user event', (t) => {
+    assert.deepEqual(profileA.Events, [eventA]);
+})
+
+test('meeting', (t) => {
+    assert.notDeepEqual(meetingA, meetingB);
+})
+
+test('results', (t) => {
+    assert.notEqual(resultA, resultB);
+})
+
+test('result in meeting', (t) => {
+    assert.equal(meetingA.User1Results, resultA.id);
+})
