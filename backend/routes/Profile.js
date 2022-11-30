@@ -1,5 +1,5 @@
 const express = require('express');
-const profileSchema = require('../modules/Profile')
+const profileSchema = require('../../API/modules/Profile')
 const router = express.Router();
 
 // Fetches all profiles

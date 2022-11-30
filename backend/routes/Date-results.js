@@ -1,5 +1,5 @@
 const express = require('express');
-const resultsSchema = require('../modules/Date-results')
+const resultsSchema = require('../../API/modules/Date-results')
 const router = express.Router();
 
 // Fetches all Date-results

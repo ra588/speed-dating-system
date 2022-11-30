@@ -1,5 +1,5 @@
 const express = require('express');
-const meetingSchema = require('../modules/Meeting')
+const meetingSchema = require('../../API/modules/Meeting')
 const router = express.Router();
 
 // Fetches all meetings

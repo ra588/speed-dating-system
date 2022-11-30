@@ -1,5 +1,5 @@
 const express = require('express');
-const eventSchema = require('../modules/Event')
+const eventSchema = require('../../API/modules/Event')
 const router = express.Router();
 
 // Fetches all events
