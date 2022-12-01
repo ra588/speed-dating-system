@@ -27,7 +27,7 @@ router.route("").post(function(req, res) {
     var newMeeting = new meetingSchema();
     var data = req.body;
 
-    meetingSchema.findById(req.params.id, function(err, meeting) {
+    meetingSchema.findOne({_id:req.params.id}, function(err, meeting) {
         if (err) {
             return res.status(404).send(err);
         }

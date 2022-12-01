@@ -27,7 +27,7 @@ router.route("").post(function(req, res) {
     var newResults = new resultsSchema();
     var data = req.body;
 
-    resultsSchema.findById(req.params.id, function(err, results) {
+    resultsSchema.findOne({_id:req.params.id}, function(err, results) {
         if (err) {
             return res.status(404).send(err);
         }

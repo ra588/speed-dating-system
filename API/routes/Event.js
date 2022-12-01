@@ -27,7 +27,7 @@ router.route("").post(function(req, res) {
     var newEvent = new eventSchema();
     var data = req.body;
 
-    eventSchema.findById(req.params.id, function(err, event) {
+    eventSchema.findOne({_id:req.params.id}, function(err, event) {
         if (err) {
             return res.status(404).send(err);
         }
