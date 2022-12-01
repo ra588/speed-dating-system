@@ -25,7 +25,7 @@ POST {{url}}/profile HTTP/1.1
 content-type: application/json
 
 {
-   "UserName": "a@hotmail.com",
+   "UserName": "t@hotmail.com",
    "Name": "anton",
    "Password": "partyIntheHouse",
    "Organizer": true,
@@ -35,8 +35,9 @@ content-type: application/json
    "Interests": ["dator", "moln", "ost"],
    "Events": []
 }
+###############################################
 
-@uuid = {{addUser.response.body.uuid}}
+@uuid = {{addUser.response.body._id}}
 
 ###############################################
 
@@ -87,4 +88,11 @@ Content-Type: application/json
 
 // Test: Delete a user that does not exists
 // Expected HTTP response status code: 404
-DELETE {{url}}/users/123
+DELETE {{url}}/profile/6389123bebb41a71388e49eb
+
+###############################################
+
+// Test: Delete a user that does not exists
+// Expected HTTP response status code: 404
+// Can only be run after POST
+DELETE {{url}}/profile/{{uuid}}

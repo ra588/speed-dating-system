@@ -25,16 +25,16 @@ router.route("/:id").get((req, res) => {
 
 // Creates a new profile
 router.route("").post(function(req, res) {
-    var newProfile = new profileSchema();
     var data = req.body;
-
-    profileSchema.findOne({UserName: data.UserName}, async function(err, profile) {
+    var newProfile = new profileSchema();
+    profileSchema.findOne({UserName: data.UserName}, function(err, profile) {
         if (err) {
-            res.status(404).json(err);
+            return res.status(404).json(err);
         }
         if (profile === null) {
             newProfile.UserName = data.UserName;
             newProfile.Name = data.Name;
+            newProfile.Password = data.Password;
             newProfile.Organizer = data.Organizer;
             newProfile.Picture = data.Picture;
             newProfile.PhoneNumber = data.PhoneNumber;
@@ -44,12 +44,12 @@ router.route("").post(function(req, res) {
 
             newProfile.save(function (err) {
                 if (err) {
-                    res.status(400).json(err);
+                    return res.status(400).json(err);
                 }
             })
-            res.status(201).json(newProfile);
+            return res.status(201).json(newProfile);
         } else {
-            res.status(404).json({"message" : "Profile id already exists"})
+            return res.status(404).json({"message" : "Profile already exists"})
         }
     })
 })
@@ -57,7 +57,6 @@ router.route("").post(function(req, res) {
 // Updates profile of specified profile
 router.route("/:id").put(function(req, res) {
     const data = req.body;
-    console.log(data)
 
     profileSchema.findByIdAndUpdate(req.params.id, {
         $set: { Name: data.Name, 
