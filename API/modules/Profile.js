@@ -2,7 +2,8 @@ import { Schema as _Schema, model } from 'mongoose';
 const Schema = _Schema;
 
 var profileSchema = new Schema({
-    Name: {type: String, required: true},
+    UserName: {type: String, required: true},
+    Name: String,
     Password: {type: String, required: true},
     Organizer: {type: Boolean, required: true},
     Picture: String,

@@ -7,6 +7,7 @@ import resultSchema from '../modules/Date-results.js';
 
 // profiles
 var profileA = new profileSchema();
+    profileA.UserName = "a@hotmail.com"
     profileA.Name = "anton";
     profileA.Password = "partyIntheHouse";
     profileA.Organizer = true;
@@ -17,6 +18,7 @@ var profileA = new profileSchema();
     profileA.Events = [];
 
 var profileB = new profileSchema();
+    profileB.UserName = "b@gmail.com"
     profileB.Name = "sven";
     profileB.Password = "partyIntheHouse";
     profileB.Organizer = false;
@@ -27,6 +29,7 @@ var profileB = new profileSchema();
     profileB.Events = [];
 
 var profileC = new profileSchema();
+    profileC.UserName = "c@hotmail.com"
     profileC.Name = "alexander";
     profileC.Password = "codingIslife";
     profileC.Organizer = false;
