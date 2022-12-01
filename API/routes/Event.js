@@ -14,7 +14,7 @@ router.route("").get((req, res) => {
 
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
-    eventSchema.findById(function(err, event) {
+    eventSchema.findById(req.params.id, function(err, event) {
         if (err) {
             res.status(404).send(err);
         }
@@ -27,9 +27,9 @@ router.route("").post(function(req, res) {
     var newEvent = new eventSchema();
     var data = req.body;
 
-    eventSchema.findById( function(err, event) {
+    eventSchema.findById(req.params.id, function(err, event) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
         if (event === null) {
             newEvent.Location = data.Location;
@@ -40,12 +40,12 @@ router.route("").post(function(req, res) {
 
             newEvent.save(function (err) {
                 if (err) {
-                    res.status(400).send(err);
+                    return res.status(400).send(err);
                 }
             })
-            res.status(201).json(newEvent);
+            return res.status(201).json(newEvent);
         } else {
-            res.status(404).send({"message" : "event id already exists"})
+            return res.status(404).send({"message" : "event id already exists"})
         }
     })
 })
@@ -54,12 +54,12 @@ router.route("").post(function(req, res) {
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
-    eventSchema.findByIdAndUpdate({
-        $set: { Location: data.Location},
-        $set: { Map: data.Map},
-        $set: { Date: data.Date},
-        $set: { Participants: data.Participants},
-        $set: { Meetings: data.Meetings}
+    eventSchema.findByIdAndUpdate(req.params.id, {
+        $set: { Location: data.Location,
+            Map: data.Map,
+            Date: data.Date,
+            Participants: data.Participants,
+            Meetings: data.Meetings}
     }, function(err, event) {
         if (err) {
             res.status(404).send({"error" : "event not found"});
@@ -70,7 +70,7 @@ router.route("/:id").put(function(req, res) {
 
 // Deletes a existing event
 router.route("/:id").delete(function(req, res) {
-    eventSchema.findByIdAndDelete(function(err, event) {
+    eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
         if (err) {
             res.status(405).send(err);
         }

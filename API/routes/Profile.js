@@ -25,8 +25,9 @@ router.route("/:id").get((req, res) => {
 
 // Creates a new profile
 router.route("").post(function(req, res) {
-    var data = req.body;
     var newProfile = new profileSchema();
+    var data = req.body;
+    
     profileSchema.findOne({UserName: data.UserName}, function(err, profile) {
         if (err) {
             return res.status(404).json(err);

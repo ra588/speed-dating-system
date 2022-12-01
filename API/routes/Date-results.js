@@ -14,7 +14,7 @@ router.route("").get((req, res) => {
 
 // Fetches Date-results for user with specified id
 router.route("/:id").get((req, res) => {
-    resultsSchema.findById(function(err, results) {
+    resultsSchema.findById(req.params.id, function(err, results) {
         if (err) {
             res.status(404).send(err);
         }
@@ -27,9 +27,9 @@ router.route("").post(function(req, res) {
     var newResults = new resultsSchema();
     var data = req.body;
 
-    resultsSchema.findById( function(err, results) {
+    resultsSchema.findById(req.params.id, function(err, results) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
         if (results === null) {
             newResults.User = data.User;
@@ -39,12 +39,12 @@ router.route("").post(function(req, res) {
 
             newResults.save(function (err) {
                 if (err) {
-                    res.status(400).send(err);
+                    return res.status(400).send(err);
                 }
             })
-            res.status(201).json(newResults);
+            return res.status(201).json(newResults);
         } else {
-            res.status(404).send({"message" : "results id already exists"})
+            return res.status(404).send({"message" : "results id already exists"})
         }
     })
 })
@@ -54,11 +54,11 @@ router.route("/:id").put(function(req, res) {
     const data = req.body;
 
     resultsSchema.findByIdAndUpdate({
-        $set: { User1: data.User1},
-        $set: { User2: data.User2},
-        $set: { Table: data.Table},
-        $set: { User1Results: data.User1Results},
-        $set: { User2Results: data.User2Results}
+        $set: { User1: data.User1,
+            User2: data.User2,
+            Table: data.Table,
+            User1Results: data.User1Results,
+            User2Results: data.User2Results}
     }, function(err, results) {
         if (err) {
             res.status(404).send({"error" : "results not found"});

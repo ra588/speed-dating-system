@@ -14,7 +14,7 @@ router.route("").get((req, res) => {
 
 // Fetches specified meeting from specified id
 router.route("/:id").get((req, res) => {
-    meetingSchema.findById(function(err, meeting) {
+    meetingSchema.findById(req.params.id, function(err, meeting) {
         if (err) {
             res.status(404).send(err);
         }
@@ -27,9 +27,9 @@ router.route("").post(function(req, res) {
     var newMeeting = new meetingSchema();
     var data = req.body;
 
-    meetingSchema.findById( function(err, meeting) {
+    meetingSchema.findById(req.params.id, function(err, meeting) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
         if (meeting === null) {
             newMeeting.User1 = data.User1;
@@ -40,12 +40,12 @@ router.route("").post(function(req, res) {
 
             newMeeting.save(function (err) {
                 if (err) {
-                    res.status(400).send(err);
+                    return res.status(400).send(err);
                 }
             })
-            res.status(201).json(newMeeting);
+            return res.status(201).json(newMeeting);
         } else {
-            res.status(404).send({"message" : "meeting id already exists"})
+            return res.status(404).send({"message" : "meeting id already exists"})
         }
     })
 })
@@ -54,12 +54,12 @@ router.route("").post(function(req, res) {
 router.route("/:id").put(function(req, res) {
     const data = req.body;
 
-    meetingSchema.findByIdAndUpdate({
-        $set: { User1: data.User1},
-        $set: { User2: data.User2},
-        $set: { Table: data.Table},
-        $set: { User1Results: data.User1Results},
-        $set: { User2Results: data.User2Results}
+    meetingSchema.findByIdAndUpdate(req.params.id, {
+        $set: { User1: data.User1,
+            User2: data.User2,
+            Table: data.Table,
+            User1Results: data.User1Results,
+            User2Results: data.User2Results}
     }, function(err, meeting) {
         if (err) {
             res.status(404).send({"error" : "meeting not found"});
@@ -70,7 +70,7 @@ router.route("/:id").put(function(req, res) {
 
 // Deletes meeting with specified id
 router.route("/:id").delete(function(req, res) {
-    meetingSchema.findByIdAndDelete(function(err, meeting) {
+    meetingSchema.findByIdAndDelete(req.params.id, function(err, meeting) {
         if (err) {
             res.status(404).send(err);
         }
