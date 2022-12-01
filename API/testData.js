@@ -1,4 +1,4 @@
-import profileSchema from './modules/Profile';
+import profileSchema from './modules/Profile.js';
 import meetingSchema from './modules/Meeting.js';
 import eventSchema from './modules/Event.js';
 import resultSchema from './modules/Date-results.js';
@@ -91,19 +91,9 @@ var eventB = new eventSchema();
 profileA.Events = [eventA];
 
 var profiles = [profileA, profileB, profileC];
+var results = [resultA, resultB, resultC];
+var meetings = [meetingA, meetingB];
+var events = [eventA, eventB];
 
-function getProfiles() {
-    return [profileA, profileB, profileC]
-}
 
-function getResults() {
-    return [resultA, resultB, resultC]
-}
-
-function getMeetings() {
-    return [meetingA, meetingB]
-}
-
-function getEvents() {
-    return [eventA, eventB]
-}
+export {profiles, results, meetings, events}
