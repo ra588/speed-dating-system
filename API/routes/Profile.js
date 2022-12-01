@@ -27,11 +27,12 @@ router.route("").post(function(req, res) {
     var newProfile = new profileSchema();
     var data = req.body;
 
-    profileSchema.findById( async function(err, profile) {
+    profileSchema.findOne({UserName: data.UserName}, function(err, profile) {
         if (err) {
             res.status(404).send(err);
         }
         if (profile === null) {
+            newProfile.UserName = data.UserName;
             newProfile.Name = data.Name;
             newProfile.Organizer = data.Organizer;
             newProfile.Picture = data.Picture;
