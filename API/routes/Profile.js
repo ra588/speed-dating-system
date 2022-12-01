@@ -14,7 +14,8 @@ router.route("").get((req, res) => {
 
 // Fetches profile with specified id
 router.route("/:id").get((req, res) => {
-    profileSchema.findById(function(err, profile) {
+    profileSchema.findById(req.params.id, function(err, profile) {
+
         if (err) {
             res.status(404).json(err);
         }
@@ -56,16 +57,17 @@ router.route("").post(function(req, res) {
 // Updates profile of specified profile
 router.route("/:id").put(function(req, res) {
     const data = req.body;
+    console.log(data)
 
-    profileSchema.findByIdAndUpdate({
-        $set: { Name: data.Name},
-        $set: { Password: data.Password},
-        $set: { Organizer: data.Organizer},
-        $set: { Picture: data.Picture},
-        $set: { PhoneNumber: data.PhoneNumber},
-        $set: { Description: data.Description},
-        $set: { Interests: data.Interests},
-        $set: { Events: data.Events}
+    profileSchema.findByIdAndUpdate(req.params.id, {
+        $set: { Name: data.Name, 
+            Password: data.Password,
+            Organizer: data.Organizer,
+            Picture: data.Picture,
+            PhoneNumber: data.PhoneNumber,
+            Description: data.Description,
+            Interests: data.Interests,
+            Events: data.Events}
     }, function(err, profile) {
         if (err) {
             res.status(404).json({"error" : "profile not found"});
@@ -76,7 +78,7 @@ router.route("/:id").put(function(req, res) {
 
 // Deletes specified profile
 router.route("/:id").delete(function(req, res) {
-    profileSchema.findByIdAndDelete(function(err, profile) {
+    profileSchema.findByIdAndDelete(req.params.id, function(err, profile) {
         if (err) {
             res.status(404).json(err);
         }
