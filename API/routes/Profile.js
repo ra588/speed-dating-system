@@ -6,7 +6,7 @@ const router = Router();
 router.route("").get((req, res) => {
     profileSchema.find(function(err, profile) {
         if (err) {
-            res.status(404).send(err);
+            res.status(404).json(err);
         }
         res.status(200).json(profile)
     })
@@ -16,7 +16,7 @@ router.route("").get((req, res) => {
 router.route("/:id").get((req, res) => {
     profileSchema.findById(function(err, profile) {
         if (err) {
-            res.status(404).send(err);
+            res.status(404).json(err);
         }
         res.status(200).json(profile);
     });
@@ -27,9 +27,9 @@ router.route("").post(function(req, res) {
     var newProfile = new profileSchema();
     var data = req.body;
 
-    profileSchema.findOne({UserName: data.UserName}, function(err, profile) {
+    profileSchema.findOne({UserName: data.UserName}, async function(err, profile) {
         if (err) {
-            res.status(404).send(err);
+            res.status(404).json(err);
         }
         if (profile === null) {
             newProfile.UserName = data.UserName;
@@ -43,12 +43,12 @@ router.route("").post(function(req, res) {
 
             newProfile.save(function (err) {
                 if (err) {
-                    res.status(400).send(err);
+                    res.status(400).json(err);
                 }
             })
             res.status(201).json(newProfile);
         } else {
-            res.status(404).send({"message" : "Profile id already exists"})
+            res.status(404).json({"message" : "Profile id already exists"})
         }
     })
 })
@@ -68,7 +68,7 @@ router.route("/:id").put(function(req, res) {
         $set: { Events: data.Events}
     }, function(err, profile) {
         if (err) {
-            res.status(404).send({"error" : "profile not found"});
+            res.status(404).json({"error" : "profile not found"});
         }
         res.status(200).json(profile);
     });
@@ -78,7 +78,7 @@ router.route("/:id").put(function(req, res) {
 router.route("/:id").delete(function(req, res) {
     profileSchema.findByIdAndDelete(function(err, profile) {
         if (err) {
-            res.status(404).send(err);
+            res.status(404).json(err);
         }
         res.status(200).json({"message" : "Profile deleted"})
     })

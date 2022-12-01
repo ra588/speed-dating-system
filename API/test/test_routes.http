@@ -1,0 +1,72 @@
+@server = http://localhost
+@port = 3000
+@apiPath = api
+@url = {{server}}:{{port}}/{{apiPath}}
+
+###############################################
+
+// Test: Get all users
+// Expected HTTP response status code: 200
+GET {{url}}/profile
+
+###############################################
+
+// Test: User with id
+// Expected HTTP response status code: 200
+GET {{url}}/profile/123
+
+###############################################
+
+// Test: Post (add) a user with all required data
+// Expected HTTP response status code: 201
+// Expected response: the added user object (json)
+# @name addUser
+POST {{url}}/profile HTTP/1.1
+content-type: application/json
+
+{
+   "UserName": "a@hotmail.com",
+   "Name": "anton",
+   "Password": "partyIntheHouse",
+   "Organizer": true,
+   "Picture": "img.jpg",
+   "PhoneNumber": 694208008,
+   "Description": "Det var bara ett helvete med det här",
+   "Interests": ["dator", "moln", "ost"],
+   "Events": []
+}
+
+###############################################
+
+// Save the uuid from above named POST  to be used 
+// later when deleting a user
+@uuid = {{addUser.response.body.uuid}}
+
+###############################################
+
+// Test: Post (add) a user with required data missing
+// Expected HTTP response status code: 400
+// Expected response: an object (json) with an error message stating that required data is missing
+// {"error": "First name, last name and / or mail is missing."}
+POST {{url}}/users HTTP/1.1
+content-type: application/json
+
+{
+   "firstName": "MyFirstName"
+}
+
+###############################################
+
+// Test: Delete a user that does not exists
+// Expected HTTP response status code: 404
+// Expected response: an object (json) with an error message stating that the user does not exist
+// {"error": "A user with uuid 05ecdf02-4a6c-4ab8-af5d-6bab0a1f52f3 does not exists!"}
+DELETE {{url}}/users/05ecdf02-4a6c-4ab8-af5d-6bab0a1f52f3
+
+###############################################
+
+// Test: Delete a user that exists
+// Expected HTTP response status code: 200
+// Expected response: the deleted user object (json)
+// {"uuid": "...", "firstName": "...", "lastName": "...", "mail": "..."}
+DELETE {{url}}/users/{{uuid}}
