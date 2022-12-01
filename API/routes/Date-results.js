@@ -6,9 +6,9 @@ const router = Router();
 router.route("").get((req, res) => {
     resultsSchema.find(function(err, results) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
-        res.status(200).json(results)
+        return res.status(200).json(results)
     })
 })
 
@@ -16,9 +16,9 @@ router.route("").get((req, res) => {
 router.route("/:id").get((req, res) => {
     resultsSchema.findById(req.params.id, function(err, results) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
-        res.status(200).json(results);
+        return res.status(200).json(results);
     });
 })
 
@@ -61,9 +61,9 @@ router.route("/:id").put(function(req, res) {
             User2Results: data.User2Results}
     }, function(err, results) {
         if (err) {
-            res.status(404).send({"error" : "results not found"});
+            return res.status(404).send({"error" : "results not found"});
         }
-        res.status(200).json(results);
+        return res.status(200).json(results);
     });
 })
 
@@ -71,9 +71,9 @@ router.route("/:id").put(function(req, res) {
 router.route("/:id").delete(function(req, res) {
     resultsSchema.findByIdAndDelete(function(err, results) {
         if (err) {
-            res.status(405).send(err);
+            return res.status(405).send(err);
         }
-        res.status(200).json({"message" : "results deleted"})
+        return res.status(200).json({"message" : "results deleted"})
     })
 })
 

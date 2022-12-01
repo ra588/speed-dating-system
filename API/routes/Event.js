@@ -6,9 +6,9 @@ const router = Router();
 router.route("").get((req, res) => {
     eventSchema.find(function(err, event) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
-        res.status(200).json(event)
+        return res.status(200).json(event)
     })
 })
 
@@ -16,9 +16,9 @@ router.route("").get((req, res) => {
 router.route("/:id").get((req, res) => {
     eventSchema.findById(req.params.id, function(err, event) {
         if (err) {
-            res.status(404).send(err);
+            return res.status(404).send(err);
         }
-        res.status(200).json(event);
+        return res.status(200).json(event);
     });
 })
 
@@ -62,9 +62,9 @@ router.route("/:id").put(function(req, res) {
             Meetings: data.Meetings}
     }, function(err, event) {
         if (err) {
-            res.status(404).send({"error" : "event not found"});
+            return res.status(404).send({"error" : "event not found"});
         }
-        res.status(200).json(event);
+        return res.status(200).json(event);
     });
 })
 
@@ -72,9 +72,9 @@ router.route("/:id").put(function(req, res) {
 router.route("/:id").delete(function(req, res) {
     eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
         if (err) {
-            res.status(405).send(err);
+            return res.status(405).send(err);
         }
-        res.status(200).json({"message" : "event deleted"})
+        return res.status(200).json({"message" : "event deleted"})
     })
 })
 
