@@ -32,6 +32,9 @@ router.route("").post(function(req, res) {
             return res.status(404).send(err);
         }
         if (results === null) {
+            if (data.User === "") {
+                return res.status(404).send({"message" : "user are required"});
+            }
             newResults.User = data.User;
             newResults.ShareDetails = data.ShareDetails;
             newResults.Disinterests = data.Disinterests;
@@ -70,8 +73,8 @@ router.route("/:id").put(function(req, res) {
 // Deletes user with specified id
 router.route("/:id").delete(function(req, res) {
     resultsSchema.findByIdAndDelete(req.params.id, function(err, results) {
-        if (err) {
-            return res.status(405).send(err);
+        if (err || profile === null) {
+            return res.status(405).send({"error" : err});
         }
         return res.status(200).json({"message" : results + " deleted"})
     })

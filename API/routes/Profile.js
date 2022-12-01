@@ -79,8 +79,8 @@ router.route("/:id").put(function(req, res) {
 // Deletes specified profile
 router.route("/:id").delete(function(req, res) {
     profileSchema.findByIdAndDelete(req.params.id, function(err, profile) {
-        if (err) {
-            return res.status(404).json(err);
+        if (err || profile === null) {
+            return res.status(404).json({"error" : err});
         }
         return res.status(200).json({"message" : profile + " deleted"})
     })

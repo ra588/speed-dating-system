@@ -125,7 +125,7 @@ content-type: application/json
    "User2": "",
    "Table": 5,
    "User1Results": "",
-   "User1Results": ""
+   "User2Results": ""
 }
 
 ###############################################
@@ -142,7 +142,7 @@ Content-Type: application/json
    "User2": "",
    "Table": 7,
    "User1Results": "",
-   "User1Results": ""
+   "User2Results": ""
 }
 
 ###############################################
@@ -155,7 +155,7 @@ Content-Type: application/json
    "User2": "",
    "Table": 8,
    "User1Results": "",
-   "User1Results": ""
+   "User2Results": ""
 }
 
 ###############################################

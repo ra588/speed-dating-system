@@ -27,11 +27,17 @@ router.route("").post(function(req, res) {
     var newMeeting = new meetingSchema();
     var data = req.body;
 
+    if (data.User1 === "" || data.User2 === "") {
+        return res.status(404).send({"message" : "users are required"});
+    }
     meetingSchema.findOne({_id:req.params.id}, function(err, meeting) {
         if (err) {
             return res.status(404).send(err);
         }
         if (meeting === null) {
+            if (data.User1 === "" || data.User2 === "") {
+                return res.status(404).send({"message" : "users are required"});
+            }
             newMeeting.User1 = data.User1;
             newMeeting.User2 = data.User2;
             newMeeting.Table = data.Table;
@@ -71,8 +77,8 @@ router.route("/:id").put(function(req, res) {
 // Deletes meeting with specified id
 router.route("/:id").delete(function(req, res) {
     meetingSchema.findByIdAndDelete(req.params.id, function(err, meeting) {
-        if (err) {
-            return res.status(404).send(err);
+        if (err || profile === null) {
+            return res.status(404).send({"error" : err});
         }
         return res.status(200).json({"message" : meeting + " deleted"})
     })
