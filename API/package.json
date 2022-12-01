@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "test": "node --test test/*.js"
+    "test": "node --test test/*.js",
+    "modules": "node test/test_modules.js"
   },
   "author": "",
   "license": "ISC",

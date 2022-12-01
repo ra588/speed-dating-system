@@ -4,6 +4,7 @@ import profileSchema from '../modules/Profile.js';
 import meetingSchema from '../modules/Meeting.js';
 import eventSchema from '../modules/Event.js';
 import resultSchema from '../modules/Date-results.js';
+import testData from '../testData';
 
 // profiles
 var profileA = new profileSchema();
@@ -94,7 +95,7 @@ profileA.Events = [eventA];
 
 
 test('test phone number', (t) => {
-  assert.equal(profileA.PhoneNumber, profileB.PhoneNumber);
+  assert.equal(profiles.profileA.PhoneNumber, profiles.profileB.PhoneNumber);
 });
 
 test('profiles not equal', (t) => {
