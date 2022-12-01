@@ -69,11 +69,11 @@ router.route("/:id").put(function(req, res) {
 
 // Deletes user with specified id
 router.route("/:id").delete(function(req, res) {
-    resultsSchema.findByIdAndDelete(function(err, results) {
+    resultsSchema.findByIdAndDelete(req.params.id, function(err, results) {
         if (err) {
             return res.status(405).send(err);
         }
-        return res.status(200).json({"message" : "results deleted"})
+        return res.status(200).json({"message" : results + " deleted"})
     })
 })
 

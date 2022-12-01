@@ -74,7 +74,7 @@ router.route("/:id").delete(function(req, res) {
         if (err) {
             return res.status(404).send(err);
         }
-        return res.status(200).json({"message" : "meeting deleted"})
+        return res.status(200).json({"message" : meeting + " deleted"})
     })
 })
 

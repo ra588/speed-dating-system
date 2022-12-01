@@ -82,7 +82,7 @@ router.route("/:id").delete(function(req, res) {
         if (err) {
             return res.status(404).json(err);
         }
-        return res.status(200).json({"message" : "Profile deleted"})
+        return res.status(200).json({"message" : profile + " deleted"})
     })
 })
 
