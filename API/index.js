@@ -9,19 +9,19 @@ const url = "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.ne
 mongoose.connect(url, { useNewUrlParser: true });
 
 // Create an Express application
-const app = express();
+const index = express();
 
-app.use(cors()); // CORS-enabled for all origins!
+index.use(cors()); // CORS-enabled for all origins!
 
-app.use(express.json())
+index.use(express.json())
 
-app.use(express.urlencoded({extended: true}))
+index.use(express.urlencoded({extended: true}))
 
 // Define the port the server will accept connections on
 const port = process.env.PORT || 3000;
       
 // Start the server
-app.listen(port, function() {
+index.listen(port, function() {
   console.log(`Server is running on port ${port}`);
 });
 
@@ -34,7 +34,7 @@ import DateResults from "./routes/Date-results.js";
 
 
 // keywords for the backend
-app.use('/api/profile', Profile);
-app.use('/api/event', Event);
-app.use('/api/meeting', Meeting);
-app.use('/api/dateResults', DateResults);
+index.use('/api/profile', Profile);
+index.use('/api/event', Event);
+index.use('/api/meeting', Meeting);
+index.use('/api/dateResults', DateResults);
