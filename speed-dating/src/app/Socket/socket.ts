@@ -58,7 +58,7 @@ class WS extends WebSocket {
 
     this.onclose = (_) => {
       const userAgent = navigator.userAgent.toLowerCase();
-      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iphone") > -1;
+      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iOS") > -1;
       if (phone) {
         setTimeout(connection(new WS(fullAddress, listener, connection)), 500);
       }
