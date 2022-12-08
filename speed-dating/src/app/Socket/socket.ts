@@ -33,9 +33,16 @@ export class Socket {
     this.client.send(JSON.stringify(content))
   }
 }
+
 class WS extends WebSocket {
   private messageObservable: Subject<Message> = new Subject();
 
+  /**
+   * Constructor which takes an entire address, a listener, and a reconnection-function
+   * @param fullAddress - takes the form wss://rest
+   * @param listener - is an Observer, and recieves the incoming messages
+   * @param connection - is what happens if it needs to reconnect
+   */
   constructor(fullAddress: string, listener: Observer<Message>, connection: Function) {
     super(fullAddress);
 
