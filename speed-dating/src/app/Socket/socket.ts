@@ -7,8 +7,10 @@ import { Message } from './Message';
  * @author Sven Englsperger Raswill
  */
 export class Socket {
+
+
+
   private client: WebSocket;
-  private messageObservable: Subject<Message> = new Subject();
 
   /**
    * Constructor for the class
@@ -17,26 +19,9 @@ export class Socket {
    *        All messages come as {@link Message} objects
    */
   constructor(socket: Number, address: String, listener: Observer<Message>) {
-
-    this.client = new WebSocket(`wss://${address}:${socket}`);
-
-    this.client.onmessage = (msg) => {
-      const gotten_message: Message = JSON.parse(msg.data.toString());
-      this.messageObservable.next(gotten_message);
-    };
-
-    // Wait for the client to connect using async/await
-    this.client.onopen = () => {
-      this.messageObservable.subscribe(listener);
-    }
-
-    this.client.onclose = (_) => {
-      const userAgent = navigator.userAgent.toLowerCase();
-      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iphone") > -1;
-      if (phone) {
-        setTimeout(connect, 500);
-      }
-    }
+    this.client = new WS(`wss://${address}:${socket}`, listener, (newWs: WS) => {
+      this.client = newWs;
+    });
   }
 
   /**
@@ -46,5 +31,30 @@ export class Socket {
     */
   public sendMessage(content: Message) {
     this.client.send(JSON.stringify(content))
+  }
+}
+class WS extends WebSocket {
+  private messageObservable: Subject<Message> = new Subject();
+
+  constructor(fullAddress: string, listener: Observer<Message>, connection: Function) {
+    super(fullAddress);
+
+    this.onmessage = (msg) => {
+      const gotten_message: Message = JSON.parse(msg.data.toString());
+      this.messageObservable.next(gotten_message);
+    };
+
+    // Wait for the client to connect using async/await
+    this.onopen = () => {
+      this.messageObservable.subscribe(listener);
+    }
+
+    this.onclose = (_) => {
+      const userAgent = navigator.userAgent.toLowerCase();
+      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iphone") > -1;
+      if (phone) {
+        setTimeout(connection(new WS(fullAddress, listener, connection)), 500);
+      }
+    }
   }
 }
