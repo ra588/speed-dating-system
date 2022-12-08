@@ -7,9 +7,7 @@ import { Message } from './Message';
  * @author Sven Englsperger Raswill
  */
 export class Socket {
-
-
-
+  // This holds the websocket
   private client: WebSocket;
 
   /**
