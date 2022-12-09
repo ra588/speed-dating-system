@@ -28,6 +28,7 @@ export class Connection {
 
   /**
    * used to add a new user
+   * @param newProfile - is a {@link Profile}
    * @return an Observable to the Profile-response
    */
   postProfile(newProfile: Profile): Observable<Profile> {
@@ -36,6 +37,8 @@ export class Connection {
 
   /**
    * Used to update an existing user
+   * @param id - is the id of the Profile to change
+   * @param updateProfile - an {@link Profile}
    * @return an Observable to the Profile-response
    */
   putProfile(id: string, updateProfile: Profile): Observable<Profile> {
@@ -44,6 +47,7 @@ export class Connection {
 
   /**
    * Used to delete a profile
+   * @param id - is the id of the Profile to delete
    * @return an Observable to the Profile-response
    */
   deletProfile(id: string): Observable<Profile> {
@@ -100,7 +104,7 @@ export class Connection {
 
   /**
    * used to get all meetings
-   * @return an Observable to the response
+   * @return an Observable to the response containing an array of Meetings
    */
   getMeetings(): Observable<Array<Meeting>> {
     return this.http.get<Array<Meeting>>(API_URL + 'meeting/', { responseType: 'json' });
@@ -140,7 +144,7 @@ export class Connection {
 
   /**
    * used to get all dateResults
-   * @return an Observable to the response
+   * @return an Observable to the response containing an array of DateResults
    */
   getDateResults(): Observable<Array<DateResult>> {
     return this.http.get<Array<DateResult>>(API_URL + 'dateResult/', { responseType: 'json' });
