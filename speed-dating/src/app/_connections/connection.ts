@@ -56,6 +56,7 @@ export class Connection {
 
   /**
    * Used to get a singel event
+   * @param user - the user to get
    * @return an Observable to the Event-response
    */
   getEvent(user: string): Observable<Event> {
@@ -63,8 +64,8 @@ export class Connection {
   }
 
   /**
-   * used to get all event
-   * @return an Observable to the response containing an array of events
+   * used to get all events
+   * @return an Observable to the Event-response containing an array of Events
    */
   getEvents(): Observable<Array<Event>> {
     return this.http.get<Array<Event>>(API_URL + 'event/', { responseType: 'json' });
@@ -72,7 +73,8 @@ export class Connection {
 
   /**
    * used to add a new user
-   * @return an Observable to the response
+   * @param newEvent - is a {@link Event}
+   * @return an Observable to the Event-response
    */
   postEvent(newEvent: Event): Observable<Event> {
     return this.http.post<Event>(API_URL + 'event/', { body: newEvent });
@@ -80,7 +82,9 @@ export class Connection {
 
   /**
    * Used to update an existing user
-   * @return an Observable to the response
+   * @param id - is the id of the Event to change
+   * @param updateEvent - an {@link Event}
+   * @return an Observable to the Event-response
    */
   putEvent(id: string, updateEvent: Event): Observable<Event> {
     return this.http.post<Event>(API_URL + 'event/' + id, { body: updateEvent });
@@ -88,7 +92,8 @@ export class Connection {
 
   /**
    * Used to delete a event
-   * @return an Observable to the response
+   * @param id - is the id of the Event to delete
+   * @return an Observable to the Event-response
    */
   deletEvent(id: string): Observable<Event> {
     return this.http.delete<Event>(API_URL + 'event/' + id);
@@ -96,7 +101,8 @@ export class Connection {
 
   /**
    * Used to get a singel meeting
-   * @return an Observable to the response
+   * @param user - the user to get
+   * @return an Observable to the Meeting-response
    */
   getMeeting(user: string): Observable<Meeting> {
     return this.http.get<Meeting>(API_URL + 'meeting/' + user, { responseType: 'json' });
@@ -104,7 +110,7 @@ export class Connection {
 
   /**
    * used to get all meetings
-   * @return an Observable to the response containing an array of Meetings
+   * @return an Observable to the Meeting-response containing an array of Meetings
    */
   getMeetings(): Observable<Array<Meeting>> {
     return this.http.get<Array<Meeting>>(API_URL + 'meeting/', { responseType: 'json' });
@@ -112,7 +118,8 @@ export class Connection {
 
   /**
    * used to add a new user
-   * @return an Observable to the response
+   * @param newMeeting - is a {@link Meeting}
+   * @return an Observable to the Meeting-response
    */
   postMeeting(newMeeting: Meeting): Observable<Meeting> {
     return this.http.post<Meeting>(API_URL + 'meeting/', { body: newMeeting });
@@ -120,7 +127,9 @@ export class Connection {
 
   /**
    * Used to update an existing user
-   * @return an Observable to the response
+   * @param id - is the id of the Meeting to change
+   * @param updateMeeting - an {@link Meeting}
+   * @return an Observable to the Meeting-response
    */
   putMeeting(id: string, updateMeeting: Meeting): Observable<Meeting> {
     return this.http.post<Meeting>(API_URL + 'meeting/' + id, { body: updateMeeting });
@@ -128,7 +137,8 @@ export class Connection {
 
   /**
    * Used to delete a meeting
-   * @return an Observable to the response
+   * @param id - is the id of the Meeting to delete
+   * @return an Observable to the Meeting-response
    */
   deletMeeting(id: string): Observable<Meeting> {
     return this.http.delete<Meeting>(API_URL + 'meeting/' + id);
@@ -136,7 +146,8 @@ export class Connection {
 
   /**
    * Used to get a singel dateResult
-   * @return an Observable to the response
+   * @param user - the user to get
+   * @return an Observable to the DateResult-response
    */
   getDateResult(user: string): Observable<DateResult> {
     return this.http.get<DateResult>(API_URL + 'dateResult/' + user, { responseType: 'json' });
@@ -144,7 +155,7 @@ export class Connection {
 
   /**
    * used to get all dateResults
-   * @return an Observable to the response containing an array of DateResults
+   * @return an Observable to the DateResult-response containing an array of DateResults
    */
   getDateResults(): Observable<Array<DateResult>> {
     return this.http.get<Array<DateResult>>(API_URL + 'dateResult/', { responseType: 'json' });
@@ -152,7 +163,8 @@ export class Connection {
 
   /**
    * used to add a new user
-   * @return an Observable to the response
+   * @param newDateResult - is a {@link DateResult}
+   * @return an Observable to the DateResult-response
    */
   postDateResult(newDateResult: DateResult): Observable<DateResult> {
     return this.http.post<DateResult>(API_URL + 'dateResult/', { body: newDateResult });
@@ -160,7 +172,9 @@ export class Connection {
 
   /**
    * Used to update an existing user
-   * @return an Observable to the response
+   * @param id - is the id of the DateResult to change
+   * @param updateDateResult - an {@link DateResult}
+   * @return an Observable to the DateResult-response
    */
   putDateResult(id: string, updateDateResult: DateResult): Observable<DateResult> {
     return this.http.post<DateResult>(API_URL + 'dateResult/' + id, { body: updateDateResult });
@@ -168,7 +182,8 @@ export class Connection {
 
   /**
    * Used to delete a dateResult
-   * @return an Observable to the response
+   * @param id - is the id of the DateResult to delete
+   * @return an Observable to the DateResult-response
    */
   deletDateResult(id: string): Observable<DateResult> {
     return this.http.delete<DateResult>(API_URL + 'dateResult/' + id);
