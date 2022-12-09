@@ -10,6 +10,9 @@ const API_URL = "http://localhost:3000";
 @Injectable({
     providedIn: 'root'
 })
+/**
+ * Class that handles the connections currently for everything
+ */
 export class Connection {
   constructor(private http: HttpClient) { }
 
