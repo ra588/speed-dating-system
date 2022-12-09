@@ -3,9 +3,13 @@ import { Profile } from '../User/User';
 import { HttpClient } from '@angular/common/http';
 import { Meeting } from '../Meeting';
 import { DateResult } from '../DateResult';
+import { Injectable } from '@angular/core';
 
 const API_URL = "http://localhost:3000";
 
+@Injectable({
+    providedIn: 'root'
+})
 export class Connection {
   constructor(private http: HttpClient) { }
 
