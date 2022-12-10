@@ -4,6 +4,7 @@ const Schema = _Schema;
 var profileSchema = new Schema({
     UserName: {type: String, required: true},
     Name: String,
+    Sex: String,
     Password: {type: String, required: true},
     Organizer: {type: Boolean, required: true},
     Picture: String,
