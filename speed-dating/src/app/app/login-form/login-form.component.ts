@@ -10,12 +10,17 @@ export class LoginFormComponent implements OnInit {
 
   constructor() { }
 
+  // The number of seconds until the auto-login occurs
+  autoLoginTimeout = 10;
+
   loginForm = new FormGroup({
     username: new FormControl(''),
     password: new FormControl('')
   });
 
   ngOnInit(): void {
+    // Set the auto-login timer
+    setTimeout(() => this.autoLogin(), this.autoLoginTimeout * 1000);
   }
 
   login() {
@@ -25,5 +30,9 @@ export class LoginFormComponent implements OnInit {
     const password = formData.password;
 
     // Perform the login using the username and password
+  }
+
+  autoLogin() {
+    // Perform the auto-login using the saved user credentials
   }
 }
