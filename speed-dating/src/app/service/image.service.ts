@@ -14,7 +14,8 @@ export class ImageService {
     const formData = new FormData();
 
     formData.append('image', image);
-    const url = `${this.localUrl}/api/image-upload`
+
+    const url = `${this.localUrl}/api/image-upload`;
     return this.http.post(url, formData);
   }
 }

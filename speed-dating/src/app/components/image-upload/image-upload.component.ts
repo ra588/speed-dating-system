@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ImageService } from '../../service/image.service'
+import { ImageService } from '../../service/image.service';
 
 class ImageSnippet {
   constructor(public src: string, public file: File) {}
@@ -27,10 +27,10 @@ export class ImageUploadComponent implements OnInit {
 
       this.imageService.uploadImage(this.image.file).subscribe(
         (res) => {
-          
+          console.log(res.imageUrl);
         },
         (err) => {
-
+          console.log({errors: [{title: "error in image service", details: err.message}]})
         }
       )
     })
