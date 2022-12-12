@@ -1,0 +1,8 @@
+<p>image-upload works!</p>
+<input #imageInput type="file" accept="image/*" (change)="onFileSelected($event)">
+<button (click)="onSave()">save</button>
+
+<div *ngIf="image" class="img-preview-container">
+    <div class="img-preview" [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
+    </div>
+</div>

@@ -4,12 +4,12 @@ import { HttpClientModule } from '@angular/common/http'
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { FileInputComponent } from "./components/file-input/file-input.component";
+import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 
 @NgModule({
     declarations: [
         AppComponent,
-        FileInputComponent
+        ImageUploadComponent
     ],
     providers: [],
     bootstrap: [AppComponent],
