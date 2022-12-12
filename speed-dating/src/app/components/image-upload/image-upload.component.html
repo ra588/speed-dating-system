@@ -1,4 +1,3 @@
-<p>image-upload works!</p>
 <input #imageInput type="file" accept="image/*" (change)="onFileSelected($event)">
 <button (click)="onSave()">save</button>
 
@@ -7,4 +6,4 @@
     </div>
 </div>
 
-<img src="https://dt198g-speed-dating.s3.eu-north-1.amazonaws.com/1670857615079" alt="picture">
+<img *ngIf="imgUrl" src="{{ imgUrl }}" alt="picture">
