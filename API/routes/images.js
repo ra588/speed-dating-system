@@ -1,12 +1,14 @@
 import { Router } from 'express';
-import upload from '../services/file-upload.js';
-//const upload = require('../services/file-upload')
+import upload from '../services/image-upload.js';
 const router = Router();
 
 const singleUpload = upload.single('image')
 router.route("").post(function(req, res) {
     singleUpload(req, res, function(err) {
-        return res.json({'imageUrl': "test"})
+        if (err) {
+            return res.status(404).send({errors: [{title: "error in image upload", details: err.message}]})
+        }
+        return res.json({'imageUrl': req.file.location})
     })
 })
 
