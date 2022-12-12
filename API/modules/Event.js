@@ -1,6 +1,11 @@
 import { Schema as _Schema, model } from 'mongoose';
 const Schema = _Schema;
 
+/**
+ * module for event
+ * @author anton byström
+ */
+
 var eventSchema = new Schema({
     Location: {type: String, required: true},
     Map: String,

@@ -2,6 +2,11 @@ import { Router } from 'express';
 import upload from '../services/image-upload.js';
 const router = Router();
 
+/**
+ * routes for handing images
+ * @author anton byström
+ */
+
 const singleUpload = upload.single('image')
 router.route("").post(function(req, res) {
     singleUpload(req, res, function(err) {
