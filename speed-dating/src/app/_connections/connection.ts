@@ -1,0 +1,200 @@
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+// Interfaces
+import { Profile } from '../Interfaces/Profile';
+import { Meeting } from '../Interfaces/Meeting';
+import { DateResult } from '../Interfaces/DateResult';
+import { Event } from '../Interfaces/Event';
+
+const API_URL = "http://localhost:3000";
+
+@Injectable({
+    providedIn: 'root'
+})
+/**
+ * Class that handles the connections currently for everything
+ */
+export class Connection {
+  constructor(private http: HttpClient) { }
+
+  /**
+   * Used to get a singel profile
+   * @param user - the user to get
+   * @return an {@link Observable} to the Profile-response, contains {@link Profile}
+   */
+  getProfile(user: string): Observable<Profile> {
+    return this.http.get<Profile>(API_URL + 'profile/' + user, { responseType: 'json' });
+  }
+
+  /**
+   * used to get all profiles
+   * @return an {@link Observable} to the Profile-response containing an array of {@link Profile}
+   */
+  getProfiles(): Observable<Array<Profile>> {
+    return this.http.get<Array<Profile>>(API_URL + 'profile/', { responseType: 'json' });
+  }
+
+  /**
+   * used to add a newInfo user
+   * @param newInfo - is a {@link Profile}
+   * @return an {@link Observable} to the Profile-response, contains {@link Profile}
+   */
+  postProfile(newInfo: Profile): Observable<Profile> {
+    return this.http.post<Profile>(API_URL + 'profile/', { body: newInfo });
+  }
+
+  /**
+   * Used to update an existing user
+   * @param id - is the id of the Profile to change
+   * @param updateProfile - an {@link Profile}
+   * @return an {@link Observable} to the Profile-response, contains {@link Profile}
+   */
+  putProfile(id: string, updateProfile: Profile): Observable<Profile> {
+    return this.http.post<Profile>(API_URL + 'profile/' + id, { body: updateProfile });
+  }
+
+  /**
+   * Used to delete a profile
+   * @param id - is the id of the Profile to delete
+   * @return an {@link Observable} to the Profile-response, contains {@link Profile}
+   */
+  deletProfile(id: string): Observable<Profile> {
+    return this.http.delete<Profile>(API_URL + 'profile/' + id);
+  }
+
+  /**
+   * Used to get a singel event
+   * @param user - the user to get
+   * @return an {@link Observable} to the Event-response, contains {@link Event}
+   */
+  getEvent(user: string): Observable<Event> {
+    return this.http.get<Event>(API_URL + 'event/' + user, { responseType: 'json' });
+  }
+
+  /**
+   * used to get all events
+   * @return an {@link Observable} to the Event-response containing an array of {@link Event}
+   */
+  getEvents(): Observable<Array<Event>> {
+    return this.http.get<Array<Event>>(API_URL + 'event/', { responseType: 'json' });
+  }
+
+  /**
+   * used to add a new Event
+   * @param newInfo - is a {@link Event}
+   * @return an {@link Observable} to the Event-response, contains {@link Event}
+   */
+  postEvent(newInfo: Event): Observable<Event> {
+    return this.http.post<Event>(API_URL + 'event/', { body: newInfo });
+  }
+
+  /**
+   * Used to update an existing user
+   * @param id - is the id of the Event to change
+   * @param updateEvent - an {@link Event}
+   * @return an {@link Observable} to the Event-response, contains {@link Event}
+   */
+  putEvent(id: string, updateEvent: Event): Observable<Event> {
+    return this.http.post<Event>(API_URL + 'event/' + id, { body: updateEvent });
+  }
+
+  /**
+   * Used to delete a event
+   * @param id - is the id of the Event to delete
+   * @return an {@link Observable} to the Event-response, contains {@link Event}
+   */
+  deletEvent(id: string): Observable<Event> {
+    return this.http.delete<Event>(API_URL + 'event/' + id);
+  }
+
+  /**
+   * Used to get a singel meeting
+   * @param user - the user to get
+   * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
+   */
+  getMeeting(user: string): Observable<Meeting> {
+    return this.http.get<Meeting>(API_URL + 'meeting/' + user, { responseType: 'json' });
+  }
+
+  /**
+   * used to get all meetings
+   * @return an {@link Observable} to the Meeting-response containing an array of {@link Meeting}
+   */
+  getMeetings(): Observable<Array<Meeting>> {
+    return this.http.get<Array<Meeting>>(API_URL + 'meeting/', { responseType: 'json' });
+  }
+
+  /**
+   * used to add a new meeting
+   * @param newInfo - is a {@link Meeting}
+   * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
+   */
+  postMeeting(newInfo: Meeting): Observable<Meeting> {
+    return this.http.post<Meeting>(API_URL + 'meeting/', { body: newInfo });
+  }
+
+  /**
+   * Used to update an existing user
+   * @param id - is the id of the Meeting to change
+   * @param updateMeeting - an {@link Meeting}
+   * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
+   */
+  putMeeting(id: string, updateMeeting: Meeting): Observable<Meeting> {
+    return this.http.post<Meeting>(API_URL + 'meeting/' + id, { body: updateMeeting });
+  }
+
+  /**
+   * Used to delete a meeting
+   * @param id - is the id of the Meeting to delete
+   * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
+   */
+  deletMeeting(id: string): Observable<Meeting> {
+    return this.http.delete<Meeting>(API_URL + 'meeting/' + id);
+  }
+
+  /**
+   * Used to get a singel dateResult
+   * @param user - the user to get
+   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
+   */
+  getDateResult(user: string): Observable<DateResult> {
+    return this.http.get<DateResult>(API_URL + 'dateResult/' + user, { responseType: 'json' });
+  }
+
+  /**
+   * used to get all dateResults
+   * @return an {@link Observable} to the DateResult-response containing an array of {@link DateResult}
+   */
+  getDateResults(): Observable<Array<DateResult>> {
+    return this.http.get<Array<DateResult>>(API_URL + 'dateResult/', { responseType: 'json' });
+  }
+
+  /**
+   * used to add a new DateResult
+   * @param newInfo - is a {@link DateResult}
+   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
+   */
+  postDateResult(newInfo: DateResult): Observable<DateResult> {
+    return this.http.post<DateResult>(API_URL + 'dateResult/', { body: newInfo });
+  }
+
+  /**
+   * Used to update an existing user
+   * @param id - is the id of the DateResult to change
+   * @param updateDateResult - an {@link DateResult}
+   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
+   */
+  putDateResult(id: string, updateDateResult: DateResult): Observable<DateResult> {
+    return this.http.post<DateResult>(API_URL + 'dateResult/' + id, { body: updateDateResult });
+  }
+
+  /**
+   * Used to delete a dateResult
+   * @param id - is the id of the DateResult to delete
+   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
+   */
+  deletDateResult(id: string): Observable<DateResult> {
+    return this.http.delete<DateResult>(API_URL + 'dateResult/' + id);
+  }
+}
