@@ -1,4 +1,4 @@
-import { Profile } from "./User/User";
+import { Profile } from "./Profile";
 
 export interface DateResult {
   user: Profile,

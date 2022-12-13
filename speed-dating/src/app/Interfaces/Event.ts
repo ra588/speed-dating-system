@@ -1,4 +1,5 @@
-import { Profile } from "./User/User";
+import { Meeting } from "./Meeting";
+import { Profile } from "./Profile";
 
 export interface Event {
   location: string,

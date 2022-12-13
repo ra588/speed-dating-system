@@ -1,5 +1,5 @@
 import { DateResult } from "./DateResult";
-import { Profile } from "./User/User";
+import { Profile } from "./Profile";
 
 export interface Meeting {
   user1: Profile,
