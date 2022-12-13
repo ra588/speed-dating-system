@@ -1,5 +1,5 @@
 <section>
-  <canvas #myCanvas>
+  <canvas class="border" #myCanvas (click)="move($event)">
 
   </canvas>
   <tr *ngFor="let table of tableList">
