@@ -4,9 +4,10 @@ const Schema = _Schema;
 var profileSchema = new Schema({
     UserName: {type: String, required: true},
     Name: String,
+    Sex: String, // man or woman
     Password: {type: String, required: true},
     Organizer: {type: Boolean, required: true},
-    Picture: String,
+    Picture: String, // store link to file server for images
     PhoneNumber: Number,
     Description: String,
     Interests: [String],
