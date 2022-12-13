@@ -12,6 +12,8 @@ export class TableListComponent implements OnInit {
   @ViewChild('myCanvas') canvasEl: ElementRef | undefined;
   private size = 20;
 
+  private temp: Table | undefined;
+
   /** Canvas 2d context */
   private context: CanvasRenderingContext2D | undefined;
 
@@ -29,11 +31,23 @@ export class TableListComponent implements OnInit {
   }
 
   public move(event: any) {
-    console.log(event)
-    const newEvent = this.getMousePos(event);
-    console.log("CALCULATED: ", newEvent.x, newEvent.y)
-    let arr = this.isInside(newEvent.x, newEvent.y);
-    console.log(arr);
+    let newEvent = this.getMousePos(event);
+    this.temp = this.isInside(newEvent);
+  }
+
+  public moveTemp(event: any) {
+    if (this.temp != undefined) {
+      let find = this.temp;
+      let index = this.tableList.findIndex(a => find?.x == a.x && find?.y == a.y);
+      const newEvent = this.getMousePos(event);
+      console.log(newEvent, index, find);
+      this.tableList[index] = newEvent;
+      this.draw();
+    }
+  }
+
+  public finishMove(event: any) {
+    this.temp = undefined;
   }
 
   private getMousePos(event: any): any {
@@ -44,22 +58,22 @@ export class TableListComponent implements OnInit {
     };
   }
 
-  private isInside(x: number, y: number): Table {
+  private isInside(event: Table): Table {
     return this.tableList
-      .map(s => { console.log(s.x * this.size, s.y * this.size); return s; })
-      .map(a => { return { x: a.x * this.size, y: a.y * this.size, chosen: a.chosen } })
-      .filter(a => x >= a.x && y >= a.y)
-      .filter(a => x <= a.x + this.size && y <= a.y + this.size)[0];
+      .filter(a => event.x >= a.x && event.y >= a.y)
+      .filter(a => event.x <= a.x + this.size && event.y <= a.y + this.size)[0];
   }
 
   /**
    * Draws something using the context we obtained earlier on
    */
   private draw() {
+    let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
+    this.context!!.clearRect(0, 0, rect.width, rect.height);
     for (let each of this.tableList) {
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
       this.context!!.fillStyle = color
-      this.context!!.fillRect(each.x * this.size, each.y * this.size, this.size, this.size);
+      this.context!!.fillRect(each.x, each.y, this.size, this.size);
     }
   }
 }
