@@ -36,12 +36,12 @@ export class Connection {
   }
 
   /**
-   * used to add a new user
-   * @param newProfile - is a {@link Profile}
+   * used to add a newInfo user
+   * @param newInfo - is a {@link Profile}
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
-  postProfile(newProfile: Profile): Observable<Profile> {
-    return this.http.post<Profile>(API_URL + 'profile/', { body: newProfile });
+  postProfile(newInfo: Profile): Observable<Profile> {
+    return this.http.post<Profile>(API_URL + 'profile/', { body: newInfo });
   }
 
   /**
@@ -81,12 +81,12 @@ export class Connection {
   }
 
   /**
-   * used to add a new user
-   * @param newEvent - is a {@link Event}
+   * used to add a new Event
+   * @param newInfo - is a {@link Event}
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
-  postEvent(newEvent: Event): Observable<Event> {
-    return this.http.post<Event>(API_URL + 'event/', { body: newEvent });
+  postEvent(newInfo: Event): Observable<Event> {
+    return this.http.post<Event>(API_URL + 'event/', { body: newInfo });
   }
 
   /**
@@ -126,12 +126,12 @@ export class Connection {
   }
 
   /**
-   * used to add a new user
-   * @param newMeeting - is a {@link Meeting}
+   * used to add a new meeting
+   * @param newInfo - is a {@link Meeting}
    * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
    */
-  postMeeting(newMeeting: Meeting): Observable<Meeting> {
-    return this.http.post<Meeting>(API_URL + 'meeting/', { body: newMeeting });
+  postMeeting(newInfo: Meeting): Observable<Meeting> {
+    return this.http.post<Meeting>(API_URL + 'meeting/', { body: newInfo });
   }
 
   /**
@@ -171,12 +171,12 @@ export class Connection {
   }
 
   /**
-   * used to add a new user
-   * @param newDateResult - is a {@link DateResult}
+   * used to add a new DateResult
+   * @param newInfo - is a {@link DateResult}
    * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
    */
-  postDateResult(newDateResult: DateResult): Observable<DateResult> {
-    return this.http.post<DateResult>(API_URL + 'dateResult/', { body: newDateResult });
+  postDateResult(newInfo: DateResult): Observable<DateResult> {
+    return this.http.post<DateResult>(API_URL + 'dateResult/', { body: newInfo });
   }
 
   /**
