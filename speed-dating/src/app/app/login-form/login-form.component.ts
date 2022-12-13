@@ -1,5 +1,4 @@
-import { Component, OnInit, NgModule } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { Component, OnInit, } from '@angular/core';
 
 @Component({
   selector: 'app-login-form',
@@ -9,33 +8,31 @@ import { FormGroup, FormControl } from '@angular/forms';
 
 export class LoginFormComponent implements OnInit {
 
-  constructor() { console.log("TEsT"); }
+  constructor() { }
 
   // The number of seconds until the auto-login occurs
-  autoLogoutTimeout = 10;
+  autoLogoutTimeout = 1;
   info: string = "";
 
-  loginForm = new FormGroup({
-    username: new FormControl(''),
-    password: new FormControl('')
-  });
+    username: string = "";
+    password: string = "";
+    
+  
 
   ngOnInit(): void {
     // Set the auto-login timer
-    setTimeout(() => this.autoLogout(), this.autoLogoutTimeout * 1000);
+    
   }
 
-  onSubmit(event: Event) {
+  onSubmit() {
     // Get the login form data from the loginForm FormGroup instance
-    const formData = this.loginForm.value;
-    const username = formData.username;
-    const password = formData.password;
     
-    alert("TEsT");
+    
     // Perform the login using the username and password
-    if(username == "test" && password == "test")
+    if(this.username == "test" && this.password == "test")
     {
       // If the login is successful, do something here
+      setTimeout(() => this.autoLogout(), this.autoLogoutTimeout * 1000);
     }
     else
     {
@@ -46,5 +43,6 @@ export class LoginFormComponent implements OnInit {
 
   autoLogout() {
     // Perform the auto-login using the saved user credentials
+    alert("LOGGED OUT!")
   }
 }
