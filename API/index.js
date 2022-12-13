@@ -31,6 +31,7 @@ import Profile from "./routes/Profile.js";
 import Event from "./routes/Event.js";
 import Meeting from "./routes/Meeting.js";
 import DateResults from "./routes/Date-results.js";
+import ImageUpload from "./routes/images.js";
 
 
 // keywords for the backend
@@ -38,3 +39,4 @@ index.use('/api/profile', Profile);
 index.use('/api/event', Event);
 index.use('/api/meeting', Meeting);
 index.use('/api/dateResults', DateResults);
+index.use('/api/imageUpload', ImageUpload);
