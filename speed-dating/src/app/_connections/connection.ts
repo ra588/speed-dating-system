@@ -1,10 +1,11 @@
 import { Observable } from 'rxjs';
-import { Profile } from '../Interfaces/Profile';
 import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+// Interfaces
+import { Profile } from '../Interfaces/Profile';
 import { Meeting } from '../Interfaces/Meeting';
 import { DateResult } from '../Interfaces/DateResult';
 import { Event } from '../Interfaces/Event';
-import { Injectable } from '@angular/core';
 
 const API_URL = "http://localhost:3000";
 
