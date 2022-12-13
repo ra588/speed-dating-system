@@ -11,7 +11,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ImageService {
-  private localUrl = 'http://localhost:3000'
+  private localUrl = 'http://localhost:3000/api'
+  private herokuUrl = 'https://dt198g-speed-dating.herokuapp.com/api'
 
   constructor(private http: HttpClient) { }
 
@@ -20,7 +21,7 @@ export class ImageService {
 
     formData.append('image', image);
 
-    const url = `${this.localUrl}/api/image-upload`;
-    return this.http.post(url, formData);
+    const url = `${this.herokuUrl}/imageUpload`;
+    return this.http.post<any>(url, formData);
   }
 }

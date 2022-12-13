@@ -39,4 +39,4 @@ index.use('/api/profile', Profile);
 index.use('/api/event', Event);
 index.use('/api/meeting', Meeting);
 index.use('/api/dateResults', DateResults);
-index.use('/api/image-upload', ImageUpload);
+index.use('/api/imageUpload', ImageUpload);

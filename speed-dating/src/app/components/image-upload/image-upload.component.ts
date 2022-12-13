@@ -46,8 +46,4 @@ export class ImageUploadComponent implements OnInit {
     reader.readAsDataURL(file);
   }
 
-  onSave() {
-    console.log(this.image)
-  }
-
 }
