@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ImageService } from '../../service/image.service';
 
 /**
@@ -17,9 +17,10 @@ class ImageSnippet {
   styleUrls: ['./image-upload.component.css']
 })
 export class ImageUploadComponent implements OnInit {
+  @Output() imgUrl: EventEmitter<any> = new EventEmitter(); // outputs url for image
+
   image: ImageSnippet | null = null; // upload image
-  imgUrl: string | null = null; // url of stored image
-  
+
   constructor(private imageService: ImageService) { }
 
   ngOnInit(): void {
