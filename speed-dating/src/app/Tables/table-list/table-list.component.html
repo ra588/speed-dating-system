@@ -1,0 +1,9 @@
+<section>
+  <canvas #myCanvas>
+
+  </canvas>
+  <tr *ngFor="let table of tableList">
+    <app-table [x]=table.x [y]=table.y [chosen]=table.chosen>
+    </app-table>
+  </tr>
+</section>
