@@ -1,4 +1,5 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { fromEvent, Observable } from 'rxjs';
 import { Table } from '../table/table';
 
 @Component({
@@ -22,32 +23,49 @@ export class TableListComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
 
+  private test: boolean = false;
+  private obs: Observable<any> | undefined = undefined;
+
   ngAfterViewInit() {
     this.context = (
       this.canvasEl!!.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
     this.draw();
+
+    this.obs = fromEvent(this.canvasEl?.nativeElement, 'mousemove')
+    this.obs.subscribe(event => {
+      if (this.test && this.temp != undefined) {
+        const newTable = this.getMousePos(event);
+        if (newTable != undefined) {
+          newTable.chosen = this.temp.chosen;
+          this.draw();
+          this.drawBox(newTable);
+          this.temp.x = newTable.x;
+          this.temp.y = newTable.y;
+          this.temp.chosen = this.temp.chosen;
+        }
+      }
+    });
   }
 
   public move(event: any) {
+    this.test = true;
+    console.log(this.tableList);
     let newEvent = this.getMousePos(event);
-    this.temp = this.isInside(newEvent);
-  }
-
-  public moveTemp(event: any) {
-    if (this.temp != undefined) {
-      let find = this.temp;
-      let index = this.tableList.findIndex(a => find?.x == a.x && find?.y == a.y);
-      const newEvent = this.getMousePos(event);
-      console.log(newEvent, index, find);
-      this.tableList[index] = newEvent;
-      this.draw();
+    const newTable = this.isInside(newEvent);
+    if (newTable != undefined) {
+      this.temp = newTable;
+      console.log(newTable)
     }
   }
 
   public finishMove(event: any) {
+    if(this.temp == undefined) return;
+    this.tableList.push(this.temp!!);
     this.temp = undefined;
+    this.test = false;
+    this.draw();
   }
 
   private getMousePos(event: any): any {
@@ -58,10 +76,19 @@ export class TableListComponent implements OnInit {
     };
   }
 
-  private isInside(event: Table): Table {
+  private isInside(event: Table): Table | undefined {
     return this.tableList
       .filter(a => event.x >= a.x && event.y >= a.y)
-      .filter(a => event.x <= a.x + this.size && event.y <= a.y + this.size)[0];
+      .filter(a => event.x <= a.x + this.size && event.y <= a.y + this.size)
+      .pop();
+  }
+
+  private drawBox(event: Table) {
+    let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
+    this.context!!.clearRect(0, 0, rect.width, rect.height);
+    let color = (!event.chosen) ? "#FF0000" : "#00FF00";
+    this.context!!.fillStyle = color
+    this.context!!.fillRect(event.x, event.y, this.size, this.size);
   }
 
   /**
@@ -71,6 +98,7 @@ export class TableListComponent implements OnInit {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
     for (let each of this.tableList) {
+      if(each == undefined) continue;
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
       this.context!!.fillStyle = color
       this.context!!.fillRect(each.x, each.y, this.size, this.size);

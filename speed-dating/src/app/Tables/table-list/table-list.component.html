@@ -1,9 +1,5 @@
 <section>
-  <canvas class="border" #myCanvas (mousedown)="move($event)" (mousemove)="moveTemp($event)" (mouseup)="finishMove($event)">
+  <canvas class="border" #myCanvas (mousedown)="move($event)" (mouseup)="finishMove($event)">
 
   </canvas>
-  <tr *ngFor="let table of tableList">
-    <app-table [x]=table.x [y]=table.y [chosen]=table.chosen>
-    </app-table>
-  </tr>
 </section>
