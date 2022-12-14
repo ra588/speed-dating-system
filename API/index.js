@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
-import { mongoDBUrl } from "./constants.js"
+import { mongoDB } from "./constants.js"
 
 // Mongo database url
-const url = mongoDBUrl;
+const url = mongoDB;
 
 // Mongo database connection
 mongoose.connect(url, { useNewUrlParser: true });
