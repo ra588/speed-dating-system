@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
+import { AppConstants } from '../constants';
 /**
  * Uploads a image to aws and gets the url back
  * @author anton byström
@@ -11,8 +11,9 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ImageService {
+  private a = AppConstants.localURL;
   private localUrl = 'http://localhost:3000/api'
-  private herokuUrl = 'https://dt198g-speed-dating.herokuapp.com/api'
+  private herokuUrl = AppConstants.herokuURL;
 
   constructor(private http: HttpClient) { }
 
