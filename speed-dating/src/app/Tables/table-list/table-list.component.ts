@@ -62,12 +62,15 @@ export class TableListComponent implements OnInit {
    *  sets the this.tables
    */
   ngAfterViewInit() {
+    if(this.canvasEl == undefined) return;
     this.context = (
-      this.canvasEl!!.nativeElement as HTMLCanvasElement
+      this.canvasEl.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
-    this.canvaswidth = this.canvasEl!!.nativeElement.width;
-    this.canvasheight = this.canvasEl!!.nativeElement.height;
+    this.canvaswidth = this.canvasEl.nativeElement.clientWidth;
+    this.canvasheight = this.canvasEl.nativeElement.clientHeight;
+    this.canvasEl.nativeElement.width = this.canvaswidth;
+    this.canvasEl.nativeElement.height = this.canvasheight;
     this.cdref.detectChanges();
 
     this.tables = {
@@ -86,14 +89,14 @@ export class TableListComponent implements OnInit {
         const newTable = this.clampTable(this.getMousePos(event));
         if (newTable != undefined) {
           newTable.chosen = this.temp.chosen;
+          this.temp.x = newTable.x;
+          this.temp.y = newTable.y;
+          this.temp.chosen = this.temp.chosen;
           // Clear and redraw the screen
           this.clearScreen();
           this.drawBox(newTable);
           // Redraw the screen
           this.draw();
-          this.temp.x = newTable.x;
-          this.temp.y = newTable.y;
-          this.temp.chosen = this.temp.chosen;
         }
       }
     });
@@ -173,6 +176,7 @@ export class TableListComponent implements OnInit {
     } else {
       this.tableList.pop();
     }
+
     // Clear and redraw the screen
     this.clearScreen();
     this.draw();
@@ -236,22 +240,15 @@ export class TableListComponent implements OnInit {
    */
   private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
+    console.log("x: ", event.x, "y: ", event.y);
+    console.log(rect);
     return {
-      x: event.clientX - rect.x - this.size / 2,
-      y: event.clientY - rect.y - this.size / 2,
+      x: event.x - rect.x - this.size / 2,
+      y: event.y - rect.y - this.size / 2,
       chosen: false,
       index: 0,
     };
   }
-
-  private unGetMousePos(event: Table): Table {
-    const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
-    event.x += rect.x + this.size/2;
-    event.y += rect.y + this.size/2;
-    return event;
-  }
-
-  /**
 
   /**
    * Used to check and get a table that is pointed at by the mouse

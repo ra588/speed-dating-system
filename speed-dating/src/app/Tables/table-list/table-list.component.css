@@ -1,3 +1,11 @@
 .border {
   border: 5px solid green;
 }
+
+.columns {
+  display: flex;
+  flex-direction: column;
+}
+
+.single_column {
+}
