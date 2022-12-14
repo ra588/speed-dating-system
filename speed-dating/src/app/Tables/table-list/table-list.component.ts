@@ -71,6 +71,8 @@ export class TableListComponent implements OnInit {
     this.canvasheight = this.canvasEl.nativeElement.clientHeight;
     this.canvasEl.nativeElement.width = this.canvaswidth;
     this.canvasEl.nativeElement.height = this.canvasheight;
+    this.size = (this.canvaswidth / this.size);
+    this.size -= this.size % 10;
     this.cdref.detectChanges();
 
     this.tables = {
