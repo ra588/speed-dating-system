@@ -1,6 +1,5 @@
 <section>
   <canvas class="border" #myCanvas (mousedown)="move($event)" (mouseup)="finishMove()">
-
   </canvas>
   <aside>
     <input #width type="text" value="{{ canvaswidth }}" (change)="changeWidth(width.value)">

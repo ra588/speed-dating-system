@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
-import { Table } from '../table/table';
+import { Table } from '../Table';
 import { Tables } from '../Tables';
 
 @Component({
@@ -31,7 +31,7 @@ export class TableListComponent implements OnInit {
     private cdref: ChangeDetectorRef,
   ) {
     for (let i = 0; i < this.numTable; i++) {
-      this.tableList.push({ x: i, y: i, chosen: false })
+      this.tableList.push({ x: i, y: i, chosen: false, index: i })
     }
     this.numTable = this.tableList.length;
     this.tables = {
@@ -116,7 +116,7 @@ export class TableListComponent implements OnInit {
     this.canvaswidth = +value;
     this.canvasEl!!.nativeElement.width = this.canvaswidth;
     this.tableList.forEach(a => {
-      if (a.x > this.canvaswidth) {
+      if (a.x + this.size > this.canvaswidth) {
         a.x = this.canvaswidth - this.size;
       }
     });
@@ -133,7 +133,7 @@ export class TableListComponent implements OnInit {
     this.canvasheight = +value;
     this.canvasEl!!.nativeElement.height = this.canvasheight;
     this.tableList.forEach(a => {
-      if (a.y > this.canvasheight) {
+      if (a.y + this.size > this.canvasheight) {
         a.y = this.canvasheight - this.size;
       }
     });
@@ -151,7 +151,7 @@ export class TableListComponent implements OnInit {
     this.numTable = num;
     this.cdref.detectChanges();
     if (num > this.tableList.length) {
-      this.tableList.push({ x: 0, y: 0, chosen: false });
+      this.tableList.push({ x: 0, y: 0, chosen: false, index: this.tableList.length });
     } else {
       this.tableList.pop();
     }
@@ -199,6 +199,7 @@ export class TableListComponent implements OnInit {
     this.draw();
     this.tables.tableList = this.tableList;
     this.getTables.emit(this.tables);
+    console.log(this.tableList);
   }
 
   /**
@@ -211,7 +212,8 @@ export class TableListComponent implements OnInit {
     return {
       x: event.clientX - rect.x - this.size / 2,
       y: event.clientY - rect.y - this.size / 2,
-      chosen: false
+      chosen: false,
+      index: 0,
     };
   }
 
