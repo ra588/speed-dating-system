@@ -1,7 +1,7 @@
 import { Table } from "./Table";
 
 /**
- * Interface with all the tables of a specified location
+ * Interface to hold all the tables of a specified location
  */
 export interface Tables {
   tableList: Array<Table>,
