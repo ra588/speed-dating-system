@@ -10,7 +10,7 @@ import { Tables } from '../Tables';
 })
 /**
  * Component to handle creating a map of tables
- * @output a {@link Tables}
+ * @output tables - a {@link Tables}
  */
 export class TableListComponent implements OnInit {
   @Output("tables") getTables: EventEmitter<Tables> = new EventEmitter<Tables>();
