@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
 import { Table } from '../table/table';
+import { Tables } from '../Tables';
 
 @Component({
   selector: 'app-table-list',
@@ -8,7 +9,8 @@ import { Table } from '../table/table';
   styleUrls: ['./table-list.component.css']
 })
 export class TableListComponent implements OnInit {
-  @Output("tables") tableList: Array<Table> = [];
+  @Output("tables") tables: Tables;
+  private tableList: Array<Table> = [];
   /** Template reference to the canvas element */
   public size = 20;
 
@@ -31,6 +33,12 @@ export class TableListComponent implements OnInit {
       this.tableList.push({ x: i, y: i, chosen: false })
     }
     this.numTable = this.tableList.length;
+    this.tables = {
+      tableList : this.tableList,
+      size: this.size,
+      width: this.canvaswidth,
+      height: this.canvasheight,
+    };
   }
 
   ngOnInit(): void {
@@ -105,6 +113,7 @@ export class TableListComponent implements OnInit {
       }
     });
     this.draw();
+    this.tables.width = this.canvaswidth;
   }
 
   /**
@@ -120,6 +129,7 @@ export class TableListComponent implements OnInit {
       }
     });
     this.draw();
+    this.tables.height = this.canvasheight;
   }
 
   /**
@@ -137,6 +147,7 @@ export class TableListComponent implements OnInit {
     }
     this.clearScreen();
     this.draw();
+    this.tables.tableList = this.tableList;
   }
 
   /**
@@ -148,6 +159,7 @@ export class TableListComponent implements OnInit {
     this.size = num;
     this.clearScreen();
     this.draw();
+    this.tables.size = this.size;
   }
 
   /**
@@ -169,11 +181,11 @@ export class TableListComponent implements OnInit {
   public finishMove(): void {
     if (this.temp == undefined) return;
     this.tableList.push(this.temp!!);
-    console.log(this.temp);
     this.temp = undefined;
     this.test = false;
     this.clearScreen();
     this.draw();
+    this.tables.tableList = this.tableList;
   }
 
   /**
