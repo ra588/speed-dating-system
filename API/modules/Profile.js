@@ -1,6 +1,11 @@
 import { Schema as _Schema, model } from 'mongoose';
 const Schema = _Schema;
 
+/**
+ * module for profile
+ * @author anton byström
+ */
+
 var profileSchema = new Schema({
     UserName: {type: String, required: true},
     Name: String,

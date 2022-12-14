@@ -2,6 +2,11 @@ import { Router } from 'express';
 import eventSchema from '../modules/Event.js';
 const router = Router();
 
+/**
+ * routes for handing events
+ * @author anton byström
+ */
+
 // Fetches all events
 router.route("").get((req, res) => {
     eventSchema.find(function(err, event) {

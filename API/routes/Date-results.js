@@ -2,6 +2,11 @@ import { Router } from 'express';
 import resultsSchema from '../modules/Date-results.js';
 const router = Router();
 
+/**
+ * routes for handing date-results
+ * @author anton byström
+ */
+
 // Fetches all Date-results
 router.route("").get((req, res) => {
     resultsSchema.find(function(err, results) {

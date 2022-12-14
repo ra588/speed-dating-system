@@ -2,6 +2,11 @@ import { Router } from 'express';
 import profileSchema from '../modules/Profile.js';
 const router = Router();
 
+/**
+ * routes for handing profiles
+ * @author anton byström
+ */
+
 // Fetches all profiles
 router.route("").get((req, res) => {
     profileSchema.find(function(err, profile) {
