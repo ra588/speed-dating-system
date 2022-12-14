@@ -11,8 +11,7 @@ import { AppConstants } from '../constants';
   providedIn: 'root'
 })
 export class ImageService {
-  private a = AppConstants.localURL;
-  private localUrl = 'http://localhost:3000/api'
+  private localUrl = AppConstants.localURL;
   private herokuUrl = AppConstants.herokuURL;
 
   constructor(private http: HttpClient) { }
