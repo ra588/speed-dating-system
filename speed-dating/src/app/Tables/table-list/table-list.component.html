@@ -1,5 +1,11 @@
 <section>
-  <canvas class="border" #myCanvas (mousedown)="move($event)" (mouseup)="finishMove($event)">
+  <canvas class="border" #myCanvas (mousedown)="move($event)" (mouseup)="finishMove()">
 
   </canvas>
+  <aside>
+    <input #width type="text" value="{{ canvaswidth }}" (change)="changeWidth(width.value)">
+    <input #height type="text" value="{{ canvasheight }}" (change)="changeHeight(height.value)">
+    <input #num type="number" value="{{ numTable }}" (change)="changeTableList(num.value)">
+    <input #tableSize type="number" value="{{ size }}" (change)="changeTableSize(tableSize.value)">
+  </aside>
 </section>

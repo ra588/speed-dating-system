@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
 import { Table } from '../table/table';
 
@@ -8,19 +8,32 @@ import { Table } from '../table/table';
   styleUrls: ['./table-list.component.css']
 })
 export class TableListComponent implements OnInit {
-  @Input() tableList: Array<Table> = [];
+  @Output("tables") tableList: Array<Table> = [];
   /** Template reference to the canvas element */
-  @ViewChild('myCanvas') canvasEl: ElementRef | undefined;
-  private size = 20;
+  public size = 20;
 
   private temp: Table | undefined;
 
   /** Canvas 2d context */
+
+  // Canvassize
+  public canvaswidth: number = 0;
+  public canvasheight: number = 0;
+  @ViewChild("myCanvas") canvasEl: ElementRef | undefined;
   private context: CanvasRenderingContext2D | undefined;
 
-  constructor() { }
+  public numTable: number = 3;
+
+  constructor(
+    private cdref: ChangeDetectorRef,
+  ) {
+    for (let i = 0; i < this.numTable; i++) {
+      this.tableList.push({ x: i, y: i, chosen: false })
+    }
+    this.numTable = this.tableList.length;
+  }
+
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
   }
 
   private test: boolean = false;
@@ -31,12 +44,16 @@ export class TableListComponent implements OnInit {
       this.canvasEl!!.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
+    this.canvaswidth = this.canvasEl!!.nativeElement.width;
+    this.canvasheight = this.canvasEl!!.nativeElement.height;
+    this.cdref.detectChanges();
+
     this.draw();
 
     this.obs = fromEvent(this.canvasEl?.nativeElement, 'mousemove')
     this.obs.subscribe(event => {
       if (this.test && this.temp != undefined) {
-        const newTable = this.getMousePos(event);
+        const newTable = this.clampTable(this.getMousePos(event));
         if (newTable != undefined) {
           newTable.chosen = this.temp.chosen;
           this.clearScreen();
@@ -50,7 +67,88 @@ export class TableListComponent implements OnInit {
     });
   }
 
-  public move(event: any) {
+  /**
+   * CLamp the table to inside the square
+   * @param table is the table to clamp
+   * @return the table with it's values clamped
+   */
+  private clampTable(table: Table): Table {
+    if(table.y + this.size > this.canvasheight)
+      table.y = this.canvasheight - this.size;
+    if(table.x + this.size > this.canvaswidth)
+      table.x = this.canvaswidth - this.size;
+    if(table.y < 0) {
+      table.y = 0
+    }
+    if(table.x < 0) {
+      table.x = 0
+    }
+    return table;
+  }
+
+  /**
+   * Used to change the width of the canvas
+   * @param value is the incoming width
+   */
+  public changeWidth(value: string): void {
+    this.canvaswidth = +value;
+    this.canvasEl!!.nativeElement.width = this.canvaswidth;
+    this.tableList.forEach(a => {
+      if (a.x > this.canvaswidth) {
+        a.x = this.canvaswidth - this.size;
+      }
+    });
+    this.draw();
+  }
+
+  /**
+   * Used to change the height of the canvas
+   * @param value is the new witdth
+   */
+  public changeHeight(value: string): void {
+    this.canvasheight = +value;
+    this.canvasEl!!.nativeElement.height = this.canvasheight;
+    this.tableList.forEach(a => {
+      if (a.y > this.canvasheight) {
+        a.y = this.canvasheight - this.size;
+      }
+    });
+    this.draw();
+  }
+
+  /**
+   * Used to change the number of tables in the tableList
+   * @param value is the number of new tables to use
+   */
+  public changeTableList(value: string): void {
+    const num: number = +value;
+    this.numTable = num;
+    this.cdref.detectChanges();
+    if (num > this.tableList.length) {
+      this.tableList.push({ x: 0, y: 0, chosen: false });
+    } else {
+      this.tableList.pop();
+    }
+    this.clearScreen();
+    this.draw();
+  }
+
+  /**
+   * Used to change the size of the tables
+   * @param value is the new size of the tables
+   */
+  public changeTableSize(value: string): void {
+    const num: number = +value;
+    this.size = num;
+    this.clearScreen();
+    this.draw();
+  }
+
+  /**
+   * Used to start the movement of a table
+   * @param event is the mouseevent
+   */
+  public move(event: any): void {
     this.test = true;
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
@@ -60,8 +158,11 @@ export class TableListComponent implements OnInit {
     }
   }
 
-  public finishMove(event: any) {
-    if(this.temp == undefined) return;
+  /**
+   * Used to finish moving a table
+   */
+  public finishMove(): void {
+    if (this.temp == undefined) return;
     this.tableList.push(this.temp!!);
     this.temp = undefined;
     this.test = false;
@@ -69,26 +170,38 @@ export class TableListComponent implements OnInit {
     this.draw();
   }
 
-  private getMousePos(event: any): any {
+  /**
+   * Used to accurately get the position of the mouse
+   * @param event is the mouseevent
+   * @return a Table with x and y set ( and chosen, though remove that )
+   */
+  private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
     return {
       x: event.clientX - rect.x - this.size / 2,
       y: event.clientY - rect.y - this.size / 2,
+      chosen: false
     };
   }
 
+  /**
+   * Used to check and get a table that is pointed at by the mouse
+   * @param event is the table to get
+   * @return a table if there is one, or undefined if not
+   */
   private isInside(event: Table): Table | undefined {
     const tab = this.tableList
       .filter((a: Table) => event.x >= a.x && event.y >= a.y)
       .filter((a: Table) => event.x <= a.x + this.size && event.y <= a.y + this.size)
       .pop();
-    if(tab == undefined) return;
+    if (tab == undefined) return;
     this.tableList.splice(this.tableList.indexOf(tab!!), 1);
     return tab;
   }
 
   /**
    * Paint a single given table
+   * @param event is the table to draw
    */
   private drawBox(event: Table) {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
@@ -99,17 +212,20 @@ export class TableListComponent implements OnInit {
   }
 
   /**
-   * Draws something using the context we obtained earlier on
+   * Draws all the tables in the tableList to the canvas
    */
   private draw() {
     for (let each of this.tableList) {
-      if(each == undefined) continue;
+      if (each == undefined) continue;
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
       this.context!!.fillStyle = color
       this.context!!.fillRect(each.x, each.y, this.size, this.size);
     }
   }
 
+  /**
+   * Used to clear the canvas
+   */
   private clearScreen() {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
