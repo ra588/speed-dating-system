@@ -5,4 +5,6 @@
     </div>
 </div>
 
-<img *ngIf="imgUrl" src="{{ imgUrl }}" alt="picture">
+<div *ngIf="imgUrl" >
+    <div class="img-view" [ngStyle]="{'background-image': 'url(' + imgUrl + ')'}"></div>
+</div>
