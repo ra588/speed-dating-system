@@ -50,12 +50,12 @@ export class DisplayTablesComponent implements OnInit {
    * Draws all the tables in the tableList to the canvas
    */
   private draw() {
-    if(this.tables == undefined) return;
+    if(this.tables == undefined || this.context == undefined) return;
     for (let each of this.tables.tableList) {
       if (each == undefined) continue;
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
-      this.context!!.fillStyle = color
-      this.context!!.fillRect(each.x, each.y, this.tables.size, this.tables.size);
+      this.context.fillStyle = color
+      this.context.fillRect(each.x, each.y, this.tables.size, this.tables.size);
     }
   }
 

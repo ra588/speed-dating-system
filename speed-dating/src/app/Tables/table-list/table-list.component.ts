@@ -77,6 +77,7 @@ export class TableListComponent implements OnInit {
       height: this.canvasheight,
     };
 
+    // Redraw the screen
     this.draw();
 
     this.obs = fromEvent(this.canvasEl?.nativeElement, 'mousemove')
@@ -85,8 +86,10 @@ export class TableListComponent implements OnInit {
         const newTable = this.clampTable(this.getMousePos(event));
         if (newTable != undefined) {
           newTable.chosen = this.temp.chosen;
+          // Clear and redraw the screen
           this.clearScreen();
           this.drawBox(newTable);
+          // Redraw the screen
           this.draw();
           this.temp.x = newTable.x;
           this.temp.y = newTable.y;
@@ -133,6 +136,7 @@ export class TableListComponent implements OnInit {
         a.x = this.canvaswidth - this.size;
       }
     });
+    // Redraw the screen
     this.draw();
     this.tables.width = this.canvaswidth;
     this.getTables.emit(this.tables);
@@ -150,6 +154,7 @@ export class TableListComponent implements OnInit {
         a.y = this.canvasheight - this.size;
       }
     });
+    // Redraw the screen
     this.draw();
     this.tables.height = this.canvasheight;
     this.getTables.emit(this.tables);
@@ -168,6 +173,7 @@ export class TableListComponent implements OnInit {
     } else {
       this.tableList.pop();
     }
+    // Clear and redraw the screen
     this.clearScreen();
     this.draw();
     this.tables.tableList = this.tableList;
@@ -181,6 +187,11 @@ export class TableListComponent implements OnInit {
   public changeTableSize(value: string): void {
     const num: number = +value;
     this.size = num;
+    this.tableList
+    .forEach(a => {
+      this.clampTable(a);
+    })
+    // Clear and redraw the screen
     this.clearScreen();
     this.draw();
     this.tables.size = this.size;
@@ -195,6 +206,7 @@ export class TableListComponent implements OnInit {
     this.test = true;
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
+    console.log("Pressed: ", newEvent, newTable);
     if (newTable != undefined) {
       this.temp = newTable;
     }
@@ -208,11 +220,13 @@ export class TableListComponent implements OnInit {
     this.tableList.push(this.temp!!);
     this.temp = undefined;
     this.test = false;
-    this.clearScreen();
-    this.draw();
+    // Add the new tableList and send it upwards
     this.tables.tableList = this.tableList;
     this.getTables.emit(this.tables);
-    console.log(this.tableList);
+
+    // Clear and redraw the screen
+    this.clearScreen();
+    this.draw();
   }
 
   /**
@@ -230,6 +244,15 @@ export class TableListComponent implements OnInit {
     };
   }
 
+  private unGetMousePos(event: Table): Table {
+    const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
+    event.x += rect.x + this.size/2;
+    event.y += rect.y + this.size/2;
+    return event;
+  }
+
+  /**
+
   /**
    * Used to check and get a table that is pointed at by the mouse
    * @param event is the table to get
@@ -238,7 +261,7 @@ export class TableListComponent implements OnInit {
   private isInside(event: Table): Table | undefined {
     const tab = this.tableList
       .filter((a: Table) => event.x >= a.x && event.y >= a.y)
-      .filter((a: Table) => event.x <= a.x + this.size && event.y <= a.y + this.size)
+      .filter((a: Table) => event.x <= (a.x + this.size) && event.y <= (a.y + this.size))
       .pop();
     if (tab == undefined) return;
     this.tableList.splice(this.tableList.indexOf(tab!!), 1);
@@ -260,7 +283,7 @@ export class TableListComponent implements OnInit {
   /**
    * Draws all the tables in the tableList to the canvas
    */
-  private draw() {
+  private draw(): void {
     for (let each of this.tableList) {
       if (each == undefined) continue;
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
@@ -272,7 +295,7 @@ export class TableListComponent implements OnInit {
   /**
    * Used to clear the canvas
    */
-  private clearScreen() {
+  private clearScreen(): void {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
   }
