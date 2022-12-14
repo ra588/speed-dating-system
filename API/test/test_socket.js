@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { getSocket } from '../Socket/socket.js';
 import { WebSocket } from 'ws';
+import { socketPort } from '../constants.js';
 
-const socket_port = 12345;
+const socket_port = socketPort;
 const socket = getSocket(socket_port);
 var num = 0;
 
