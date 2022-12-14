@@ -1,0 +1,8 @@
+<input #imageInput type="file" accept="image/*" (change)="onFileSelected($event)">
+
+<div *ngIf="image" class="img-preview-container">
+    <div class="img-preview" [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
+    </div>
+</div>
+
+<img *ngIf="imgUrl" src="{{ imgUrl }}" alt="picture">

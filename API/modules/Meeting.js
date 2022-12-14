@@ -1,6 +1,11 @@
 import { Schema as _Schema, model } from 'mongoose';
 const Schema = _Schema;
 
+/**
+ * module for meeting
+ * @author anton byström
+ */
+
 var meetingSchema = new Schema({
     User1: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
     User2: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
