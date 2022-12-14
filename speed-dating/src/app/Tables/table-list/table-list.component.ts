@@ -68,7 +68,7 @@ export class TableListComponent implements OnInit {
   }
 
   /**
-   * CLamp the table to inside the square
+   * CLamp the table to inside the square, and to a multiple of 5
    * @param table is the table to clamp
    * @return the table with it's values clamped
    */
@@ -82,6 +82,12 @@ export class TableListComponent implements OnInit {
     }
     if(table.x < 0) {
       table.x = 0
+    }
+    if(table.x % 5 != 0) {
+      table.x -= table.x % 5;
+    }
+    if(table.y % 5 != 0) {
+      table.y -= table.y % 5;
     }
     return table;
   }
@@ -154,7 +160,6 @@ export class TableListComponent implements OnInit {
     const newTable = this.isInside(newEvent);
     if (newTable != undefined) {
       this.temp = newTable;
-      console.log(newTable)
     }
   }
 
@@ -164,6 +169,7 @@ export class TableListComponent implements OnInit {
   public finishMove(): void {
     if (this.temp == undefined) return;
     this.tableList.push(this.temp!!);
+    console.log(this.temp);
     this.temp = undefined;
     this.test = false;
     this.clearScreen();
