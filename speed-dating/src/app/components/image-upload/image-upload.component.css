@@ -1,0 +1,15 @@
+.img-preview-container {
+    position: relative;
+
+}
+.img-preview {
+    background: center center no-repeat;
+    background-size: contain;
+    height: 116px;
+    width: 116px;
+}
+
+img {
+    height: 300px;
+    width: 300px;
+}

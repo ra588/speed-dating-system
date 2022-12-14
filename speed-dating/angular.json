@@ -99,6 +99,10 @@
     }
   },
   "cli": {
+<<<<<<< HEAD
     "analytics": "36e98baf-910c-4f89-8fff-0fadbfbde723"
+=======
+    "analytics": false
+>>>>>>> 6e59567d9b51bd5846cc200f4fce15d90081de13
   }
 }

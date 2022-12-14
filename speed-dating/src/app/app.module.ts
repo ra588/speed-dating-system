@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { HttpClientModule } from '@angular/common/http'
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -13,6 +14,9 @@ import { MeetingTableComponent } from './components/user/meeting-table/meeting-t
 import { EventComponent } from './components/organizer/event/event.component';
 import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
+import { ImageUploadComponent } from './components/image-upload/image-upload.component';
+import { LoginFormComponent } from './app/login-form/login-form.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -26,13 +30,17 @@ import { FlaggedComponent } from './components/organizer/flagged/flagged.compone
     MeetingTableComponent,
     EventComponent,
     ParticipantInfoComponent,
-    FlaggedComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule
+    FlaggedComponent,
+    ImageUploadComponent,
+    LoginFormComponent
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule,
+    FormsModule
+  ]
 })
 export class AppModule { }
