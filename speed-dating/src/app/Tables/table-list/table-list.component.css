@@ -3,9 +3,9 @@
 }
 
 .columns {
-  display: flex;
-  flex-direction: column;
 }
 
 .single_column {
+  display: flex;
+  flex-direction: column;
 }

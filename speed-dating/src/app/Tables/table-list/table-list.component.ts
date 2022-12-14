@@ -71,8 +71,7 @@ export class TableListComponent implements OnInit {
     this.canvasheight = this.canvasEl.nativeElement.clientHeight;
     this.canvasEl.nativeElement.width = this.canvaswidth;
     this.canvasEl.nativeElement.height = this.canvasheight;
-    this.size = (this.canvaswidth / this.size);
-    this.size -= this.size % 10;
+    this.size = 20;
     this.cdref.detectChanges();
 
     this.tables = {
@@ -212,7 +211,6 @@ export class TableListComponent implements OnInit {
     this.test = true;
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
-    console.log("Pressed: ", newEvent, newTable);
     if (newTable != undefined) {
       this.temp = newTable;
     }
@@ -242,8 +240,6 @@ export class TableListComponent implements OnInit {
    */
   private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
-    console.log("x: ", event.x, "y: ", event.y);
-    console.log(rect);
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
