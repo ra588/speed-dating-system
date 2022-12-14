@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
+import { mongoDBUrl } from "./constants.js"
 
 // Mongo database url
-const url = "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.net/Speed-Dating"
+const url = mongoDBUrl;
 
 // Mongo database connection
 mongoose.connect(url, { useNewUrlParser: true });
