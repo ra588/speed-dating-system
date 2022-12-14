@@ -6,6 +6,11 @@ import { Tables } from '../Tables';
   templateUrl: './display-tables.component.html',
   styleUrls: ['./display-tables.component.css']
 })
+/**
+ * Component to handle displaying a set table-map
+ * @input tables - a {@link Tables}
+ * @input chosenIndex - a number
+ */
 export class DisplayTablesComponent implements OnInit {
   @ViewChild("myCanvas") canvasEl: ElementRef | undefined;
   private context: CanvasRenderingContext2D | undefined;
@@ -17,6 +22,9 @@ export class DisplayTablesComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  /**
+   * Displays the list of gotten tables, and set the one that the user is to be seated at
+   */
   ngAfterViewInit() {
     this.context = (
       this.canvasEl!!.nativeElement as HTMLCanvasElement

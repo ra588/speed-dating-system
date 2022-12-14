@@ -8,6 +8,10 @@ import { Tables } from '../Tables';
   templateUrl: './table-list.component.html',
   styleUrls: ['./table-list.component.css']
 })
+/**
+ * Component to handle creating a map of tables
+ * @output a {@link Tables}
+ */
 export class TableListComponent implements OnInit {
   @Output("tables") getTables: EventEmitter<Tables> = new EventEmitter<Tables>();
   private tables: Tables;
@@ -27,6 +31,9 @@ export class TableListComponent implements OnInit {
 
   public numTable: number = 3;
 
+  /**
+   * Creating all the tables for the tablelist
+   */
   constructor(
     private cdref: ChangeDetectorRef,
   ) {
@@ -48,6 +55,12 @@ export class TableListComponent implements OnInit {
   private test: boolean = false;
   private obs: Observable<any> | undefined = undefined;
 
+  /**
+   * After the screen is ready, display the map, 
+   * also:
+   *  sets up the observable for the mouse
+   *  sets the this.tables
+   */
   ngAfterViewInit() {
     this.context = (
       this.canvasEl!!.nativeElement as HTMLCanvasElement
