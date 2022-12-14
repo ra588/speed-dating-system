@@ -39,8 +39,9 @@ export class TableListComponent implements OnInit {
         const newTable = this.getMousePos(event);
         if (newTable != undefined) {
           newTable.chosen = this.temp.chosen;
-          this.draw();
+          this.clearScreen();
           this.drawBox(newTable);
+          this.draw();
           this.temp.x = newTable.x;
           this.temp.y = newTable.y;
           this.temp.chosen = this.temp.chosen;
@@ -51,7 +52,6 @@ export class TableListComponent implements OnInit {
 
   public move(event: any) {
     this.test = true;
-    console.log(this.tableList);
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
     if (newTable != undefined) {
@@ -65,24 +65,31 @@ export class TableListComponent implements OnInit {
     this.tableList.push(this.temp!!);
     this.temp = undefined;
     this.test = false;
+    this.clearScreen();
     this.draw();
   }
 
   private getMousePos(event: any): any {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
     return {
-      x: event.x - rect.x,
-      y: event.y - rect.y,
+      x: event.clientX - rect.x - this.size / 2,
+      y: event.clientY - rect.y - this.size / 2,
     };
   }
 
   private isInside(event: Table): Table | undefined {
-    return this.tableList
-      .filter(a => event.x >= a.x && event.y >= a.y)
-      .filter(a => event.x <= a.x + this.size && event.y <= a.y + this.size)
+    const tab = this.tableList
+      .filter((a: Table) => event.x >= a.x && event.y >= a.y)
+      .filter((a: Table) => event.x <= a.x + this.size && event.y <= a.y + this.size)
       .pop();
+    if(tab == undefined) return;
+    this.tableList.splice(this.tableList.indexOf(tab!!), 1);
+    return tab;
   }
 
+  /**
+   * Paint a single given table
+   */
   private drawBox(event: Table) {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
@@ -95,13 +102,16 @@ export class TableListComponent implements OnInit {
    * Draws something using the context we obtained earlier on
    */
   private draw() {
-    let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
-    this.context!!.clearRect(0, 0, rect.width, rect.height);
     for (let each of this.tableList) {
       if(each == undefined) continue;
       let color = (!each.chosen) ? "#FF0000" : "#00FF00";
       this.context!!.fillStyle = color
       this.context!!.fillRect(each.x, each.y, this.size, this.size);
     }
+  }
+
+  private clearScreen() {
+    let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
+    this.context!!.clearRect(0, 0, rect.width, rect.height);
   }
 }
