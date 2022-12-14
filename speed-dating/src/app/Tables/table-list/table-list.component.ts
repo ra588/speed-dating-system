@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
 import { Table } from '../table/table';
 import { Tables } from '../Tables';
@@ -9,7 +9,8 @@ import { Tables } from '../Tables';
   styleUrls: ['./table-list.component.css']
 })
 export class TableListComponent implements OnInit {
-  @Output("tables") tables: Tables;
+  @Output("tables") getTables: EventEmitter<Tables> = new EventEmitter<Tables>();
+  private tables: Tables;
   private tableList: Array<Table> = [];
   /** Template reference to the canvas element */
   public size = 20;
@@ -34,7 +35,7 @@ export class TableListComponent implements OnInit {
     }
     this.numTable = this.tableList.length;
     this.tables = {
-      tableList : this.tableList,
+      tableList: this.tableList,
       size: this.size,
       width: this.canvaswidth,
       height: this.canvasheight,
@@ -55,6 +56,13 @@ export class TableListComponent implements OnInit {
     this.canvaswidth = this.canvasEl!!.nativeElement.width;
     this.canvasheight = this.canvasEl!!.nativeElement.height;
     this.cdref.detectChanges();
+
+    this.tables = {
+      tableList: this.tableList,
+      size: this.size,
+      width: this.canvaswidth,
+      height: this.canvasheight,
+    };
 
     this.draw();
 
@@ -81,20 +89,20 @@ export class TableListComponent implements OnInit {
    * @return the table with it's values clamped
    */
   private clampTable(table: Table): Table {
-    if(table.y + this.size > this.canvasheight)
+    if (table.y + this.size > this.canvasheight)
       table.y = this.canvasheight - this.size;
-    if(table.x + this.size > this.canvaswidth)
+    if (table.x + this.size > this.canvaswidth)
       table.x = this.canvaswidth - this.size;
-    if(table.y < 0) {
+    if (table.y < 0) {
       table.y = 0
     }
-    if(table.x < 0) {
+    if (table.x < 0) {
       table.x = 0
     }
-    if(table.x % 5 != 0) {
+    if (table.x % 5 != 0) {
       table.x -= table.x % 5;
     }
-    if(table.y % 5 != 0) {
+    if (table.y % 5 != 0) {
       table.y -= table.y % 5;
     }
     return table;
@@ -114,6 +122,7 @@ export class TableListComponent implements OnInit {
     });
     this.draw();
     this.tables.width = this.canvaswidth;
+    this.getTables.emit(this.tables);
   }
 
   /**
@@ -130,6 +139,7 @@ export class TableListComponent implements OnInit {
     });
     this.draw();
     this.tables.height = this.canvasheight;
+    this.getTables.emit(this.tables);
   }
 
   /**
@@ -148,6 +158,7 @@ export class TableListComponent implements OnInit {
     this.clearScreen();
     this.draw();
     this.tables.tableList = this.tableList;
+    this.getTables.emit(this.tables);
   }
 
   /**
@@ -160,6 +171,7 @@ export class TableListComponent implements OnInit {
     this.clearScreen();
     this.draw();
     this.tables.size = this.size;
+    this.getTables.emit(this.tables);
   }
 
   /**
@@ -186,6 +198,7 @@ export class TableListComponent implements OnInit {
     this.clearScreen();
     this.draw();
     this.tables.tableList = this.tableList;
+    this.getTables.emit(this.tables);
   }
 
   /**
