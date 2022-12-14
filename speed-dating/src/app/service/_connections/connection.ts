@@ -1,12 +1,12 @@
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AppConstants } from '../constants';
+import { AppConstants } from '../../constants';
 // Interfaces
-import { Profile } from '../Interfaces/Profile';
-import { Meeting } from '../Interfaces/Meeting';
-import { DateResult } from '../Interfaces/DateResult';
-import { Event } from '../Interfaces/Event';
+import { Profile } from '../../Interfaces/Profile';
+import { Meeting } from '../../Interfaces/Meeting';
+import { DateResult } from '../../Interfaces/DateResult';
+import { Event } from '../../Interfaces/Event';
 
 const API_URL = AppConstants.herokuURL;
 

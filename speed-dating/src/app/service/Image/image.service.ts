@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { AppConstants } from '../constants';
+import { AppConstants } from '../../constants';
 /**
  * Uploads a image to aws and gets the url back
  * @author anton byström

@@ -9,7 +9,9 @@
     width: 116px;
 }
 
-img {
+.img-view {
+    background: center center no-repeat;
+    background-size: contain;
     height: 300px;
     width: 300px;
 }
