@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http'
-
+import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './components/login/login.component';
@@ -17,6 +17,8 @@ import { FlaggedComponent } from './components/organizer/flagged/flagged.compone
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
+import { DisplayMeetingsComponent } from './components/user/display-meetings/display-meetings.component';
+import { ChunkPipe } from './pipes/chunk.pipe';
 
 @NgModule({
   declarations: [
@@ -32,7 +34,9 @@ import { FormsModule } from '@angular/forms';
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
-    LoginFormComponent
+    LoginFormComponent,
+    DisplayMeetingsComponent,
+    ChunkPipe
   ],
   providers: [],
   bootstrap: [AppComponent],
@@ -40,7 +44,9 @@ import { FormsModule } from '@angular/forms';
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    FormsModule
+    FormsModule,
+    CommonModule
   ]
 })
 export class AppModule { }
+
