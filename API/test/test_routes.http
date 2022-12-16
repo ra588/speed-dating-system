@@ -234,7 +234,6 @@ GET {{url}}/event
 // Expected HTTP response status code: 200
 GET {{url}}/event/123
 
-
 ###############################################
 
 // Test: Post (add) a event with all required data
@@ -242,14 +241,36 @@ GET {{url}}/event/123
 // Expected response: the added user object (json)
 # @name addevent
 POST {{url}}/event HTTP/1.1
-content-type: application/json
+Content-Type: application/json
 
 {
-   "Location": "Östersund",
-   "Map": "",
-   "Date": "2022-12-12",
-   "Participants": [{{uuid2}}],
-   "Meetings": []
+  "Location": "Östersund",
+  "Map": "",
+  "Tables": {
+    "tableList": [
+      {
+        "x": 1,
+        "y": 1,
+        "index": 0
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "index": 1
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "index": 2
+      }
+    ],
+    "size": 20,
+    "width": 300,
+    "height": 150
+  },
+  "Date": "2022-12-12",
+  "Participants": [{{uuid2}}],
+  "Meetings": []
 }
 
 ###############################################

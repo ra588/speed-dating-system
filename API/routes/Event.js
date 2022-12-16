@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import eventSchema from '../modules/Event.js';
-import tableSchema from '../modules/Tables.js';
 const router = Router();
 
 /**
@@ -38,23 +37,12 @@ router.route("").post(function(req, res) {
       return res.status(404).send(err);
     }
     if (event === null) {
-      const tables = new tableSchema();
       newEvent.Location = data.Location;
       newEvent.Map = data.Map;
       newEvent.Date = data.Date;
       newEvent.Participants = data.Participants;
       newEvent.Meetings = data.Meetings;
-
-      tables.size = data.tables.size;
-      tables.width = data.tables.width;
-      tables.height = data.tables.height;
-      tables.tableList = data.tables.tableList;
-
-      tables.save((err) => {
-        if (err) {
-          return res.status(400).send(err);
-        }
-      })
+      newEvent.Tables = tables;
 
       newEvent.save(function(err) {
         if (err) {
