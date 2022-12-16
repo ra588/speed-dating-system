@@ -38,7 +38,7 @@ export class TableListComponent implements OnInit {
     private cdref: ChangeDetectorRef,
   ) {
     for (let i = 0; i < this.numTable; i++) {
-      this.tableList.push({ x: i, y: i, chosen: false, index: i })
+      this.tableList.push({ x: i, y: i, index: i })
     }
     this.numTable = this.tableList.length;
     this.tables = {
@@ -89,10 +89,8 @@ export class TableListComponent implements OnInit {
       if (this.test && this.temp != undefined) {
         const newTable = this.clampTable(this.getMousePos(event));
         if (newTable != undefined) {
-          newTable.chosen = this.temp.chosen;
           this.temp.x = newTable.x;
           this.temp.y = newTable.y;
-          this.temp.chosen = this.temp.chosen;
           // Clear and redraw the screen
           this.clearScreen();
           this.drawBox(newTable);
@@ -173,7 +171,7 @@ export class TableListComponent implements OnInit {
     this.numTable = num;
     this.cdref.detectChanges();
     if (num > this.tableList.length) {
-      this.tableList.push({ x: 0, y: 0, chosen: false, index: this.tableList.length });
+      this.tableList.push({ x: 0, y: 0, index: this.tableList.length });
     } else {
       this.tableList.pop();
     }
@@ -236,14 +234,13 @@ export class TableListComponent implements OnInit {
   /**
    * Used to accurately get the position of the mouse
    * @param event is the mouseevent
-   * @return a Table with x and y set ( and chosen, though remove that )
+   * @return a Table with x and y set
    */
   private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
-      chosen: false,
       index: 0,
     };
   }
@@ -270,7 +267,7 @@ export class TableListComponent implements OnInit {
   private drawBox(event: Table) {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
-    let color = (!event.chosen) ? "#FF0000" : "#00FF00";
+    let color = "#FF0000";
     this.context!!.fillStyle = color
     this.context!!.fillRect(event.x, event.y, this.size, this.size);
   }
@@ -281,7 +278,7 @@ export class TableListComponent implements OnInit {
   private draw(): void {
     for (let each of this.tableList) {
       if (each == undefined) continue;
-      let color = (!each.chosen) ? "#FF0000" : "#00FF00";
+      let color = "#FF0000";
       this.context!!.fillStyle = color
       this.context!!.fillRect(each.x, each.y, this.size, this.size);
     }

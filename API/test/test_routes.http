@@ -269,7 +269,7 @@ Content-Type: application/json
     "height": 150
   },
   "Date": "2022-12-12",
-  "Participants": [{{uuid2}}],
+  "Participants": [],
   "Meetings": []
 }
 

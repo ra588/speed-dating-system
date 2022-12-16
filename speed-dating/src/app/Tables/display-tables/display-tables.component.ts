@@ -30,12 +30,6 @@ export class DisplayTablesComponent implements OnInit {
       this.canvasEl!!.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
-    this.tables?.tableList
-    .forEach(a => {
-      if(a.index == this.chosenIndex)
-        a.chosen = true;
-    })
-
     this.clearScreen();
     this.draw();
   }
@@ -53,7 +47,7 @@ export class DisplayTablesComponent implements OnInit {
     if(this.tables == undefined || this.context == undefined) return;
     for (let each of this.tables.tableList) {
       if (each == undefined) continue;
-      let color = (!each.chosen) ? "#FF0000" : "#00FF00";
+      let color = (!(each.index == this.chosenIndex)) ? "#FF0000" : "#00FF00";
       this.context.fillStyle = color
       this.context.fillRect(each.x, each.y, this.tables.size, this.tables.size);
     }
