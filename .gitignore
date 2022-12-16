@@ -1,4 +1,7 @@
 .vscode
+.fleet
+*/.fleet
+*/.vscode
 /node_modules
 npm-debug.log
 .DS_Store
