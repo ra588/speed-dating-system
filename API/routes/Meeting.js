@@ -2,6 +2,11 @@ import { Router } from 'express';
 import meetingSchema from '../modules/Meeting.js';
 const router = Router();
 
+/**
+ * routes for handing meetings
+ * @author anton byström
+ */
+
 // Fetches all meetings
 router.route("").get((req, res) => {
     meetingSchema.find(function(err, meeting) {

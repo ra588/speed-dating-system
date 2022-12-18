@@ -1,9 +1,10 @@
 import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
+import { mongoDB } from "./constants.js"
 
 // Mongo database url
-const url = "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.net/Speed-Dating"
+const url = mongoDB;
 
 // Mongo database connection
 mongoose.connect(url, { useNewUrlParser: true });
@@ -31,6 +32,7 @@ import Profile from "./routes/Profile.js";
 import Event from "./routes/Event.js";
 import Meeting from "./routes/Meeting.js";
 import DateResults from "./routes/Date-results.js";
+import ImageUpload from "./routes/images.js";
 
 
 // keywords for the backend
@@ -38,3 +40,4 @@ index.use('/api/profile', Profile);
 index.use('/api/event', Event);
 index.use('/api/meeting', Meeting);
 index.use('/api/dateResults', DateResults);
+index.use('/api/imageUpload', ImageUpload);
