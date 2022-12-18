@@ -1,4 +1,7 @@
 import { Component, OnInit, } from '@angular/core';
+import { Connection } from 'src/app/_connections/connection';
+import { Profile } from 'src/app/Interfaces/Profile';
+
 
 @Component({
   selector: 'app-login-form',
@@ -16,8 +19,10 @@ export class LoginFormComponent implements OnInit {
 
     username: string = "";
     password: string = "";
-    
-  
+
+    private userNameDB: string = "";
+    private passwordDB: string = "";
+    private organizer: boolean = false;
 
   ngOnInit(): void {
     // Set the auto-login timer
@@ -29,10 +34,19 @@ export class LoginFormComponent implements OnInit {
     
     
     // Perform the login using the username and password
-    if(this.username == "test" && this.password == "test")
+    if(this.username == this.userNameDB && this.password == this.passwordDB)
     {
-      // If the login is successful, do something here
-      setTimeout(() => this.autoLogout(), this.autoLogoutTimeout * 1000);
+      // If the login is successful, redirect to the right site
+      this.loadFromDB();
+      
+      if(this.organizer)
+      {
+        window.location.href = 'https://www.google.com/';
+      }
+      else
+      {
+        window.location.href = 'https://www.bing.com/';
+      }
     }
     else
     {
@@ -41,8 +55,9 @@ export class LoginFormComponent implements OnInit {
     }
   }
 
-  autoLogout() {
-    // Perform the auto-login using the saved user credentials
-    alert("LOGGED OUT!")
+  loadFromDB()
+  {
+    
+
   }
 }
