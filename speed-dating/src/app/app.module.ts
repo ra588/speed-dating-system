@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http'
 import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { TableListComponent } from './Tables/table-list/table-list.component';
+import { DisplayTablesComponent } from './Tables/display-tables/display-tables.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/user/register/register.component';
 import { TableInfoComponent } from './components/organizer/table-info/table-info.component';
@@ -22,6 +25,9 @@ import { ChunkPipe } from './pipes/chunk.pipe';
 @NgModule({
   declarations: [
     AppComponent,
+    TableListComponent,
+    DisplayTablesComponent,
+    ImageUploadComponent,
     LoginComponent,
     RegisterComponent,
     TableInfoComponent,
