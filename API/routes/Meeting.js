@@ -43,11 +43,11 @@ router.route("").post(function(req, res) {
             if (data.User1 === "" || data.User2 === "") {
                 return res.status(404).send({"message" : "users are required"});
             }
-            newMeeting.User1 = data.User1;
-            newMeeting.User2 = data.User2;
-            newMeeting.Table = data.Table;
-            newMeeting.User1Results = data.User1Results;
-            newMeeting.User2Results = data.User2Results;
+            newMeeting.user1 = data.user1;
+            newMeeting.user2 = data.user2;
+            newMeeting.table = data.table;
+            newMeeting.user1Results = data.user1Results;
+            newMeeting.user2Results = data.user2Results;
 
             newMeeting.save(function (err) {
                 if (err) {
@@ -66,11 +66,12 @@ router.route("/:id").put(function(req, res) {
     const data = req.body;
 
     meetingSchema.findByIdAndUpdate(req.params.id, {
-        $set: { User1: data.User1,
-            User2: data.User2,
-            Table: data.Table,
-            User1Results: data.User1Results,
-            User2Results: data.User2Results}
+        $set: { 
+            User1: data.user1,
+            user2: data.user2,
+            table: data.table,
+            user1Results: data.user1Results,
+            user2Results: data.user2Results}
     }, function(err, meeting) {
         if (err) {
             return res.status(404).send({"error" : "meeting not found"});

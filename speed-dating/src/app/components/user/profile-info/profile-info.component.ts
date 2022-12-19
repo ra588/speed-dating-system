@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Connection } from '../../../service/_connections/connection'
 
 @Component({
   selector: 'app-profile-info',
@@ -7,9 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ProfileInfoComponent implements OnInit {
 
-  constructor() { }
+  constructor(private api: Connection) { }
+
 
   ngOnInit(): void {
+    this.api.getProfile("anton 123").subscribe(s => console.log(s))
   }
 
 }

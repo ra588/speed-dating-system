@@ -40,10 +40,10 @@ router.route("").post(function(req, res) {
             if (data.User === "") {
                 return res.status(404).send({"message" : "user are required"});
             }
-            newResults.User = data.User;
-            newResults.ShareDetails = data.ShareDetails;
-            newResults.Disinterests = data.Disinterests;
-            newResults.Description = data.Description;
+            newResults.user = data.user;
+            newResults.shareDetails = data.shareDetails;
+            newResults.disinterests = data.disinterests;
+            newResults.description = data.description;
 
             newResults.save(function (err) {
                 if (err) {
@@ -62,11 +62,12 @@ router.route("/:id").put(function(req, res) {
     const data = req.body;
 
     resultsSchema.findByIdAndUpdate({
-        $set: { User1: data.User1,
-            User2: data.User2,
-            Table: data.Table,
-            User1Results: data.User1Results,
-            User2Results: data.User2Results}
+        $set: { 
+            user1: data.user1,
+            user2: data.user2,
+            table: data.table,
+            user1Results: data.user1Results,
+            user2Results: data.user2Results}
     }, function(err, results) {
         if (err) {
             return res.status(404).send({"error" : "results not found"});

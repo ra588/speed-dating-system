@@ -25,8 +25,8 @@ export class Connection {
    * @param user - the user to get
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
-  getProfile(user: string): Observable<Profile> {
-    return this.http.get<Profile>(API_URL + 'profile/' + user, { responseType: 'json' });
+  getProfile(login: string): Observable<Profile> {
+    return this.http.get<Profile>(API_URL + 'profile/' + login, { responseType: 'json' });
   }
 
   /**
