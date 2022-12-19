@@ -8,7 +8,8 @@ import { Meeting } from '../../Interfaces/Meeting';
 import { DateResult } from '../../Interfaces/DateResult';
 import { Event } from '../../Interfaces/Event';
 
-const API_URL = AppConstants.herokuURL;
+const API_URL = AppConstants.localURL;
+//const API_URL = AppConstants.herokuURL;
 
 @Injectable({
     providedIn: 'root'
