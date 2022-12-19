@@ -1,5 +1,0 @@
-<div class="row" *ngFor="let row of meetings | chunk:3; let i = index">
-  <div class="col" *ngFor="let meeting of row">
-    <app-meeting-table [meeting]="meeting" [isActive]="true"></app-meeting-table>
-  </div>
-</div>

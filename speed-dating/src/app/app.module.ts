@@ -11,13 +11,12 @@ import { MeetingInfoComponent } from './components/user/meeting-info/meeting-inf
 import { ProfileInfoComponent } from './components/user/profile-info/profile-info.component';
 import { InterestsComponent } from './components/user/interests/interests.component';
 import { MeetingTableComponent } from './components/user/meeting-table/meeting-table.component';
-import { EventComponent } from './components/organizer/event/event.component';
 import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
-import { DisplayMeetingsComponent } from './components/user/display-meetings/display-meetings.component';
+import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { ChunkPipe } from './pipes/chunk.pipe';
 
 @NgModule({
@@ -30,12 +29,11 @@ import { ChunkPipe } from './pipes/chunk.pipe';
     ProfileInfoComponent,
     InterestsComponent,
     MeetingTableComponent,
-    EventComponent,
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
     LoginFormComponent,
-    DisplayMeetingsComponent,
+    DisplayEventsComponent,
     ChunkPipe
   ],
   providers: [],

@@ -1,0 +1,24 @@
+<section id="event-container">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <td>Location</td>
+        <td>Map</td>
+        <td>Date</td>
+        <td>Participants</td>
+        <td>Meetings</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of events; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ event.location }}</td>
+        <td>{{ event.map }}</td>
+        <td>{{ event.date }}</td>
+        <td>{{ event.participants }}</td>
+        <td>{{ event.meetings }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

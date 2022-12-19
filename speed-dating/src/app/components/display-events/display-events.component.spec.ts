@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DisplayMeetingsComponent } from './display-meetings.component';
+import { DisplayEventsComponent } from './display-events.component';
 
 describe('DisplayMeetingsComponent', () => {
-  let component: DisplayMeetingsComponent;
-  let fixture: ComponentFixture<DisplayMeetingsComponent>;
+  let component: DisplayEventsComponent;
+  let fixture: ComponentFixture<DisplayEventsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DisplayMeetingsComponent ]
+      declarations: [ DisplayEventsComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DisplayMeetingsComponent);
+    fixture = TestBed.createComponent(DisplayEventsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
