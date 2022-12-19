@@ -7,10 +7,10 @@ const Schema = _Schema;
  */
 
 var resultSchema = new Schema({
-    User: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
-    ShareDetails: Boolean,
-    Disinterests: [String],
-    Description: String
+    user: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
+    shareDetails: Boolean,
+    disinterests: [String],
+    description: String
 })
 
 export default model('Date-result', resultSchema)
