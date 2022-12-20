@@ -15,6 +15,6 @@ export class DisplayEventsComponent implements OnInit {
 
   ngOnInit(): void {
     this.connection.getEvents().subscribe(
-      (events: Array<Event>) => this.events.push(events));
+      (events: Array<Event>) => this.events = events);
   }
 }
