@@ -15,7 +15,7 @@
         <td>{{ i + 1 }}</td>
         <td>{{ event.location }}</td>
         <td>{{ event.map }}</td>
-        <td>{{ event.date }}</td>
+        <td>{{ event.date | date:'yyyy-MM-dd' }}</td>
         <td>{{ event.participants }}</td>
         <td>{{ event.meetings }}</td>
       </tr>
