@@ -2,12 +2,12 @@ import { Event } from "./Event";
 
 export interface Profile {
   _id: string,
-  UserName: string,
-  Sex: string,
+  username: string,
+  ex: string,
   name: string,
   organizer: boolean,
   picture: string,
-  phonenumber: number,
+  phoneNumber: number,
   description: string,
   interests: Array<string>,
   events: Array<Event>

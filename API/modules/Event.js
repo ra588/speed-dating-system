@@ -7,7 +7,7 @@ const Schema = _Schema;
  * @author Sven Englsperger Raswill
  */
 var eventSchema = new Schema({
-  location: { type: _Schema.Types.ObjectId, ref: 'Tables' },
+  location: String,
   tables: {
     tableList: [{
       x: Number,
