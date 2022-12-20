@@ -11,7 +11,7 @@ export class AppConstants {
     // heroku api connection url
     public static get herokuURL(): string { return "https://dt198g-speed-dating.herokuapp.com/api/"; }
     // mongoDB connection url
-    public static get mongoDB(): string { return "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.net/Speed-Dating"; }
+    public static get mongoDB(): string { return "mongodb+srv://miunStudentAnton:studentCloud@dt190g.lpdi2.mongodb.net/Speed-Dating/"; }
 
     /**
      * socket

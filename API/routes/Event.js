@@ -9,13 +9,17 @@ const router = Router();
 
 // Fetches all events
 router.route("").get((req, res) => {
-  eventSchema.find(function(err, event) {
-    if (err) {
-      return res.status(404).send(err);
-    }
-    return res.status(200).json(event)
-  })
-})
+  eventSchema.find()
+      .populate('participants')
+      .populate('meetings')
+      .exec((err, event) => {
+        if (err) {
+          return res.status(404).send(err);
+        }
+        return res.status(200).json(event);
+      });
+});
+
 
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
@@ -37,12 +41,12 @@ router.route("").post(function(req, res) {
       return res.status(404).send(err);
     }
     if (event === null) {
-      newEvent.Location = data.Location;
-      newEvent.Map = data.Map;
-      newEvent.Date = data.Date;
-      newEvent.Participants = data.Participants;
-      newEvent.Meetings = data.Meetings;
-      newEvent.Tables = tables;
+      newEvent.location = data.Location;
+      newEvent.map = data.map;
+      newEvent.date = data.date;
+      newEvent.participants = data.participants;
+      newEvent.meetings = data.meetings;
+      newEvent.tables = date.tables;
 
       newEvent.save(function(err) {
         if (err) {
@@ -62,11 +66,11 @@ router.route("/:id").put(function(req, res) {
 
   eventSchema.findByIdAndUpdate(req.params.id, {
     $set: {
-      Location: data.Location,
-      Map: data.Map,
-      Date: data.Date,
-      Participants: data.Participants,
-      Meetings: data.Meetings
+      location: data.location,
+      map: data.map,
+      date: data.date,
+      participants: data.participants,
+      meetings: data.meetings
     }
   }, function(err, event) {
     if (err) {

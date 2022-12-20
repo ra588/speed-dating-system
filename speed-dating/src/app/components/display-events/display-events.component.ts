@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Connection } from "../../service/_connections/connection";
-import { Event } from "../../Interfaces/Event"
+import { Event } from "../../Interfaces/Event";
+import { DatePipe } from '@angular/common';
+
 
 
 @Component({
@@ -15,6 +17,13 @@ export class DisplayEventsComponent implements OnInit {
 
   ngOnInit(): void {
     this.connection.getEvents().subscribe(
-      (events: Array<Event>) => this.events.push(events));
+      (events: Array<Event>) => {
+        this.events = events;
+        for (let event of events) {
+          for (let participant of event.participants) {
+            console.log(participant);
+          }
+        }
+      });
   }
 }
