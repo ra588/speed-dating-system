@@ -19,12 +19,17 @@ router.route("").get((req, res) => {
 
 // Fetches profile with specified id
 router.route("/:id").get((req, res) => {
-    profileSchema.findById(req.params.id, function(err, profile) {
+    const user = req.params.id.split(" ");
 
+    profileSchema.findOne({userName: user[0]}, function(err, profile) {
         if (err) {
             return res.status(404).json(err);
         }
-        return res.status(200).json(profile);
+        if (profile.password !== user[1]) {
+            res.status(404).json({"error" : "Wrong password"})
+        } else {
+            return res.status(200).json(profile);
+        }
     });
 })
 
@@ -33,20 +38,21 @@ router.route("").post(function(req, res) {
     var newProfile = new profileSchema();
     var data = req.body;
 
-    profileSchema.findOne({UserName: data.UserName}, function(err, profile) {
+    profileSchema.findOne({userName: data.userName}, function(err, profile) {
         if (err) {
             return res.status(404).json(err);
         }
         if (profile === null) {
-            newProfile.UserName = data.UserName;
-            newProfile.Name = data.Name;
-            newProfile.Password = data.Password;
-            newProfile.Organizer = data.Organizer;
-            newProfile.Picture = data.Picture;
-            newProfile.PhoneNumber = data.PhoneNumber;
-            newProfile.Description = data.Description;
-            newProfile.Interests = data.Interests;
-            newProfile.Events = data.Events;
+            newProfile.userName = data.userName;
+            newProfile.name = data.name;
+            newProfile.sex = data.sex;
+            newProfile.password = data.password;
+            newProfile.organizer = data.organizer;
+            newProfile.picture = data.picture;
+            newProfile.phoneNumber = data.phoneNumber;
+            newProfile.description = data.description;
+            newProfile.interests = data.interests;
+            newProfile.events = data.events;
 
             newProfile.save(function (err) {
                 if (err) {
@@ -65,14 +71,17 @@ router.route("/:id").put(function(req, res) {
     const data = req.body;
 
     profileSchema.findByIdAndUpdate(req.params.id, {
-        $set: { Name: data.Name, 
-            Password: data.Password,
-            Organizer: data.Organizer,
-            Picture: data.Picture,
-            PhoneNumber: data.PhoneNumber,
-            Description: data.Description,
-            Interests: data.Interests,
-            Events: data.Events}
+        $set: { 
+            userName: data.userName,
+            name: data.name, 
+            sex: data.sex,
+            password: data.password,
+            organizer: data.organizer,
+            picture: data.picture,
+            phoneNumber: data.phoneNumber,
+            description: data.description,
+            interests: data.interests,
+            events: data.events}
     }, function(err, profile) {
         if (err) {
             return res.status(404).json({"error" : "profile not found"});

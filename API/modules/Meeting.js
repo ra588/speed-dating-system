@@ -7,11 +7,11 @@ const Schema = _Schema;
  */
 
 var meetingSchema = new Schema({
-    User1: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
-    User2: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
-    Table: Number,
-    User1Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'},
-    User2Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'}
+    user1: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
+    user2: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
+    table: Number,
+    user1Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'},
+    user2Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'}
 })
 
 export default model('Meeting', meetingSchema);
