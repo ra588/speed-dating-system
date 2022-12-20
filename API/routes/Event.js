@@ -11,7 +11,19 @@ const router = Router();
 router.route("").get((req, res) => {
   eventSchema.find()
       .populate('participants')
-      .populate('meetings')
+      .populate({
+        path: 'meetings',
+        populate: [
+          {
+            path: 'user1',
+            model: 'Profile'
+          },
+          {
+            path: 'user2',
+            model: 'Profile'
+          }
+        ]
+      })
       .exec((err, event) => {
         if (err) {
           return res.status(404).send(err);
