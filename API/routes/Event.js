@@ -9,13 +9,17 @@ const router = Router();
 
 // Fetches all events
 router.route("").get((req, res) => {
-  eventSchema.find(function(err, event) {
-    if (err) {
-      return res.status(404).send(err);
-    }
-    return res.status(200).json(event)
-  })
-})
+  eventSchema.find()
+      .populate('participants')
+      .populate('meetings')
+      .exec((err, event) => {
+        if (err) {
+          return res.status(404).send(err);
+        }
+        return res.status(200).json(event);
+      });
+});
+
 
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
