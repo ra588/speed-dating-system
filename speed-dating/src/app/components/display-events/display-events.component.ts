@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import { Connection } from "../../service/_connections/connection";
 import { Event } from "../../Interfaces/Event";
+import { Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import {Profile} from "../../Interfaces/Profile";
 
 
 
@@ -12,9 +14,10 @@ import { DatePipe } from '@angular/common';
 })
 export class DisplayEventsComponent implements OnInit {
   header: string = "Upcoming events";
+  @Input() profile: Profile | undefined;
   events: Array<Event> = [];
 
-  constructor(private connection: Connection) { }
+  constructor(private connection: Connection, private router: Router) { }
 
   ngOnInit(): void {
     this.connection.getEvents().subscribe(
@@ -22,5 +25,8 @@ export class DisplayEventsComponent implements OnInit {
         this.events = events;
         console.log(this.events)
       });
+
+    // when the display-events is initially loaded, all events will be shown
+    this.router.navigate(['/all-events']);
   }
 }
