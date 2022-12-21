@@ -20,6 +20,8 @@ import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { ChunkPipe } from './pipes/chunk.pipe';
+import { AllEventsComponent } from './components/display-events/all-events/all-events.component';
+import { PersonalEventsComponent } from './components/display-events/personal-events/personal-events.component';
 
 @NgModule({
   declarations: [
@@ -39,7 +41,9 @@ import { ChunkPipe } from './pipes/chunk.pipe';
     ImageUploadComponent,
     LoginFormComponent,
     DisplayEventsComponent,
-    ChunkPipe
+    ChunkPipe,
+    AllEventsComponent,
+    PersonalEventsComponent
   ],
   providers: [],
   bootstrap: [AppComponent],

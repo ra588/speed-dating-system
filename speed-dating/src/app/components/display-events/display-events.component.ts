@@ -11,7 +11,8 @@ import { DatePipe } from '@angular/common';
   styleUrls: ['./display-events.component.css']
 })
 export class DisplayEventsComponent implements OnInit {
-  events: Array<Event> = []
+  header: string = "Upcoming events";
+  events: Array<Event> = [];
 
   constructor(private connection: Connection) { }
 

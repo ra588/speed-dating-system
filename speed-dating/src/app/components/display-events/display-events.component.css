@@ -17,3 +17,11 @@ th {
   background-color: #333333;
   color: white;
 }
+
+h2 {
+  padding: 10px;
+}
+
+nav {
+  padding: 5px;
+}

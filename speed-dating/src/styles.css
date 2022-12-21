@@ -12,3 +12,7 @@ body {
     background-color: #c5d5cb;
     font-family: 'Open Sans', sans-serif;
 }
+
+.center {
+  text-align: center;
+}
