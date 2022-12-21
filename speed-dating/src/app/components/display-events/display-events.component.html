@@ -16,8 +16,20 @@
         <td>{{ event.location }}</td>
         <td>{{ event.map }}</td>
         <td>{{ event.date | date:'yyyy-MM-dd' }}</td>
-        <td>{{ event.participants }}</td>
-        <td>{{ event.meetings }}</td>
+        <td>
+          <ul>
+            <li *ngFor="let participant of event.participants">
+              {{ participant.userName }}
+            </li>
+          </ul>
+        </td>
+        <td>
+          <ul>
+            <li *ngFor="let meeting of event.meetings; index as i">
+              Meeting {{ i + 1 }}: {{ meeting.user1.userName }} and {{ meeting.user2.userName }}
+            </li>
+          </ul>
+        </td>
       </tr>
     </tbody>
   </table>

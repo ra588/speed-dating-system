@@ -9,7 +9,7 @@ const router = Router();
 
 // Fetches all events
 router.route("").get((req, res) => {
-  eventSchema.find()
+  eventSchema.find().lean()
       .populate('participants')
       .populate({
         path: 'meetings',
@@ -24,11 +24,17 @@ router.route("").get((req, res) => {
           }
         ]
       })
-      .exec((err, event) => {
+      .exec((err, events) => {
         if (err) {
           return res.status(404).send(err);
         }
-        return res.status(200).json(event);
+        events.forEach(event => {
+          event.meetings.forEach(meeting => {
+            meeting.user1 = {_id: meeting.user1._id, userName: meeting.user1.userName};
+            meeting.user2 = {_id: meeting.user2._id, userName: meeting.user2.userName};
+          });
+        });
+        return res.status(200).json(events);
       });
 });
 

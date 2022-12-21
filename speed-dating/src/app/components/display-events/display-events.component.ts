@@ -19,11 +19,7 @@ export class DisplayEventsComponent implements OnInit {
     this.connection.getEvents().subscribe(
       (events: Array<Event>) => {
         this.events = events;
-        for (let event of events) {
-          for (let participant of event.participants) {
-            console.log(participant);
-          }
-        }
+        console.log(this.events)
       });
   }
 }
