@@ -22,11 +22,11 @@ export class Connection {
 
   /**
    * Used to get a singel profile
-   * @param user - the user to get
+   * @param credentials - the username and password of the user to get
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
-  getProfile(login: string): Observable<Profile> {
-    return this.http.get<Profile>(API_URL + 'profile/' + login, { responseType: 'json' });
+  getProfile(credentials: string): Observable<Profile> {
+    return this.http.get<Profile>(API_URL + 'profile/' + credentials, { responseType: 'json' });
   }
 
   /**

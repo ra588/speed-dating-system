@@ -1,41 +1,8 @@
 <h2 class="center">{{ header }}</h2>
 <nav class="center">
-  <a routerLink="/all-events">All Events</a> |
-  <a routerLink="/personal-events">My Events</a>
+  <a routerLink="/all-events/{{ credentials }}">All Events</a> |
+  <a routerLink="/personal-events/{{ credentials }}">My Events</a>
 </nav>
 <section id="event-container">
-  <table>
-    <thead>
-      <tr>
-        <td></td>
-        <td>Location</td>
-        <td>Map</td>
-        <td>Date</td>
-        <td>Participants</td>
-        <td>Meetings</td>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let event of events; index as i">
-        <td>{{ i + 1 }}</td>
-        <td>{{ event.location }}</td>
-        <td>{{ event.map }}</td>
-        <td>{{ event.date | date:'yyyy-MM-dd' }}</td>
-        <td>
-          <ul>
-            <li *ngFor="let participant of event.participants">
-              {{ participant.userName }}
-            </li>
-          </ul>
-        </td>
-        <td>
-          <ul>
-            <li *ngFor="let meeting of event.meetings; index as i">
-              Meeting {{ i + 1 }}: {{ meeting.user1.userName }} and {{ meeting.user2.userName }}
-            </li>
-          </ul>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <router-outlet></router-outlet>
 </section>
