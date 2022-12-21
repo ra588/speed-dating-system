@@ -14,7 +14,8 @@ import { Profile } from "../../Interfaces/Profile";
 })
 export class DisplayEventsComponent implements OnInit {
   header: string = "Upcoming events";
-  @Input() credentials: string = "";
+  // @Input() credentials: string = "";
+  credentials: string = "anton 123";
   events: Array<Event> = [];
 
   constructor(private connection: Connection, private router: Router) { }

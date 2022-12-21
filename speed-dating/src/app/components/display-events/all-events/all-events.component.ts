@@ -24,13 +24,19 @@ export class AllEventsComponent implements OnInit {
 
     this.connection.getProfile(this.credentials).subscribe((profile: Profile) => {
       this.profile = profile;
+      console.log(this.profile)
     });
 
     this.connection.getEvents().subscribe(
       (events: Array<Event>) => {
         this.events = events;
-        console.log(this.events);
       });
   }
 
+  getEventColor(event: Event): { [key: string]: boolean } {
+    return {
+      'green': event.participants.some(p => p.userName === this.profile?.userName),
+      'red': !event.participants.some(p => p.userName === this.profile?.userName),
+    };
+  }
 }

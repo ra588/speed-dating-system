@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import {ActivatedRoute} from "@angular/router";
+import {Connection} from "../../../service/_connections/connection";
 
 @Component({
   selector: 'app-personal-events',
@@ -7,7 +9,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PersonalEventsComponent implements OnInit {
 
-  constructor() { }
+  constructor(private route: ActivatedRoute, private connection: Connection) { }
 
   ngOnInit(): void {
   }
