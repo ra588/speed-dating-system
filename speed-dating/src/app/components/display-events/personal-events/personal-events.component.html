@@ -1,1 +1,31 @@
-<p>personal-events works!</p>
+<table>
+  <thead>
+  <tr>
+    <td></td>
+    <td>Location</td>
+    <td>Map</td>
+    <td>Date</td>
+    <td>Participants</td>
+    <td>Meetings</td>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="green" *ngFor="let event of personalEvents; index as i">
+    <td>{{ i + 1 }}</td>
+    <td>{{ event.location }}</td>
+    <td>{{ event.map }}</td>
+    <td>{{ event.date | date:'yyyy-MM-dd' }}</td>
+    <td>
+      <ng-container *ngFor="let participant of event.participants; index as i">{{ participant.userName }}<ng-container *ngIf="i < event.participants.length - 1">, </ng-container>
+      </ng-container>
+    </td>
+    <td>
+      <ul>
+        <li *ngFor="let meeting of event.meetings; index as i">
+          Meeting {{ i + 1 }}: {{ meeting.user1.userName }} and {{ meeting.user2.userName }}
+        </li>
+      </ul>
+    </td>
+  </tr>
+  </tbody>
+</table>

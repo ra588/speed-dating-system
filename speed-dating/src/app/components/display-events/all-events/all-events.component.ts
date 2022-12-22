@@ -24,7 +24,6 @@ export class AllEventsComponent implements OnInit {
 
     this.connection.getProfile(this.credentials).subscribe((profile: Profile) => {
       this.profile = profile;
-      console.log(this.profile)
     });
 
     this.connection.getEvents().subscribe(

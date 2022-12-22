@@ -5,7 +5,7 @@ import {PersonalEventsComponent} from "./components/display-events/personal-even
 
 const routes: Routes = [
   { path: 'all-events/:profile', component: AllEventsComponent },
-  { path: 'personal-events/profile', component: PersonalEventsComponent },
+  { path: 'personal-events/:profile', component: PersonalEventsComponent },
   { path: '**', redirectTo: '' }
 ];
 

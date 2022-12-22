@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import eventSchema from '../modules/Event.js';
+import profileSchema from '../modules/Profile.js';
 const router = Router();
 
 /**
@@ -48,6 +49,40 @@ router.route("/:id").get((req, res) => {
     return res.status(200).json(event);
   });
 })
+
+router.route("/personalEvent/:id").get((req, res) => {
+  const userId = req.params.id;
+  console.log(userId)
+
+  eventSchema.find({ participants: userId }).lean()
+      .populate('participants')
+      .populate({
+        path: 'meetings',
+        populate: [
+          {
+            path: 'user1',
+            model: 'Profile'
+          },
+          {
+            path: 'user2',
+            model: 'Profile'
+          }
+        ]
+      })
+      .exec((err, events) => {
+        if (err) {
+          return res.status(404).send(err);
+        }
+        events.forEach(event => {
+          event.meetings.forEach(meeting => {
+            meeting.user1 = {_id: meeting.user1._id, userName: meeting.user1.userName};
+            meeting.user2 = {_id: meeting.user2._id, userName: meeting.user2.userName};
+          });
+        });
+        console.log(events)
+        return res.status(200).json(events);
+      });
+});
 
 // Creates a new event
 router.route("").post(function(req, res) {
