@@ -41,18 +41,32 @@ export class OrgMeetingPageComponent implements OnInit {
       });
   }
 
+  /**
+   * Start to edit an event
+   */
   editEvent(): void {
     this.edit = true;
   }
 
+  /**
+   * Done editing an event
+   */
   saveEvent(): void {
     this.edit = false;
   }
 
+  /**
+   * Handles recieving an event with Tables
+   * @param tables are the recieved {@link Tables}
+   */
   getTables(tables: Tables): void {
     this.tables = tables;
   }
 
+  /**
+   * Used to recieve which index was clicked
+   * @param event is the index-number of the clicked table
+   */
   clickedIndex(event: Number): void {
     console.log(event);
   }
