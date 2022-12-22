@@ -12,7 +12,6 @@ var eventSchema = new Schema({
     tableList: [{
       x: Number,
       y: Number,
-      index: Number
     }],
     size: Number,
     width: Number,

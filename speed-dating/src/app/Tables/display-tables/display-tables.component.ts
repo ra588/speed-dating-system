@@ -25,7 +25,7 @@ export class DisplayTablesComponent implements OnInit {
   @Output('tableIndex') tableIndex = new EventEmitter<Number>();
   private context: CanvasRenderingContext2D | undefined;
   @Input() tables: Tables | undefined;
-  @Input() chosenIndex: number = 0;
+  @Input() chosenIndex: number = -1;
 
   constructor() { }
 
@@ -55,7 +55,6 @@ export class DisplayTablesComponent implements OnInit {
     return {
       x: event.x - rect.x - this.tables!!.size / 2,
       y: event.y - rect.y - this.tables!!.size / 2,
-      index: 0,
     };
   }
 
@@ -66,8 +65,8 @@ export class DisplayTablesComponent implements OnInit {
   public pressTable(event: any): void {
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
-    if (newTable?.index == undefined) return;
-    this.tableIndex.emit(newTable?.index);
+    if (newTable == undefined) return;
+    this.tableIndex.emit(this.tables?.tableList.findIndex(a => a === newTable));
   }
 
   /**
@@ -85,7 +84,6 @@ export class DisplayTablesComponent implements OnInit {
       )
       .pop();
     if (tab == undefined) return;
-    this.tables?.tableList.splice(this.tables?.tableList.indexOf(tab!!), 1);
     return tab;
   }
 
@@ -102,7 +100,7 @@ export class DisplayTablesComponent implements OnInit {
     if (this.tables == undefined || this.context == undefined) return;
     for (let each of this.tables.tableList) {
       if (each == undefined) continue;
-      let color = !(each.index == this.chosenIndex) ? '#FF0000' : '#00FF00';
+      let color = !(this.tables.tableList.findIndex(a => a === each) == this.chosenIndex) ? '#FF0000' : '#00FF00';
       this.context.fillStyle = color;
       this.context.fillRect(each.x, each.y, this.tables.size, this.tables.size);
     }

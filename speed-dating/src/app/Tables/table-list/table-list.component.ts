@@ -44,12 +44,7 @@ export class TableListComponent implements OnInit {
   /**
    * Creating all the tables for the tablelist
    */
-  constructor(private cdref: ChangeDetectorRef) {
-    for (let i = 0; i < this.numTable; i++) {
-      this.tableList.push({ x: i, y: i, index: i });
-    }
-    this.numTable = this.tableList.length;
-  }
+  constructor(private cdref: ChangeDetectorRef) { }
 
   ngOnInit(): void { }
 
@@ -69,10 +64,11 @@ export class TableListComponent implements OnInit {
     ).getContext('2d')!!;
 
     if (this.tables == undefined) {
+      for (let i = 0; i < this.numTable; i++) {
+        this.tableList.push({ x: i, y: i });
+      }
       this.canvaswidth = this.canvasEl.nativeElement.clientWidth;
       this.canvasheight = this.canvasEl.nativeElement.clientHeight;
-      this.canvasEl.nativeElement.width = this.canvaswidth;
-      this.canvasEl.nativeElement.height = this.canvasheight;
       this.size = 20;
       this.tables = {
         tableList: this.tableList,
@@ -85,9 +81,10 @@ export class TableListComponent implements OnInit {
       this.size = this.tables.size;
       this.canvaswidth = this.tables.width;
       this.canvasheight = this.tables.height;
-      this.canvasEl.nativeElement.width = this.canvaswidth;
-      this.canvasEl.nativeElement.height = this.canvasheight;
     }
+    this.canvasEl.nativeElement.width = this.canvaswidth;
+    this.canvasEl.nativeElement.height = this.canvasheight;
+    this.numTable = this.tableList.length;
 
     this.cdref.detectChanges();
     // Redraw the screen
@@ -180,7 +177,7 @@ export class TableListComponent implements OnInit {
     this.numTable = num;
     this.cdref.detectChanges();
     if (num > this.tableList.length) {
-      this.tableList.push({ x: 0, y: 0, index: this.tableList.length });
+      this.tableList.push({ x: 0, y: 0 });
     } else {
       this.tableList.pop();
     }
@@ -249,7 +246,6 @@ export class TableListComponent implements OnInit {
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
-      index: 0,
     };
   }
 
