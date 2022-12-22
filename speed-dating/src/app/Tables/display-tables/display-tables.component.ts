@@ -30,6 +30,8 @@ export class DisplayTablesComponent implements OnInit {
       this.canvasEl!!.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
+    this.canvasEl!!.nativeElement.width = this.tables?.width;
+    this.canvasEl!!.nativeElement.height = this.tables?.height;
     this.clearScreen();
     this.draw();
   }

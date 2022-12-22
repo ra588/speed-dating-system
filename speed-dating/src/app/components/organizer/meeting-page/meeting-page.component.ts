@@ -10,18 +10,34 @@ import { Tables } from 'src/app/Tables/Tables';
 export class MeetingPageComponent implements OnInit {
 
   tables: Tables | undefined;
+  edit: Boolean = false;
+
   constructor(
     private conn: Connection
   ) {
-    conn.getEvent('').subscribe({
-      next: (data) => {
-        this.tables = data.tables;
-      }
-    }
-    )
   }
 
   ngOnInit(): void {
+    this.conn.getEvent('')
+      .subscribe({
+        next: (data) => {
+          this.tables = data.tables;
+        },
+        error: (err) => {
+          console.log(err);
+        }
+      });
   }
 
+  editEvent(): void {
+    this.edit = true;
+  }
+
+  saveEvent(): void {
+    this.edit = false;
+  }
+
+  getTables(tables: Tables): void {
+    this.tables = tables;
+  }
 }

@@ -9,7 +9,6 @@ import { TableListComponent } from './Tables/table-list/table-list.component';
 import { DisplayTablesComponent } from './Tables/display-tables/display-tables.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/user/register/register.component';
-import { TableInfoComponent } from './components/organizer/table-info/table-info.component';
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { ProfileInfoComponent } from './components/user/profile-info/profile-info.component';
 import { InterestsComponent } from './components/user/interests/interests.component';
@@ -30,7 +29,6 @@ import { MeetingPageComponent } from './components/organizer/meeting-page/meetin
     ImageUploadComponent,
     LoginComponent,
     RegisterComponent,
-    TableInfoComponent,
     MeetingInfoComponent,
     ProfileInfoComponent,
     InterestsComponent,
