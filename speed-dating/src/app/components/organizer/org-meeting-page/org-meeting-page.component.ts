@@ -52,4 +52,8 @@ export class OrgMeetingPageComponent implements OnInit {
   getTables(tables: Tables): void {
     this.tables = tables;
   }
+
+  clickedIndex(event: Number): void {
+    console.log(event);
+  }
 }

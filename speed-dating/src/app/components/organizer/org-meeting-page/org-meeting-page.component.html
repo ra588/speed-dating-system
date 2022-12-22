@@ -7,6 +7,7 @@
     <app-display-tables
       *ngIf="tables != undefined"
       [tables]="tables"
+      (tableIndex)="clickedIndex($event)"
     ></app-display-tables>
     <input type="button" (click)="editEvent()" value="BUTTON" />
   </aside>
