@@ -1,0 +1,20 @@
+<section>
+  <p>meeting-page works!</p>
+  <ul *ngFor="let profile of profiles">
+    <li>{{ profile.name }}</li>
+  </ul>
+  <aside *ngIf="!edit">
+    <app-display-tables
+      *ngIf="tables != undefined"
+      [tables]="tables"
+    ></app-display-tables>
+    <input type="button" (click)="editEvent()" value="BUTTON" />
+  </aside>
+  <aside *ngIf="edit">
+    <app-table-list
+      [tables]="tables"
+      (tables)="getTables($event)"
+    ></app-table-list>
+    <input type="button" (click)="saveEvent()" value="BUTTON" />
+  </aside>
+</section>
