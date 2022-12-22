@@ -20,6 +20,7 @@ import { FlaggedComponent } from './components/organizer/flagged/flagged.compone
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
+import { MeetingPageComponent } from './components/organizer/meeting-page/meeting-page.component';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,8 @@ import { FormsModule } from '@angular/forms';
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
-    LoginFormComponent
+    LoginFormComponent,
+    MeetingPageComponent
   ],
   providers: [],
   bootstrap: [AppComponent],

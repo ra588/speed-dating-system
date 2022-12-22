@@ -15,3 +15,5 @@ npm-debug.log
 
 /tags
 **/tags
+
+.projectionist.json
