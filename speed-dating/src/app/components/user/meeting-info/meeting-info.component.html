@@ -1,17 +1,17 @@
-<div>
-    <label>
+<body>
+    <label class="image">
         <div class="profileImage" *ngIf="profile">
             <img src="{{profile.picture}}" alt="User picture">
         </div>
         {{ profile?.name }}
     </label>
-    <label>
+    <label class="description">
         Description
         <textarea name="description" id="" cols="30" rows="10">{{profile?.description}}</textarea>
     </label>
-    <div class="intrests">
-        <li *ngFor="let i of profile?.interests">
-            {{i}}
-        </li>
+    <div class="div-intrests">
+        <ul class="intrests" *ngFor="let i of profile?.interests" data-columns="3">
+            <ul>{{i}}</ul>
+        </ul>
     </div>
-</div>
+</body>
