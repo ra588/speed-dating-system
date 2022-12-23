@@ -22,7 +22,7 @@ export class Connection {
 
   /**
    * Used to get a singel profile
-   * @param user - the user to get
+   * @param login - the user to get
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   getProfile(login: string): Observable<Profile> {
@@ -98,7 +98,8 @@ export class Connection {
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
   putEvent(id: string, updateEvent: Event): Observable<Event> {
-    return this.http.post<Event>(API_URL + 'event/' + id, { body: updateEvent });
+    console.log(id);
+    return this.http.put<Event>(API_URL + 'event/' + id, { body: updateEvent });
   }
 
   /**

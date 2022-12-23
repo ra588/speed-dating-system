@@ -60,9 +60,11 @@ router.route("").post(function(req, res) {
 router.route("/:id").put(function(req, res) {
   const data = req.body;
 
+  console.log(data);
   eventSchema.findByIdAndUpdate(req.params.id, {
     $set: {
       location: data.location,
+      tables: data.tables,
       map: data.map,
       date: data.date,
       participants: data.participants,

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Event } from 'src/app/Interfaces/Event';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
@@ -18,6 +19,7 @@ export class OrgMeetingPageComponent implements OnInit {
   @Input() eventID: string = "";
   tables: Tables | undefined;
   profiles: Array<Profile> = [];
+  event: Event | undefined;
   edit: Boolean = false;
 
   constructor(
@@ -32,6 +34,8 @@ export class OrgMeetingPageComponent implements OnInit {
     this.conn.getEvent(this.eventID)
       .subscribe({
         next: (data) => {
+          console.log(data)
+          this.event = data;
           this.tables = data.tables;
           this.profiles = data.participants;
         },
@@ -53,6 +57,10 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   saveEvent(): void {
     this.edit = false;
+    this.event!!.tables = this.tables!!;
+    this.conn.putEvent(this.eventID, this.event!!).subscribe(
+      data => console.log(data)
+    );
   }
 
   /**

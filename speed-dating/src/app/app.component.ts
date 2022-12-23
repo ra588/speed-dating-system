@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'speed-dating';
-  eventID = "";
+  eventID = "639448cc504b35e613e02655";
 
   constructor() {
   }
