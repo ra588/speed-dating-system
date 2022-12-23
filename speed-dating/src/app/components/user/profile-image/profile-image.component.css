@@ -1,10 +1,11 @@
 .profile {
     height: 300px;
+    width: 70vw;
 }
 
 .profileImage {
-    width: 250px;
-    height: 250px;
+    width: 70vw;
+    height: 70vw;
     text-align: center;
 }
 
@@ -16,4 +17,9 @@ img {
 
 p {
     margin-top: 5px;
+    text-transform: capitalize;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
 }
