@@ -17,7 +17,6 @@ import { Tables } from 'src/app/Tables/Tables';
 export class OrgMeetingPageComponent implements OnInit {
 
   @Input() eventID: string = "";
-  tables: Tables | undefined;
   profiles: Array<Profile> = [];
   event: Event | undefined;
   edit: Boolean = false;
@@ -36,7 +35,6 @@ export class OrgMeetingPageComponent implements OnInit {
         next: (data) => {
           console.log(data)
           this.event = data;
-          this.tables = data.tables;
           this.profiles = data.participants;
         },
         error: (err) => {
@@ -57,7 +55,7 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   saveEvent(): void {
     this.edit = false;
-    this.event!!.tables = this.tables!!;
+    console.log(this.event!!);
     this.conn.putEvent(this.eventID, this.event!!).subscribe(
       data => console.log(data)
     );
@@ -68,7 +66,7 @@ export class OrgMeetingPageComponent implements OnInit {
    * @param tables are the recieved {@link Tables}
    */
   getTables(tables: Tables): void {
-    this.tables = tables;
+    this.event!!.tables = tables;
   }
 
   /**

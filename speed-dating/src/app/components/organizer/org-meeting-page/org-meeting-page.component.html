@@ -4,15 +4,15 @@
   </ul>
   <aside *ngIf="!edit">
     <app-display-tables
-      *ngIf="tables != undefined"
-      [tables]="tables"
+      *ngIf="event?.tables != undefined"
+      [tables]="event?.tables"
       (tableIndex)="clickedIndex($event)"
     ></app-display-tables>
     <input type="button" (click)="editEvent()" value="BUTTON" />
   </aside>
   <aside *ngIf="edit">
     <app-table-list
-      [tables]="tables"
+      [tables]="event?.tables"
       (tables)="getTables($event)"
     ></app-table-list>
     <input type="button" (click)="saveEvent()" value="BUTTON" />

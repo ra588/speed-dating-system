@@ -1,5 +1,5 @@
-import { Router } from 'express';
-import eventSchema from '../modules/Event.js';
+import { Router } from "express";
+import eventSchema from "../modules/Event.js";
 const router = Router();
 
 /**
@@ -13,9 +13,9 @@ router.route("").get((req, res) => {
     if (err) {
       return res.status(404).send(err);
     }
-    return res.status(200).json(event)
-  })
-})
+    return res.status(200).json(event);
+  });
+});
 
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
@@ -23,9 +23,10 @@ router.route("/:id").get((req, res) => {
     if (err) {
       return res.status(404).send(err);
     }
+    console.log(event);
     return res.status(200).json(event);
   });
-})
+});
 
 // Creates a new event
 router.route("").post(function(req, res) {
@@ -48,44 +49,53 @@ router.route("").post(function(req, res) {
         if (err) {
           return res.status(400).send(err);
         }
-      })
+      });
       return res.status(201).json(newEvent);
     } else {
-      return res.status(404).send({ "message": "event id already exists" })
+      return res.status(404).send({ message: "event id already exists" });
     }
-  })
-})
+  });
+});
 
 // Updates a existing event
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
+  const data = req.body.body;
 
-  console.log(data);
-  eventSchema.findByIdAndUpdate(req.params.id, {
-    $set: {
-      location: data.location,
-      tables: data.tables,
-      map: data.map,
-      date: data.date,
-      participants: data.participants,
-      meetings: data.meetings
+  const tables = {
+    tableList: data.tables.tableList,
+    size: data.tables.size,
+    width: data.tables.width,
+    height: data.tables.height,
+  };
+  eventSchema.findByIdAndUpdate(
+    req.params.id,
+    {
+      $set: {
+        location: data.location,
+        tables: tables,
+        map: data.map,
+        date: data.date,
+        participants: data.participants,
+        meetings: data.meetings,
+      },
+    },
+    function(err, event) {
+      if (err) {
+        return res.status(404).send({ error: "event not found" });
+      }
+      return res.status(200).json(event);
     }
-  }, function(err, event) {
-    if (err) {
-      return res.status(404).send({ "error": "event not found" });
-    }
-    return res.status(200).json(event);
-  });
-})
+  );
+});
 
 // Deletes a existing event
 router.route("/:id").delete(function(req, res) {
   eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
     if (err || profile === null) {
-      return res.status(405).send({ "error": err });
+      return res.status(405).send({ error: err });
     }
-    return res.status(200).json({ "message": event + " deleted" })
-  })
-})
+    return res.status(200).json({ message: event + " deleted" });
+  });
+});
 
 export default router;
