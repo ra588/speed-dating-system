@@ -58,6 +58,10 @@ export class OrgMeetingPageComponent implements OnInit {
     });
   }
 
+  /**
+   * Used to hide and show an element that is clicked
+   * @param elem is the element to hide or show
+   */
   showHide(elem: any): void {
     if (elem.classList.contains('hidden')) elem.classList = '';
     else elem.classList += 'hidden';
