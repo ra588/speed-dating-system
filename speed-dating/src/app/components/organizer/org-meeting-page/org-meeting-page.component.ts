@@ -44,7 +44,7 @@ export class OrgMeetingPageComponent implements OnInit {
       this.eventID = this.route.snapshot.paramMap.get('eventID')!!;
     this.conn.getEvent(this.eventID).subscribe({
       next: (data) => {
-        if (true) {
+        if (data.socket) {
           // if (new Date() <= new Date(data.date)) {
           this.socket = new Socket(data.socket, AppConstants.localURL, this.obs);
         }
