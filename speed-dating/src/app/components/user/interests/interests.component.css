@@ -1,0 +1,8 @@
+.intrests {
+    float: left;
+    margin-left: 10px;
+    border-style: double;
+    border-radius: 6px;
+    padding-left: 4px;
+    padding-right: 4px;
+}

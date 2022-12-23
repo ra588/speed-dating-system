@@ -1,17 +1,21 @@
+.view {
+    height: 100vh;
+    position: relative;
+}
+
 body {
-    margin: auto;
-    width: 100%;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
 }
 
 .description {
-    margin-top: 50px;
+    padding-top: 100px;
 }
 
-.intrests {
-    float: left;
-    margin-left: 10px;
-    border-style: double;
-    border-radius: 6px;
-    padding-left: 4px;
-    padding-right: 4px;
+textarea {
+    width: 40vw;
+    height: 150px;
 }

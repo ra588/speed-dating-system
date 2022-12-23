@@ -21,6 +21,7 @@ import { ImageUploadComponent } from './components/image-upload/image-upload.com
 import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
+import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
 
 @NgModule({
   declarations: [
@@ -40,7 +41,8 @@ import { TableTemplateComponent } from './Tables/table-template/table-template.c
     FlaggedComponent,
     ImageUploadComponent,
     LoginFormComponent,
-    TableTemplateComponent
+    TableTemplateComponent,
+    ProfileImageComponent
   ],
   providers: [],
   bootstrap: [AppComponent],

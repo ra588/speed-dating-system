@@ -1,17 +1,10 @@
-<body>
-    <label class="image">
-        <div class="profileImage" *ngIf="profile">
-            <img src="{{profile.picture}}" alt="User picture">
-        </div>
-        {{ profile?.name }}
-    </label>
-    <label class="description">
-        Description
-        <textarea name="description" id="" cols="30" rows="10">{{profile?.description}}</textarea>
-    </label>
-    <div class="div-intrests">
-        <ul class="intrests" *ngFor="let i of profile?.interests" data-columns="3">
-            <ul>{{i}}</ul>
-        </ul>
-    </div>
-</body>
+<div class="view">
+    <body>
+        <app-profile-image [profile]="profile"></app-profile-image>
+        <label class="description">
+            Description
+            <textarea name="description" >{{profile?.description}}</textarea>
+        </label>
+        <app-interests [profile]="profile"></app-interests>
+    </body>
+</div>
