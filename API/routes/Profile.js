@@ -21,7 +21,9 @@ router.route("").get((req, res) => {
 router.route("/:id").get((req, res) => {
     const user = req.params.id.split(" ");
 
-    profileSchema.findOne({userName: user[0]}, function(err, profile) {
+    profileSchema.findOne({userName: user[0]})
+    .populate('events')
+    .exec(function(err, profile) {
         if (err) {
             return res.status(404).json(err);
         }
