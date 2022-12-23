@@ -1,6 +1,8 @@
+        
 .view {
     height: 100vh;
     position: relative;
+    margin: auto;
 }
 
 body {
@@ -11,13 +13,12 @@ body {
     transform: translateY(-50%);
 }
 
-
 .description {
-    margin-top: 20px;
+    margin-top: 80px;
 }
 
 textarea {
-    width: 60vw;
+    width: 300px;
     min-height: 50px;
     max-height: 150px;
     display: block;
@@ -33,5 +34,4 @@ p {
     text-align: center;
     font-family: 'Open Sans', sans-serif;
 }
-
 
