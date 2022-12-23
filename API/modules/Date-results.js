@@ -13,4 +13,4 @@ var resultSchema = new Schema({
     description: String
 })
 
-export default model('Date-result', resultSchema)
+export default model('Date-results', resultSchema)
