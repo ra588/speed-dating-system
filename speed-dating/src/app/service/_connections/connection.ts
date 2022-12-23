@@ -53,7 +53,7 @@ export class Connection {
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   putProfile(id: string, updateProfile: Profile): Observable<Profile> {
-    return this.http.post<Profile>(API_URL + 'profile/' + id, { body: updateProfile });
+    return this.http.put<Profile>(API_URL + 'profile/' + id, { body: updateProfile });
   }
 
   /**
@@ -98,7 +98,6 @@ export class Connection {
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
   putEvent(id: string, updateEvent: Event): Observable<Event> {
-    console.log(id);
     return this.http.put<Event>(API_URL + 'event/' + id, { body: updateEvent });
   }
 
@@ -144,7 +143,7 @@ export class Connection {
    * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
    */
   putMeeting(id: string, updateMeeting: Meeting): Observable<Meeting> {
-    return this.http.post<Meeting>(API_URL + 'meeting/' + id, { body: updateMeeting });
+    return this.http.put<Meeting>(API_URL + 'meeting/' + id, { body: updateMeeting });
   }
 
   /**
@@ -189,7 +188,7 @@ export class Connection {
    * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
    */
   putDateResult(id: string, updateDateResult: DateResult): Observable<DateResult> {
-    return this.http.post<DateResult>(API_URL + 'dateResult/' + id, { body: updateDateResult });
+    return this.http.put<DateResult>(API_URL + 'dateResult/' + id, { body: updateDateResult });
   }
 
   /**
