@@ -6,6 +6,7 @@ export interface Event {
   _id: string,
   location: String,
   tables: Tables,
+  socket: number,
   map: string,
   date: Date,
   participants: Array<Profile>,

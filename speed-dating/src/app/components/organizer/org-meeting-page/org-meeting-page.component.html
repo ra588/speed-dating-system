@@ -1,19 +1,29 @@
 <section class="formatting">
   <div>
+    <p>HELLO</p>
+  </div>
+  <div class="flex">
+    <aside *ngIf="!edit">
+      <input type="button" (click)="editEvent()" value="EDIT" />
+    </aside>
+    <aside *ngIf="edit">
+      <input type="button" (click)="saveEvent()" value="EDIT" />
+    </aside>
+    <input type="button" value="BACK">
+  </div>
+  <div>
     <aside *ngIf="!edit">
       <app-display-tables
         *ngIf="event?.tables != undefined"
         [tables]="event?.tables"
         (tableIndex)="clickedIndex($event)"
       ></app-display-tables>
-      <input type="button" (click)="editEvent()" value="BUTTON" />
     </aside>
     <aside *ngIf="edit">
       <app-table-list
         [tables]="event?.tables"
         (tables)="getTables($event)"
       ></app-table-list>
-      <input type="button" (click)="saveEvent()" value="BUTTON" />
     </aside>
   </div>
   <div>
@@ -28,13 +38,14 @@
           <span class="spanner border" (click)="showHide(elem)">
             <span #elem class="hidden">
               <ul>
-                <li> Description:
+                <li>
+                  Description:
                   <p class="wrap">
                     {{ profile.description }}
                   </p>
                 </li>
                 <li>
-                  Interests: 
+                  Interests:
                   <ul>
                     <li *ngFor="let int of profile.interests">
                       {{ int }}

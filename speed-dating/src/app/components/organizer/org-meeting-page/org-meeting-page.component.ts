@@ -1,53 +1,66 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Observer } from 'rxjs';
+import { AppConstants } from 'src/app/constants';
 import { Event } from 'src/app/Interfaces/Event';
 import { Profile } from 'src/app/Interfaces/Profile';
+import { Message } from 'src/app/service/Socket/Message';
+import { Socket } from 'src/app/service/Socket/socket';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 
 @Component({
   selector: 'app-org-meeting-page',
   templateUrl: './org-meeting-page.component.html',
-  styleUrls: ['./org-meeting-page.component.css']
+  styleUrls: ['./org-meeting-page.component.css'],
 })
 /**
  * Component to handle the Meeting-page, specifically for the organizer
  * @author Sven Englsperger Raswill
  */
 export class OrgMeetingPageComponent implements OnInit {
-
-  @Input() eventID: string = "";
+  @Input() eventID: string = '';
   profiles: Array<Profile> = [];
   event: Event | undefined;
+  socket: Socket | undefined;
   edit: Boolean = false;
+  obs: Observer<Message> = { 
+    next: (data) => {
+      console.log(data);
+    },
+    error: (err) => {
+      console.log(err);
+    },
+    complete: () => {}
+  };
 
   constructor(
     private conn: Connection,
     private route: ActivatedRoute,
-  ) {
-  }
+  ) {}
 
   ngOnInit(): void {
-    if(this.eventID == "")
+    if (this.eventID == '')
       this.eventID = this.route.snapshot.paramMap.get('eventID')!!;
-    this.conn.getEvent(this.eventID)
-      .subscribe({
-        next: (data) => {
-          console.log(data)
-          this.event = data;
-          this.profiles = data.participants;
-        },
-        error: (err) => {
-          console.log(err);
+    this.conn.getEvent(this.eventID).subscribe({
+      next: (data) => {
+        if (true) {
+          // if (new Date() <= new Date(data.date)) {
+          this.socket = new Socket(data.socket, AppConstants.localURL, this.obs);
         }
-      });
+        console.log(data);
+        this.event = data;
+        this.profiles = data.participants;
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
   }
 
   showHide(elem: any): void {
-    if(elem.classList.contains('hidden'))
-      elem.classList = "";
-    else
-      elem.classList += "hidden";
+    if (elem.classList.contains('hidden')) elem.classList = '';
+    else elem.classList += 'hidden';
   }
 
   /**
@@ -63,9 +76,9 @@ export class OrgMeetingPageComponent implements OnInit {
   saveEvent(): void {
     this.edit = false;
     console.log(this.event!!);
-    this.conn.putEvent(this.eventID, this.event!!).subscribe(
-      data => console.log(data)
-    );
+    this.conn
+      .putEvent(this.eventID, this.event!!)
+      .subscribe((data) => console.log(data));
   }
 
   /**
