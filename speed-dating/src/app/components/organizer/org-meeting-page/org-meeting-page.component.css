@@ -1,3 +1,23 @@
 .formatting {
-  flex: true;
+  display: grid;
+  grid: auto auto / auto 25%;
+}
+
+.border {
+  border: 2px solid black;
+}
+
+.spanner {
+  display: inline-block;
+  width: 25px;
+  height: 5px;
+}
+
+.hidden {
+  display: none;
+  border: 1px solid green;
+}
+
+.wrap {
+  overflow-wrap: true;
 }

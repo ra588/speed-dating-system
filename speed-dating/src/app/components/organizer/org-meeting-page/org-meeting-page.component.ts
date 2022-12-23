@@ -43,6 +43,13 @@ export class OrgMeetingPageComponent implements OnInit {
       });
   }
 
+  showHide(elem: any): void {
+    if(elem.classList.contains('hidden'))
+      elem.classList = "";
+    else
+      elem.classList += "hidden";
+  }
+
   /**
    * Start to edit an event
    */
