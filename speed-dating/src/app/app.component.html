@@ -1,17 +1,10 @@
-<router-outlet></router-outlet>
-<section>
-  <app-table-list (tables)="updateTables($event)"></app-table-list>
-  <app-display-tables [tables]="tables" [chosenIndex]="2"></app-display-tables>
-</section>
+
 <header></header>
 
 <main>
   <section>
-    <app-login></app-login>
+    <router-outlet></router-outlet>
   </section>
 </main>
 
 <footer></footer>
-<app-login-form></app-login-form>
-<app-image-upload></app-image-upload>
-<app-profile-info></app-profile-info>
