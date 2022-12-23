@@ -9,7 +9,10 @@ const router = Router();
 
 // Fetches all events
 router.route("").get((req, res) => {
-  eventSchema.find(function(err, event) {
+  eventSchema.find()
+  .populate('participants')
+  .populate('meetings')
+  .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);
     }

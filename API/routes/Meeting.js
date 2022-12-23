@@ -9,22 +9,27 @@ const router = Router();
 
 // Fetches all meetings
 router.route("").get((req, res) => {
-  meetingSchema.find(function(err, meeting) {
-    if (err) {
-      return res.status(404).send(err);
-    }
-    return res.status(200).json(meeting);
-  });
+  meetingSchema.find()
+    .populate("user1")
+    .populate("user2")
+    .populate("user1Results")
+    .populate("user2Results")
+    .exec(function(err, meeting) {
+      if (err) {
+        return res.status(404).send(err);
+      }
+      return res.status(200).json(meeting);
+    });
 });
 
 // Fetches specified meeting from specified id
 router.route("/:id").get(async (req, res) => {
   meetingSchema
     .findById(req.params.id)
-    .populate('user1')
-    .populate('user2')
-    .populate('user1Results')
-    .populate('user2Results')
+    .populate("user1")
+    .populate("user2")
+    .populate("user1Results")
+    .populate("user2Results")
     .exec((err, meeting) => {
       if (err) {
         return res.status(404).send(err);

@@ -9,7 +9,9 @@ const router = Router();
 
 // Fetches all Date-results
 router.route("").get((req, res) => {
-  resultsSchema.find(function(err, results) {
+  resultsSchema.find()
+  .populate('user')
+  .exec(function(err, results) {
     if (err) {
       return res.status(404).send(err);
     }
