@@ -23,7 +23,6 @@ router.route("/:id").get((req, res) => {
     if (err) {
       return res.status(404).send(err);
     }
-    console.log(event);
     return res.status(200).json(event);
   });
 });
