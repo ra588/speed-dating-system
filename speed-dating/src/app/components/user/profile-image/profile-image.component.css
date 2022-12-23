@@ -1,3 +1,7 @@
+.profile {
+    height: 300px;
+}
+
 .profileImage {
     width: 250px;
     height: 250px;
@@ -8,4 +12,12 @@ img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
+}
+
+p {
+    margin-top: 5px;
+    text-transform: capitalize;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
 }

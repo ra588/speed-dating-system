@@ -1,10 +1,10 @@
 <div class="view">
     <body>
         <app-profile-image [profile]="profile"></app-profile-image>
-        <label class="description">
-            Description
+        <div class="description">
+            <p>Description</p>
             <textarea name="description" >{{profile?.description}}</textarea>
-        </label>
+        </div>
         <app-interests [profile]="profile"></app-interests>
     </body>
 </div>
