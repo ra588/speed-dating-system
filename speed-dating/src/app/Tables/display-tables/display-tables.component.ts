@@ -3,8 +3,10 @@ import {
   ElementRef,
   EventEmitter,
   Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
   ViewChild,
 } from '@angular/core';
 import { Table } from '../Table';
@@ -20,7 +22,7 @@ import { Tables } from '../Tables';
  * @input tables - a {@link Tables}
  * @input chosenIndex - a number
  */
-export class DisplayTablesComponent implements OnInit {
+export class DisplayTablesComponent implements OnInit, OnChanges {
   @ViewChild('myCanvas') canvasEl: ElementRef | undefined;
   @Output('tableIndex') tableIndex = new EventEmitter<Number>();
   private context: CanvasRenderingContext2D | undefined;
@@ -28,6 +30,12 @@ export class DisplayTablesComponent implements OnInit {
   @Input() chosenIndex: number = -1;
 
   constructor() { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if(!this.context) return;
+    this.clearScreen();
+    this.draw();
+  }
 
   ngOnInit(): void { }
 

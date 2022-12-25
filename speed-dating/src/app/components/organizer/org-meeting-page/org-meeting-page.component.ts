@@ -9,6 +9,13 @@ import { Socket } from 'src/app/service/Socket/socket';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 
+const baseMessage: Message = {
+  name: 'placeholder',
+  message: '',
+  stage: 0,
+  code: 0,
+};
+
 @Component({
   selector: 'app-org-meeting-page',
   templateUrl: './org-meeting-page.component.html',
@@ -37,8 +44,8 @@ export class OrgMeetingPageComponent implements OnInit {
   obs: Observer<Message> = {
     next: (data) => {
       this.getEvent();
-      console.log(this.event);
       console.log(data);
+      this.baseMessage.code = 0;
     },
     error: (err) => {
       console.log(err);
@@ -55,11 +62,6 @@ export class OrgMeetingPageComponent implements OnInit {
   ngOnInit(): void {
     if (this.eventID == '')
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
-    this.getEvent();
-  }
-
-  changeEvent(value: string) {
-    this.eventID = value;
     this.getEvent();
   }
 
@@ -80,11 +82,21 @@ export class OrgMeetingPageComponent implements OnInit {
     });
   }
 
+  /**
+   * Used to start the eventID
+   */
   start(): void {
     this.started = true;
-    this.conn.getSpecSocket(this.event!!._id.toString() + "/" + this.event!!.socket.toString()).subscribe((socket) => {
-      this.socket = new Socket(socket.socket, this.obs);
-    });
+    this.conn
+      .getSpecSocket(
+        this.event!!._id.toString() + '/' + this.event!!.socket.toString()
+      )
+      .subscribe((socket) => {
+        this.socket = new Socket(socket.socket, this.obs);
+        const message = this.baseMessage;
+        message.name = this.organizer!!.name;
+        this.socket.startMeeting(message);
+      });
   }
 
   connect(): void {
@@ -96,9 +108,8 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   nextStage(): void {
     const message = this.baseMessage;
-    message.code = 2;
     message.name = this.organizer!!.name;
-    this.socket?.sendMessage(message);
+    this.socket?.changeMeetingStage(message);
   }
 
   /**
@@ -124,7 +135,13 @@ export class OrgMeetingPageComponent implements OnInit {
     this.edit = false;
     this.conn.putEvent(this.eventID, this.event!!).subscribe((data) => {
       if (data.currentStage == undefined) data.currentStage = 0;
-      this.event = data;
+      if (this.socket) {
+        const message = this.baseMessage;
+        message.name = this.organizer!!.name;
+        this.socket.sendMessage(message);
+      } else {
+        this.event = data;
+      }
     });
   }
 

@@ -56,7 +56,7 @@ class SocketHandler {
    * shuts down everything internally as well
    */
   close() {
-    console.log("CALLED")
+    console.log("CALLED");
     this.#connections.complete();
     this.#stream.complete();
     this.#server.close();
@@ -72,6 +72,7 @@ class SocketHandler {
         var new_msg = JSON.parse(msg);
         switch (new_msg.code) {
           case START:
+            em.next(new_msg);
             break;
           case NEXT:
             eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
@@ -79,18 +80,20 @@ class SocketHandler {
               eventSchema
                 .findOneAndUpdate(
                   { _id: event._id },
-                  { currentStage: event.currentStage + 1 }
+                  { currentStage: event.currentStage + 1 },
+                  { new: true }
                 )
                 .exec((err, event) => {
                   if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
                   new_msg.stage = event.currentStage;
+                  em.next(new_msg);
                 });
             });
             break;
           default:
+            em.next(new_msg);
             break;
         }
-        em.next(new_msg);
       });
     }).subscribe((e) => {
       // this.#stream.forEach(s => s.send(JSON.stringify(e)));
@@ -99,7 +102,7 @@ class SocketHandler {
 
     this.#stream.subscribe({
       next: (event) => {
-        console.log(this.#port, "EVENT",event)
+        console.log(this.#port, "EVENT", event);
         if (event != undefined) socket.send(JSON.stringify(event));
       },
       error: (err) => {
