@@ -1,3 +1,6 @@
-<div class="intrests">
+<div class="intrests" *ngIf="router.url === '/rateMeeting'">
     <p (click)="changeColor[i]=!changeColor[i]" [style.background-color]="changeColor[i]? 'red': 'transparent'" *ngFor="let interest of profile?.interests; let i = index">{{interest}}</p>
+</div>
+<div class="intrests" *ngIf="router.url !== '/rateMeeting'">
+    <p *ngFor="let interest of profile?.interests; let i = index">{{interest}}</p>
 </div>

@@ -65,8 +65,6 @@ router.route("").post(function(req, res) {
 // Updates information for user with specified id
 router.route("/:id").put(function(req, res) {
   const data = req.body.body;
-  console.log(req.params.id)
-  console.log(data)
 
   resultsSchema.findByIdAndUpdate(req.params.id,
     {
