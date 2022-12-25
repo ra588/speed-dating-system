@@ -4,13 +4,17 @@ import eventSchema from "../modules/Event.js";
 const router = Router();
 
 let socketArray = {};
-router.route("").get((req, res) => {
-  let socketNumber = Math.floor(Math.random() * 9000) + 1000;
-  socketArray[socketNumber] = { name: "placeholder" };
-  res.status(201).json({ socket: socketNumber });
-});
+router
+  .route("")
+  // Get a socket-number
+  .get((req, res) => {
+    let socketNumber = Math.floor(Math.random() * 9000) + 1000;
+    socketArray[socketNumber] = { name: "placeholder" };
+    res.status(201).json({ socket: socketNumber });
+  });
 router
   .route("/:socket")
+  // Get a socket
   .get((req, res) => {
     if (socketArray[req.params.socket] != null) {
       eventSchema.findOneAndUpdate(
@@ -25,8 +29,10 @@ router
       );
     }
   })
+  // Delete a socket
   .delete((req, res) => {
-    if (socketArray[req.params.socket] == null) return res.status(404).send({ err: "No such socket" })
+    if (socketArray[req.params.socket] == null)
+      return res.status(404).send({ err: "No such socket" });
     socketArray.splice(req.params.socket, 1);
     res.status(200).json({ socket: req.params.socket });
   });
