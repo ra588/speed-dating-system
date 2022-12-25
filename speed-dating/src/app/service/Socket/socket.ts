@@ -44,6 +44,8 @@ export class Socket {
    * @return a WebSocket-object
    */
   public sendMessage(content: Message) {
+    // TODO add the name gotten from the profile stored in memory
+    // content.name = ADD IT HERE
     this.client.send(JSON.stringify(content));
   }
 
