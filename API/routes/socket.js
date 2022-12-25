@@ -51,6 +51,7 @@ router
     if (socketArray[req.params.socket] == null)
       return res.status(404).send({ err: "No such socket" });
     // socketArray[req.params.socket].terminate();
+    socketArray[req.params.socket].close();
     socketArray.splice(req.params.socket, 1);
     res.status(200).json({ socket: req.params.socket });
   });
