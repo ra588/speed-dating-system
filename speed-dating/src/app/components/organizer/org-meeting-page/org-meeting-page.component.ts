@@ -24,9 +24,19 @@ export class OrgMeetingPageComponent implements OnInit {
   event: Event | undefined;
   socket: Socket | undefined;
   edit: Boolean = false;
-  currentMessage: Message = { name: "placeholder", stage: 0, code: 0 };
+
+  baseMessage: Message = {
+    name: "placeholder",
+    message: "",
+    stage: 0,
+    code: 0
+  };
+
+  currentMessage: Message = { name: "placeholder", message: "", stage: 0, code: 0 };
   obs: Observer<Message> = { 
     next: (data: Message) => {
+      this.currentMessage = data;
+      this.getEvent();
       console.log(data);
     },
     error: (err) => {
@@ -44,6 +54,13 @@ export class OrgMeetingPageComponent implements OnInit {
   ngOnInit(): void {
     if (this.eventID == '')
       this.eventID = this.route.snapshot.paramMap.get('eventID')!!;
+    this.getEvent();
+  }
+
+  /**
+   * Send a request to the API to get the information about the current event
+   */
+  private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
       next: (data) => {
         if (data.socket) {
@@ -61,7 +78,9 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   nextStage(): void {
-    this.socket.sendMessage({ name: "placeholder",  });
+    const message = this.baseMessage;
+    message.code = 2;
+    this.socket?.sendMessage(message);
   }
 
   /**
