@@ -1,5 +1,11 @@
+/**
+ * The codes that should be sent by the backend
+ * NONE is the "other", so it can represent not just none, but more
+ * @author Sven Englsperger Raswill
+ */
 export enum Codes {
+  NONE = 0,
   START = 1,
-  NEXT,
-  END,
+  NEXT = 2,
+  END = 3,
 }

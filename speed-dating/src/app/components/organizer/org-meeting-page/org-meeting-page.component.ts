@@ -38,7 +38,7 @@ export class OrgMeetingPageComponent implements OnInit {
     name: 'placeholder',
     message: '',
     stage: 0,
-    code: 0,
+    code: Codes.NONE,
   };
 
   obs: Observer<Message> = {
@@ -57,9 +57,7 @@ export class OrgMeetingPageComponent implements OnInit {
           break;
       }
       this.getEvent();
-      console.log(data);
-      this.baseMessage.code = baseMessage.code;
-      this.baseMessage.stage = data.stage;
+      this.baseMessage.code = Codes.NONE;
     },
     error: (err) => {
       console.log(err);
