@@ -6,21 +6,24 @@ const router = Router();
 let socketArray = {};
 router.route("").get((req, res) => {
   let socketNumber = Math.floor(Math.random() * 9000) + 1000;
+  socketArray[socketNumber] = { name: "placeholder" };
   res.status(201).json({ socket: socketNumber });
 });
 router
   .route("/:socket")
   .get((req, res) => {
-    eventSchema.findOneAndUpdate(
-      { _id: req.body.eventID },
-      { socket: req.params.socket },
-      (err, event) => {
-        if (err) return res.status(404).send(err);
-        const socket = getSocket(req.params.socket, event._id);
-        socketArray[req.params.socket] = socket;
-        res.status(200).json({ socket: req.params.socket });
-      }
-    );
+    if (socketArray[req.params.socket] != null) {
+      eventSchema.findOneAndUpdate(
+        { _id: req.body.eventID },
+        { socket: req.params.socket },
+        (err, event) => {
+          if (err) return res.status(404).send(err);
+          const socket = getSocket(req.params.socket, event._id);
+          socketArray[req.params.socket] = socket;
+          res.status(200).json({ socket: req.params.socket });
+        }
+      );
+    }
   })
   .delete((req, res) => {
     let index = socketArray.find(req.params.socket);
