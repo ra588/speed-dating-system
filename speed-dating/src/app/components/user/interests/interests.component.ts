@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
   selector: 'app-interests',
@@ -6,7 +7,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./interests.component.css']
 })
 export class InterestsComponent implements OnInit {
-
+  @Input() profile: Profile | null = null; 
+  
   constructor() { }
 
   ngOnInit(): void {
