@@ -1,0 +1,18 @@
+<div class="view">
+    <body>
+        <div class="content">
+            <app-profile-image class="image" [profile]="profile"></app-profile-image>
+            <div class="checkboxes">
+                <label><input type="checkbox" id="dislike">Any intrests you disliked?</label>
+                <label><input type="checkbox" id="contact">Share contact details?</label>
+            </div>
+            <div class="intrests">
+                <app-interests [profile]="profile"></app-interests>
+            </div>
+            <div class="description">
+                <p>Describe date</p>
+                <textarea readonly name="description" >{{profile?.description}}</textarea>
+            </div>
+        </div>
+    </body>
+</div>
