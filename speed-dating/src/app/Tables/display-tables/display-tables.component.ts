@@ -88,7 +88,6 @@ export class DisplayTablesComponent implements OnInit {
   }
 
   public updateTables(event: Tables) {
-    console.log(event);
     this.clearScreen();
     this.draw();
   }

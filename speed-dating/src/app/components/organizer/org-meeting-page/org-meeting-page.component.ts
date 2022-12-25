@@ -28,13 +28,13 @@ export class OrgMeetingPageComponent implements OnInit {
   started: boolean = false;
 
   baseMessage: Message = {
-    name: "placeholder",
-    message: "",
+    name: 'placeholder',
+    message: '',
     stage: 0,
-    code: 0
+    code: 0,
   };
 
-  obs: Observer<Message> = { 
+  obs: Observer<Message> = {
     next: (data: Message) => {
       this.getEvent();
       this.baseMessage.stage = data.stage;
@@ -43,14 +43,14 @@ export class OrgMeetingPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => {}
+    complete: () => { },
   };
 
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
-    private router: Router,
-  ) {}
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     if (this.eventID == '')
@@ -68,10 +68,10 @@ export class OrgMeetingPageComponent implements OnInit {
           // if (new Date() <= new Date(data.date)) {
           this.socket = new Socket(data.socket, this.obs);
         }
-        if(data.currentStage == undefined) data.currentStage = 0;
+        if (data.currentStage == undefined) data.currentStage = 0;
         this.event = data;
         this.profiles = data.participants;
-        if(this.organizer == undefined) this.organizer = data.organizer;
+        if (this.organizer == undefined) this.organizer = data.organizer;
       },
       error: (err) => {
         console.log(err);
@@ -110,10 +110,10 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   saveEvent(): void {
     this.edit = false;
-    console.log(this.event!!);
-    this.conn
-      .putEvent(this.eventID, this.event!!)
-      .subscribe((data) => console.log(data));
+    this.conn.putEvent(this.eventID, this.event!!).subscribe((data) => {
+      if (data.currentStage == undefined) data.currentStage = 0;
+      this.event = data;
+    });
   }
 
   /**
@@ -130,8 +130,8 @@ export class OrgMeetingPageComponent implements OnInit {
    * @param event is the index-number of the clicked table
    */
   clickedIndex(event: Number): void {
-    const meeting = this.event?.meetings.find(a => a.table == event);
-    this.router.navigateByUrl('') // TODO add the correct URL and info
+    const meeting = this.event?.meetings.find((a) => a.table == event);
+    this.router.navigateByUrl(''); // TODO add the correct URL and info
     console.log(meeting);
   }
 }
