@@ -45,7 +45,8 @@ export class OrgMeetingPageComponent implements OnInit {
     next: (data) => {
       this.getEvent();
       console.log(data);
-      this.baseMessage.code = 0;
+      this.baseMessage.code = baseMessage.code;
+      this.baseMessage.stage = data.stage;
     },
     error: (err) => {
       console.log(err);
@@ -138,6 +139,7 @@ export class OrgMeetingPageComponent implements OnInit {
       if (this.socket) {
         const message = this.baseMessage;
         message.name = this.organizer!!.name;
+        message.stage = data.currentStage;
         this.socket.sendMessage(message);
       } else {
         this.event = data;

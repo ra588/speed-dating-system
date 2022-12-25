@@ -1,9 +1,6 @@
 import { WebSocketServer } from "ws";
 import { ReplaySubject, Observable, Subject } from "rxjs";
-import { Worker } from "node:worker_threads";
-import { fileURLToPath } from "node:url";
 import eventSchema from "../modules/Event.js";
-import { localWS } from "../constants.js";
 
 const START = 1;
 const NEXT = 2;
@@ -30,7 +27,7 @@ class SocketHandler {
     this.#event = event;
 
     this.#connections = new Subject();
-    this.#stream = new Subject();
+    this.#stream = new ReplaySubject(3);
     // this.#stream = [];
     this.#connections.subscribe((e) => this.#listenToSocket(e));
 

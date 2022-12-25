@@ -1,6 +1,6 @@
 import { Observer, Subject } from 'rxjs';
 import { AppConstants } from 'src/app/constants';
-import { Websocket, WebsocketBuilder } from 'websocket-ts';
+import { ConstantBackoff, Websocket, WebsocketBuilder } from 'websocket-ts';
 import { Message } from './Message';
 
 /**
@@ -30,13 +30,8 @@ export class Socket {
       })
       .onClose((_i, _) => {
         const userAgent = navigator.userAgent.toLowerCase();
-        // TODO add phone-reconnection here
-        const phone =
-          userAgent.indexOf('android') > -1 || userAgent.indexOf('iOS') > -1;
-        // if (phone) {
-        //   setTimeout(this.client.retry(new Socket(socket, address, listener)), 500);
-        // }
       })
+      .withBackoff(new ConstantBackoff(1000))
       .build();
   }
 

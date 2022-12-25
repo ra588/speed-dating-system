@@ -33,6 +33,8 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if(!this.context) return;
+    this.canvasEl!!.nativeElement.width = this.tables?.width;
+    this.canvasEl!!.nativeElement.height = this.tables?.height;
     this.clearScreen();
     this.draw();
   }
