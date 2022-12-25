@@ -26,13 +26,9 @@ router
     }
   })
   .delete((req, res) => {
-    let index = socketArray.find(req.params.socket);
-    if (index > 0) {
-      socketArray.splice(index, 1);
-      res.status(200).json({ socket: req.params.socket });
-    } else {
-      res.status(404).json({ err: "No such socket" });
-    }
+    if (socketArray[req.params.socket] == null) return res.status(404).send({ err: "No such socket" })
+    socketArray.splice(req.params.socket, 1);
+    res.status(200).json({ socket: req.params.socket });
   });
 
 export default router;
