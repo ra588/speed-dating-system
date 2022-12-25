@@ -25,6 +25,7 @@ export class OrgMeetingPageComponent implements OnInit {
   event: Event | undefined;
   socket: Socket | undefined;
   edit: Boolean = false;
+  started: boolean = false;
 
   baseMessage: Message = {
     name: "placeholder",
@@ -67,7 +68,7 @@ export class OrgMeetingPageComponent implements OnInit {
           // if (new Date() <= new Date(data.date)) {
           this.socket = new Socket(data.socket, AppConstants.localURL, this.obs);
         }
-        console.log(data);
+        if(data.currentStage == undefined) data.currentStage = 0;
         this.event = data;
         this.profiles = data.participants;
         if(this.organizer == undefined) this.organizer = data.organizer;
