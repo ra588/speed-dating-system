@@ -35,10 +35,10 @@ export class OrgMeetingPageComponent implements OnInit {
   };
 
   obs: Observer<Message> = {
-    next: (data: Message) => {
+    next: (data) => {
       this.getEvent();
-      this.baseMessage.stage = data.stage;
-      console.log(data.message);
+      console.log(this.event);
+      console.log(data);
     },
     error: (err) => {
       console.log(err);
@@ -58,18 +58,17 @@ export class OrgMeetingPageComponent implements OnInit {
     this.getEvent();
   }
 
+  changeEvent(value: string) {
+    this.eventID = value;
+    this.getEvent();
+  }
+
   /**
    * Send a request to the API to get the information about the current event
    */
   private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
       next: (data) => {
-        if (data.socket) {
-          console.log(data)
-          // if (new Date() <= new Date(data.date)) {
-          this.socket = new Socket(data.socket, this.obs);
-          this.started = true;
-        }
         if (data.currentStage == undefined) data.currentStage = 0;
         this.event = data;
         this.profiles = data.participants;
@@ -79,6 +78,17 @@ export class OrgMeetingPageComponent implements OnInit {
         console.log(err);
       },
     });
+  }
+
+  start(): void {
+    this.started = true;
+    this.conn.getSpecSocket(this.event!!._id.toString() + "/" + this.event!!.socket.toString()).subscribe((socket) => {
+      this.socket = new Socket(socket.socket, this.obs);
+    });
+  }
+
+  connect(): void {
+    this.socket = new Socket(this.event!!.socket, this.obs);
   }
 
   /**

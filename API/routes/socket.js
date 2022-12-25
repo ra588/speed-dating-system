@@ -4,35 +4,53 @@ import eventSchema from "../modules/Event.js";
 const router = Router();
 
 let socketArray = {};
+const placeHolder = { name: "placeholder" };
 router
-  .route("")
+  .route("/:eventID")
   // Get a socket-number
-  .get((req, res) => {
+  .get(async (req, res) => {
+    if (Object.keys(socketArray).length == 0) {
+      eventSchema.find().exec((err, events) => {
+        for (let each of events) {
+          socketArray[each.socket] = placeHolder;
+        }
+      });
+    }
     let socketNumber = Math.floor(Math.random() * 9000) + 1000;
-    socketArray[socketNumber] = { name: "placeholder" };
-    res.status(201).json({ socket: socketNumber });
+    while (socketArray[socketNumber] === placeHolder)
+      socketNumber = Math.floor(Math.random() * 9000) + 1000;
+    eventSchema.findOneAndUpdate(
+      { _id: req.params.eventID },
+      { socket: socketNumber },
+      (err, event) => {
+        if (err) return res.status(404).json(err);
+        socketArray[socketNumber] = placeHolder;
+        res.status(201).json({ socket: socketNumber });
+      }
+    );
   });
 router
-  .route("/:socket")
+  .route("/:eventID/:socket")
   // Get a socket
   .get((req, res) => {
-    if (socketArray[req.params.socket] != null) {
-      eventSchema.findOneAndUpdate(
-        { _id: req.body.eventID },
-        { socket: req.params.socket },
-        (err, event) => {
-          if (err) return res.status(404).send(err);
-          const socket = getSocket(req.params.socket, event._id);
-          socketArray[req.params.socket] = socket;
-          res.status(200).json({ socket: req.params.socket });
-        }
-      );
-    }
+    eventSchema.findOne({ _id: req.params.eventID }).exec((err, event) => {
+      if (err) return res.status(404).send(err);
+      if (event.socket == 0)
+        return res.status(404).send({ err: "Need socketnumber" });
+      try {
+        const socket = getSocket(event.socket, event._id);
+        socketArray[req.params.socket] = socket;
+      } catch (e) {
+        console.log(e);
+      }
+      res.status(200).json({ socket: req.params.socket });
+    });
   })
   // Delete a socket
   .delete((req, res) => {
     if (socketArray[req.params.socket] == null)
       return res.status(404).send({ err: "No such socket" });
+    // socketArray[req.params.socket].terminate();
     socketArray.splice(req.params.socket, 1);
     res.status(200).json({ socket: req.params.socket });
   });

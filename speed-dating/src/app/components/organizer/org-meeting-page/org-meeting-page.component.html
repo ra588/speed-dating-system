@@ -1,7 +1,10 @@
 <section class="formatting">
+  <input type="text" (change)="changeEvent(temp.value)" #temp value="639448cc504b35e613e02656"/>
   <div class="flex">
     <p>Current stage: {{ event?.currentStage }}</p>
     <input *ngIf="started" type="button" (click)="nextStage()" value="CHANGE STAGE"/>
+    <input *ngIf="!started" type="button" (click)="start()" value="START"/>
+    <input type="button" (click)="connect()" value="connect"/>
   </div>
   <div class="flex">
     <aside *ngIf="!edit">

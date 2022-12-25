@@ -214,7 +214,7 @@ export class Connection {
    * @param socket - the socket to start
    * @return an {@link Observable} containing the socket-number
    */
-  getSpecSocket(socket: number): Observable<SocketInterface> {
+  getSpecSocket(socket: string): Observable<SocketInterface> {
     return this.http.get<SocketInterface>(API_URL + 'socket/' + socket);
   }
 

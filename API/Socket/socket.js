@@ -1,8 +1,9 @@
 import { WebSocketServer } from "ws";
-import { Observable, Subject } from "rxjs";
+import { ReplaySubject, Observable, Subject } from "rxjs";
 import { Worker } from "node:worker_threads";
 import { fileURLToPath } from "node:url";
 import eventSchema from "../modules/Event.js";
+import { localWS } from "../constants.js";
 
 const START = 1;
 const NEXT = 2;
@@ -26,15 +27,17 @@ class SocketHandler {
    */
   constructor(port, event) {
     this.#port = port;
+    this.#event = event;
+
     this.#connections = new Subject();
     this.#stream = new Subject();
-    this.#event = event;
+    // this.#stream = [];
+    this.#connections.subscribe((e) => this.#listenToSocket(e));
 
     this.#server = new WebSocketServer({
       port: this.#port,
+      // path: localWS,
     });
-
-    this.#connections.subscribe((e) => this.#listenToSocket(e));
   }
 
   /**
@@ -42,7 +45,8 @@ class SocketHandler {
    */
   connect() {
     this.#server.on("connection", (socket) => {
-      // console.log(socket)
+      // console.log(socket);
+      // this.#stream.push(socket);
       new Observable((e) => e.next(socket)).subscribe(this.#connections);
     });
   }
@@ -52,6 +56,7 @@ class SocketHandler {
    * shuts down everything internally as well
    */
   close() {
+    console.log("CALLED")
     this.#connections.complete();
     this.#stream.complete();
     this.#server.close();
@@ -69,22 +74,38 @@ class SocketHandler {
           case START:
             break;
           case NEXT:
-            const event = eventSchema
-              .findOne({ _id: this.#event })
-              .exec((err, event) => {
-                if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-                else event.currentStage += 1;
-              });
-            event.save();
+            eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+              if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+              eventSchema
+                .findOneAndUpdate(
+                  { _id: event._id },
+                  { currentStage: event.currentStage + 1 }
+                )
+                .exec((err, event) => {
+                  if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                  new_msg.stage = event.currentStage;
+                });
+            });
             break;
           default:
             break;
         }
         em.next(new_msg);
       });
-    }).subscribe((e) => this.#stream.next(e));
+    }).subscribe((e) => {
+      // this.#stream.forEach(s => s.send(JSON.stringify(e)));
+      this.#stream.next(e);
+    });
 
-    this.#stream.subscribe((event) => socket.send(JSON.stringify(event)));
+    this.#stream.subscribe({
+      next: (event) => {
+        console.log(this.#port, "EVENT",event)
+        if (event != undefined) socket.send(JSON.stringify(event));
+      },
+      error: (err) => {
+        console.log("ERROR: " + err);
+      },
+    });
   }
 }
 
@@ -99,9 +120,13 @@ export function getSocket(port, event) {
   // const worker = new SocketHandler(port);
   const __filename = fileURLToPath(import.meta.url);
   const socket = new SocketHandler(port, event);
-  const worker = new Worker(__filename, socket.connect());
-  worker.on("exit", (code) => {
-    if (code === 0) socket.close();
-  });
-  return worker;
+  // const worker = new Worker(__filename, socket.connect());
+  // worker.on("exit", (code) => {
+  //   console.log("Exit with", code)
+  //   if (code === 0) socket.close();
+  // });
+  // worker.on('error', (err) => {
+  //   console.log(err);
+  // })
+  return socket.connect();
 }

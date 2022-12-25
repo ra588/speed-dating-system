@@ -19,9 +19,8 @@ export class Socket {
    *        All messages come as {@link Message} objects
    */
   constructor(socket: Number, listener: Observer<Message>) {
-    const address = AppConstants.localURL;
-    const fulladdress = `wss://${address}:${socket}`;
-    this.client = new WebsocketBuilder(fulladdress)
+    const address = AppConstants.localWS + `:${socket}`;
+    this.client = new WebsocketBuilder(address)
       .onOpen((_i) => {
         this.messageObservable.subscribe(listener);
       })
