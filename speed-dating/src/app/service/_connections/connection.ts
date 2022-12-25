@@ -7,6 +7,7 @@ import { Profile } from '../../Interfaces/Profile';
 import { Meeting } from '../../Interfaces/Meeting';
 import { DateResult } from '../../Interfaces/DateResult';
 import { Event } from '../../Interfaces/Event';
+import { SocketInterface } from '../Socket/interface';
 
 const API_URL = AppConstants.localURL;
 //const API_URL = AppConstants.herokuURL;
@@ -198,5 +199,31 @@ export class Connection {
    */
   deletDateResult(id: string): Observable<DateResult> {
     return this.http.delete<DateResult>(API_URL + 'dateResult/' + id);
+  }
+
+  /**
+   * Get a socket-number
+   * @return an {@link Observable} that contains the socket-number
+   */
+  getSocket(): Observable<SocketInterface> {
+    return this.http.get<SocketInterface>(API_URL + 'socket/');
+  }
+
+  /**
+   * Given a socket-number, start a socket on the API and return the number again
+   * @param socket - the socket to start
+   * @return an {@link Observable} containing the socket-number
+   */
+  getSpecSocket(socket: number): Observable<SocketInterface> {
+    return this.http.get<SocketInterface>(API_URL + 'socket/' + socket);
+  }
+
+  /**
+   * Close a socket on the API 
+   * @param socket - is the socket to Close
+   * @return an {@link Observable} with true if the socket is closed
+   */
+  deleteSocket(socket: number): Observable<SocketInterface> {
+    return this.http.delete<SocketInterface>(API_URL + 'socket/' + socket);
   }
 }

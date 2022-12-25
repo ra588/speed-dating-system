@@ -33,7 +33,7 @@ import Event from "./routes/Event.js";
 import Meeting from "./routes/Meeting.js";
 import DateResults from "./routes/Date-results.js";
 import ImageUpload from "./routes/images.js";
-
+import Socket from "./routes/socket.js";
 
 // keywords for the backend
 index.use('/api/profile', Profile);
