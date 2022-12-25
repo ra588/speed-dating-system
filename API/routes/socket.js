@@ -5,6 +5,8 @@ const router = Router();
 
 let socketArray = {};
 const placeHolder = { name: "placeholder" };
+// TODO add in more security, such as checking for if the correct person
+// closes the connection
 router
   .route("/:eventID")
   // Get a socket-number
@@ -40,19 +42,23 @@ router
       try {
         const socket = getSocket(event.socket, event._id);
         socketArray[req.params.socket] = socket;
+        socketArray[req.params.socket].connect();
+        console.log(socketArray)
       } catch (e) {
         console.log(e);
+        return res.status(404).json({ err: "That socket is already active" })
       }
       res.status(200).json({ socket: req.params.socket });
     });
   })
   // Delete a socket
   .delete((req, res) => {
-    if (socketArray[req.params.socket] == null)
+    console.log(socketArray);
+    if(!socketArray[req.params.socket])
       return res.status(404).send({ err: "No such socket" });
     // socketArray[req.params.socket].terminate();
     socketArray[req.params.socket].close();
-    socketArray.splice(req.params.socket, 1);
+    delete socketArray[req.params.socket];
     res.status(200).json({ socket: req.params.socket });
   });
 

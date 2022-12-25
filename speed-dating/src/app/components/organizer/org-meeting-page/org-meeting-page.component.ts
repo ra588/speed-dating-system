@@ -1,13 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observer } from 'rxjs';
-import { AppConstants } from 'src/app/constants';
 import { Event } from 'src/app/Interfaces/Event';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Message } from 'src/app/service/Socket/Message';
 import { Socket } from 'src/app/service/Socket/socket';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
+import { Codes } from 'src/app/service/Socket/Codes';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -43,6 +43,19 @@ export class OrgMeetingPageComponent implements OnInit {
 
   obs: Observer<Message> = {
     next: (data) => {
+      switch(data.code) {
+        case Codes.START:
+          this.started = true;
+          break;
+        case Codes.NEXT: 
+          break;
+        case Codes.END:
+          this.socket = undefined;
+          this.started = false;
+          break;
+        default:
+          break;
+      }
       this.getEvent();
       console.log(data);
       this.baseMessage.code = baseMessage.code;
@@ -102,6 +115,17 @@ export class OrgMeetingPageComponent implements OnInit {
 
   connect(): void {
     this.socket = new Socket(this.event!!.socket, this.obs);
+    this.started = true;
+  }
+
+  close(): void {
+    // this.conn.deleteSocket(
+    //     this.event!!._id.toString() + '/' + this.event!!.socket.toString()
+    // ).subscribe((data) => {
+    //   console.log(data);
+    //   this.started = false;
+    // })
+    this.socket?.endMeeting(baseMessage);
   }
 
   /**

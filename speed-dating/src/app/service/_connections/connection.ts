@@ -223,7 +223,7 @@ export class Connection {
    * @param socket - is the socket to Close
    * @return an {@link Observable} with true if the socket is closed
    */
-  deleteSocket(socket: number): Observable<SocketInterface> {
+  deleteSocket(socket: string): Observable<SocketInterface> {
     return this.http.delete<SocketInterface>(API_URL + 'socket/' + socket);
   }
 }

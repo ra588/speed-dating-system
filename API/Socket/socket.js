@@ -4,6 +4,7 @@ import eventSchema from "../modules/Event.js";
 
 const START = 1;
 const NEXT = 2;
+const END = 3;
 
 /**
  * SocketHandler that handles listening to a socket
@@ -87,6 +88,12 @@ class SocketHandler {
                 });
             });
             break;
+          case END:
+            eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+              em.next(new_msg);
+              this.close();
+            });
+            break;
           default:
             em.next(new_msg);
             break;
@@ -129,5 +136,5 @@ export function getSocket(port, event) {
   //   console.log(err);
   //   if (code === 0) socket.close();
   // });
-  return socket.connect();
+  return socket;
 }

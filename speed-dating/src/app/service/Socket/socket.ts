@@ -2,6 +2,7 @@ import { Observer, Subject } from 'rxjs';
 import { AppConstants } from 'src/app/constants';
 import { ConstantBackoff, Websocket, WebsocketBuilder } from 'websocket-ts';
 import { Message } from './Message';
+import { Codes } from './Codes';
 
 /**
  * Class that handles the connection to a given socket
@@ -60,7 +61,7 @@ export class Socket {
    * @param token - any other information you want to send
    */
   public changeMeetingStage(token: Message) {
-    token.code = NEXT;
+    token.code = Codes.NEXT;
     this.internalSendMessage(token);
   }
 
@@ -69,11 +70,12 @@ export class Socket {
    * @param token - any other information you want to send;
    */
   public startMeeting(token: Message) {
-    token.code = START;
+    token.code = Codes.START;
+    this.internalSendMessage(token);
+  }
+
+  public endMeeting(token: Message) {
+    token.code = Codes.END;
     this.internalSendMessage(token);
   }
 }
-
-const START: number = 1;
-const NEXT: number = 2;
-

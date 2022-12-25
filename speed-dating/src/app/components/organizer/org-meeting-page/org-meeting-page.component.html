@@ -4,6 +4,7 @@
     <input *ngIf="started" type="button" (click)="nextStage()" value="CHANGE STAGE"/>
     <input *ngIf="!started" type="button" (click)="start()" value="START"/>
     <input type="button" (click)="connect()" value="connect"/>
+    <input *ngIf="started" type="button" (click)="close()" value="CLOSE"/>
   </div>
   <div class="flex">
     <aside *ngIf="!edit">
