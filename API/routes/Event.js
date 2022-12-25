@@ -44,9 +44,12 @@ router.route("").post(function(req, res) {
     }
     if (event === null) {
       newEvent.location = data.Location;
+      newEvent.organizer = data.organizer;
       newEvent.map = data.map;
       newEvent.date = data.date;
       newEvent.participants = data.participants;
+      newEvent.currentStage = 0;
+      newEvent.socket = 0;
       newEvent.meetings = data.meetings;
       newEvent.tables = date.tables;
 
