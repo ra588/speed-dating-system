@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observer } from 'rxjs';
 import { AppConstants } from 'src/app/constants';
 import { Event } from 'src/app/Interfaces/Event';
@@ -37,6 +37,7 @@ export class OrgMeetingPageComponent implements OnInit {
   constructor(
     private conn: Connection,
     private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -95,9 +96,12 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Used to recieve which index was clicked
+   * Can be used to further go to the meeting itself
    * @param event is the index-number of the clicked table
    */
   clickedIndex(event: Number): void {
-    console.log(event);
+    const meeting = this.event?.meetings.find(a => a.table == event);
+    this.router.navigateByUrl('') // TODO add the correct URL and info
+    console.log(meeting);
   }
 }
