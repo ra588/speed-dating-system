@@ -66,7 +66,7 @@ export class OrgMeetingPageComponent implements OnInit {
       next: (data) => {
         if (data.socket) {
           // if (new Date() <= new Date(data.date)) {
-          this.socket = new Socket(data.socket, AppConstants.localURL, this.obs);
+          this.socket = new Socket(data.socket, this.obs);
         }
         if(data.currentStage == undefined) data.currentStage = 0;
         this.event = data;
