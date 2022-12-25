@@ -12,13 +12,23 @@ import { DateResult } from 'src/app/Interfaces/DateResult';
 export class RateMeetingComponent {
   constructor(private api: Connection) { }
 
+  //dateResult
   dateResult: DateResult | null = null;
+
+  //profiles
   currentProfile: Profile | null = null;
   matchProfile: Profile | null = null;
+
+  //show interests
   dislike: boolean = false;
+
+  //values to save
   shareContact: boolean = false;
   disintrests: Array<string> = [];
   description: string = "";
+
+  //saved result
+  savedDateResult: DateResult | null = null;
 
   ngOnInit(): void {
     this.fetchProfile();
@@ -56,15 +66,27 @@ export class RateMeetingComponent {
   }
 
   saveRating() {
-    if (this.currentProfile == null) {
+    console.log(this.dateResult)
+    if (this.currentProfile === null) {
       console.log("error: profile dont exists")
-    } else {
+    } else if (this.dateResult === null) {
       this.dateResult = {
+        _id: "",
         user: this.currentProfile,
         disinterests: this.disintrests,
         shareDetails: this.shareContact,
         description: this.description
       }
+      this.api.postDateResult(this.dateResult).subscribe(res => this.dateResult = res)
+    } else {
+      this.dateResult = {
+        _id: this.dateResult._id,
+        user: this.currentProfile,
+        disinterests: this.disintrests,
+        shareDetails: this.shareContact,
+        description: this.description
+      }
+      this.api.putDateResult(this.dateResult._id, this.dateResult).subscribe(res => this.dateResult = res)
     }
   }
 }
