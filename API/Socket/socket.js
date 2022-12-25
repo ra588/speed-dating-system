@@ -22,6 +22,7 @@ class SocketHandler {
   /**
    * Constructor for the SocketHandler
    * @param port is the port to use
+   * @param event is the eventID the socket is connected to
    */
   constructor(port, event) {
     this.#port = port;
@@ -68,6 +69,12 @@ class SocketHandler {
           case START:
             break;
           case NEXT:
+            const event = eventSchema.findOne({ '_id': this.#event })
+              .exec((err, event) => {
+                if(err) return
+                event.currentStage += 1;
+              })
+            event.save();
             break;
           default:
             break;
@@ -83,6 +90,7 @@ class SocketHandler {
 /**
  * Function to get a workerThread with a socket
  * @param port is the given port to run the socket on
+ * @param event - is the id of the event the socket is connected to
  * @return a workerThread with the socket in it
  *        close the socket with .terminate() and it will close the internal socket as well
  */
