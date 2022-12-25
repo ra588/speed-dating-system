@@ -3,11 +3,11 @@
         <div class="content">
             <app-profile-image class="image" [profile]="profile"></app-profile-image>
             <div class="checkboxes">
-                <label><input type="checkbox" id="dislike">Any intrests you disliked?</label>
-                <label><input type="checkbox" id="contact">Share contact details?</label>
+                <label><input type="checkbox" id="dislike" (change)="dislikes($event.srcElement)">Any intrests you disliked?</label>
+                <label><input type="checkbox" id="contact" (change)="share($event.srcElement)">Share contact details?</label>
             </div>
-            <div class="intrests">
-                <app-interests [profile]="profile"></app-interests>
+            <div *ngIf="dislike" class="intrests">
+                <app-interests (click)="intrests($event)" [profile]="profile"></app-interests>
             </div>
             <div class="description">
                 <p>Describe date</p>
