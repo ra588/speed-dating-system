@@ -24,8 +24,9 @@ export class OrgMeetingPageComponent implements OnInit {
   event: Event | undefined;
   socket: Socket | undefined;
   edit: Boolean = false;
+  currentMessage: Message = { name: "placeholder", stage: 0, code: 0 };
   obs: Observer<Message> = { 
-    next: (data) => {
+    next: (data: Message) => {
       console.log(data);
     },
     error: (err) => {
@@ -57,6 +58,10 @@ export class OrgMeetingPageComponent implements OnInit {
         console.log(err);
       },
     });
+  }
+
+  nextStage(): void {
+    this.socket.sendMessage({ name: "placeholder",  });
   }
 
   /**
