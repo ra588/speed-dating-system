@@ -1,6 +1,7 @@
 <section class="formatting">
   <div>
-    <p>HELLO</p>
+    <p>{{ event?.currentStage }}</p>
+    <input type="button" (click)="nextStage()" value="CHANGE STAGE"/>
   </div>
   <div class="flex">
     <aside *ngIf="!edit">

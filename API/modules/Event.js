@@ -8,6 +8,7 @@ const Schema = _Schema;
  */
 var eventSchema = new Schema({
   location: { type: _Schema.Types.ObjectId, ref: 'Tables' },
+  organizer: { type: _Schema.Types.ObjectId, ref: 'Profile' },
   tables: {
     tableList: [{
       x: Number,
@@ -17,6 +18,7 @@ var eventSchema = new Schema({
     width: Number,
     height: Number
   },
+  currentStage: Number,
   map: String,
   socket: Number,
   date: Date,

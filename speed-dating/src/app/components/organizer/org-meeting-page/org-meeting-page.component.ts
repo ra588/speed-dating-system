@@ -21,6 +21,7 @@ import { Tables } from 'src/app/Tables/Tables';
 export class OrgMeetingPageComponent implements OnInit {
   @Input() eventID: string = '';
   profiles: Array<Profile> = [];
+  organizer: Profile | undefined;
   event: Event | undefined;
   socket: Socket | undefined;
   edit: Boolean = false;
@@ -32,11 +33,10 @@ export class OrgMeetingPageComponent implements OnInit {
     code: 0
   };
 
-  currentMessage: Message = { name: "placeholder", message: "", stage: 0, code: 0 };
   obs: Observer<Message> = { 
     next: (data: Message) => {
-      this.currentMessage = data;
       this.getEvent();
+      this.baseMessage.stage = data.stage;
       console.log(data);
     },
     error: (err) => {
@@ -47,13 +47,13 @@ export class OrgMeetingPageComponent implements OnInit {
 
   constructor(
     private conn: Connection,
-    private route: ActivatedRoute,
+    private currentRoute: ActivatedRoute,
     private router: Router,
   ) {}
 
   ngOnInit(): void {
     if (this.eventID == '')
-      this.eventID = this.route.snapshot.paramMap.get('eventID')!!;
+      this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
     this.getEvent();
   }
 
@@ -70,6 +70,7 @@ export class OrgMeetingPageComponent implements OnInit {
         console.log(data);
         this.event = data;
         this.profiles = data.participants;
+        if(this.organizer == undefined) this.organizer = data.organizer;
       },
       error: (err) => {
         console.log(err);
@@ -77,9 +78,13 @@ export class OrgMeetingPageComponent implements OnInit {
     });
   }
 
+  /**
+   * Used to change to the next stage
+   */
   nextStage(): void {
     const message = this.baseMessage;
     message.code = 2;
+    message.name = this.organizer!!.name;
     this.socket?.sendMessage(message);
   }
 
