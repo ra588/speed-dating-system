@@ -3,9 +3,6 @@ import { Observable, Subject } from 'rxjs';
 import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 
-const START = 1;
-const NEXT = 2;
-
 /**
   * SocketHandler that handles listening to a socket
   * Internally uses reactive programming to handle the passing information
@@ -16,17 +13,15 @@ class SocketHandler {
   #connections;
   #server;
   #stream;
-  #event;
 
   /**
     * Constructor for the SocketHandler
     * @param port is the port to use
     */
-  constructor(port, event) {
+  constructor(port) {
     this.#port = port;
     this.#connections = new Subject();
     this.#stream = new Subject();
-    this.#event = event;
 
     this.#server = new WebSocketServer({
       port: this.#port
@@ -65,11 +60,7 @@ class SocketHandler {
     new Observable(em => {
       socket.on('message', msg => {
         var new_msg = JSON.parse(msg);
-        if(this.event.name == new_msg.name) {
-          if(new_msg == NEXT)
-            new_msg.code += 1;
-        }
-        em.next(new_msg);
+        em.next(new_msg)
       })
     })
       .subscribe(e => this.#stream.next(e))
@@ -85,10 +76,10 @@ class SocketHandler {
  * @return a workerThread with the socket in it
  *        close the socket with .terminate() and it will close the internal socket as well
  */
-export function getSocket(port, event) {
+export function getSocket(port) {
   // const worker = new SocketHandler(port);
   const __filename = fileURLToPath(import.meta.url);
-  const socket = new SocketHandler(port, event);
+  const socket = new SocketHandler(port);
   const worker = new Worker(__filename, socket.connect());
   worker.on('exit', (code) => {
     if(code === 0)
