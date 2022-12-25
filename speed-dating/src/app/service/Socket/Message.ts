@@ -3,8 +3,8 @@
  * @author Sven Englsperger Raswill
  */
 export interface Message {
-  name: String;
-  message: String;
+  name: string;
+  message: string;
   stage: number;
   code: number;
 }

@@ -1,4 +1,5 @@
 import { Observer, Subject } from 'rxjs';
+import { AppConstants } from 'src/app/constants';
 import { Websocket, WebsocketBuilder } from 'websocket-ts';
 import { Message } from './Message';
 
@@ -17,7 +18,8 @@ export class Socket {
    * @param listener is the listener that will listen to the incoming messages from the socket
    *        All messages come as {@link Message} objects
    */
-  constructor(socket: Number, address: String, listener: Observer<Message>) {
+  constructor(socket: Number, listener: Observer<Message>) {
+    const address = AppConstants.localURL;
     const fulladdress = `wss://${address}:${socket}`;
     this.client = new WebsocketBuilder(fulladdress)
       .onOpen((_i) => {
@@ -29,6 +31,7 @@ export class Socket {
       })
       .onClose((_i, _) => {
         const userAgent = navigator.userAgent.toLowerCase();
+        // TODO add phone-reconnection here
         const phone =
           userAgent.indexOf('android') > -1 || userAgent.indexOf('iOS') > -1;
         // if (phone) {
@@ -39,11 +42,44 @@ export class Socket {
   }
 
   /**
+   * Used to internally add information, such as the name of the one sending the message
+   * This to ourself handle who actually sends the message
+   * @param content - the content to send
+   */
+  private internalSendMessage(content: Message): void {
+    // TODO add the name gotten from the profile stored in memory
+    // content.name = ADD IT HERE
+    this.client.send(JSON.stringify(content));
+  }
+
+  /**
    * Function to send a message
    * @param content is the content to send
    * @return a WebSocket-object
    */
   public sendMessage(content: Message) {
-    this.client.send(JSON.stringify(content));
+    this.internalSendMessage(content);
+  }
+
+  /**
+   * Used to update the meetingState
+   * @param token - any other information you want to send
+   */
+  public changeMeetingStage(token: Message) {
+    token.code = NEXT;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used to start the startMeeting
+   * @param token - any other information you want to send;
+   */
+  public startMeeting(token: Message) {
+    token.code = START;
+    this.internalSendMessage(token);
   }
 }
+
+const START: number = 1;
+const NEXT: number = 2;
+
