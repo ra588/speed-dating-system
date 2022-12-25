@@ -1,17 +1,17 @@
-import { WebSocketServer } from 'ws';
-import { Observable, Subject } from 'rxjs';
-import { Worker } from 'node:worker_threads';
-import { fileURLToPath } from 'node:url';
-import eventSchema from '../modules/event';
+import { WebSocketServer } from "ws";
+import { Observable, Subject } from "rxjs";
+import { Worker } from "node:worker_threads";
+import { fileURLToPath } from "node:url";
+import eventSchema from "../modules/event";
 
 const START = 1;
 const NEXT = 2;
 
 /**
-  * SocketHandler that handles listening to a socket
-  * Internally uses reactive programming to handle the passing information
-  * @author Sven Englsperger Raswill
-  */
+ * SocketHandler that handles listening to a socket
+ * Internally uses reactive programming to handle the passing information
+ * @author Sven Englsperger Raswill
+ */
 class SocketHandler {
   #port;
   #connections;
@@ -20,9 +20,9 @@ class SocketHandler {
   #event;
 
   /**
-    * Constructor for the SocketHandler
-    * @param port is the port to use
-    */
+   * Constructor for the SocketHandler
+   * @param port is the port to use
+   */
   constructor(port, event) {
     this.#port = port;
     this.#connections = new Subject();
@@ -30,28 +30,26 @@ class SocketHandler {
     this.#event = event;
 
     this.#server = new WebSocketServer({
-      port: this.#port
+      port: this.#port,
     });
 
-    this.#connections
-      .subscribe(e => this.#listenToSocket(e))
+    this.#connections.subscribe((e) => this.#listenToSocket(e));
   }
 
   /**
-    * Method to start the socket, to add any new listeners
-    */
+   * Method to start the socket, to add any new listeners
+   */
   connect() {
-    this.#server.on('connection', (socket) => {
+    this.#server.on("connection", (socket) => {
       // console.log(socket)
-      new Observable(e => e.next(socket))
-        .subscribe(this.#connections);
-    })
+      new Observable((e) => e.next(socket)).subscribe(this.#connections);
+    });
   }
 
   /**
-    * Method to close the Socket
-    * shuts down everything internally as well
-    */
+   * Method to close the Socket
+   * shuts down everything internally as well
+   */
   close() {
     this.#connections.complete();
     this.#stream.complete();
@@ -59,12 +57,12 @@ class SocketHandler {
   }
 
   /**
-    * Methd to listen for any connections
-    * @param socket is the socket to add to the internal Subject
-    */
+   * Methd to listen for any connections
+   * @param socket is the socket to add to the internal Subject
+   */
   #listenToSocket(socket) {
-    new Observable(em => {
-      socket.on('message', msg => {
+    new Observable((em) => {
+      socket.on("message", (msg) => {
         var new_msg = JSON.parse(msg);
         switch (new_msg.code) {
           case START:
@@ -74,13 +72,11 @@ class SocketHandler {
           default:
             break;
         }
-        em.next(new_msg)
-      })
-    })
-      .subscribe(e => this.#stream.next(e))
+        em.next(new_msg);
+      });
+    }).subscribe((e) => this.#stream.next(e));
 
-    this.#stream
-      .subscribe(event => socket.send(JSON.stringify(event)));
+    this.#stream.subscribe((event) => socket.send(JSON.stringify(event)));
   }
 }
 
@@ -95,9 +91,8 @@ export function getSocket(port, event) {
   const __filename = fileURLToPath(import.meta.url);
   const socket = new SocketHandler(port, event);
   const worker = new Worker(__filename, socket.connect());
-  worker.on('exit', (code) => {
-    if(code === 0)
-      socket.close();
+  worker.on("exit", (code) => {
+    if (code === 0) socket.close();
   });
   return worker;
 }
