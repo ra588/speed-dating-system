@@ -2,7 +2,7 @@ import { WebSocketServer } from "ws";
 import { Observable, Subject } from "rxjs";
 import { Worker } from "node:worker_threads";
 import { fileURLToPath } from "node:url";
-import eventSchema from "../modules/event";
+import eventSchema from "../modules/Event.js";
 
 const START = 1;
 const NEXT = 2;
@@ -69,11 +69,12 @@ class SocketHandler {
           case START:
             break;
           case NEXT:
-            const event = eventSchema.findOne({ '_id': this.#event })
+            const event = eventSchema
+              .findOne({ _id: this.#event })
               .exec((err, event) => {
-                if(err) return
-                event.currentStage += 1;
-              })
+                if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                else event.currentStage += 1;
+              });
             event.save();
             break;
           default:

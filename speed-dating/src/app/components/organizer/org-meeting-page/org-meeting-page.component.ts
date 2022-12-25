@@ -38,7 +38,7 @@ export class OrgMeetingPageComponent implements OnInit {
     next: (data: Message) => {
       this.getEvent();
       this.baseMessage.stage = data.stage;
-      console.log(data);
+      console.log(data.message);
     },
     error: (err) => {
       console.log(err);
@@ -65,8 +65,10 @@ export class OrgMeetingPageComponent implements OnInit {
     this.conn.getEvent(this.eventID).subscribe({
       next: (data) => {
         if (data.socket) {
+          console.log(data)
           // if (new Date() <= new Date(data.date)) {
           this.socket = new Socket(data.socket, this.obs);
+          this.started = true;
         }
         if (data.currentStage == undefined) data.currentStage = 0;
         this.event = data;

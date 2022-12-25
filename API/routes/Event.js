@@ -23,8 +23,8 @@ router.route("").get((req, res) => {
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
   eventSchema.findById(req.params.id)
-    .populate('participants')
     .populate('meetings')
+    .populate('participants')
     .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);

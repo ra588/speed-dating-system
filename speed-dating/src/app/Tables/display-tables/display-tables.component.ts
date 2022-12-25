@@ -66,7 +66,9 @@ export class DisplayTablesComponent implements OnInit {
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
     if (newTable == undefined) return;
-    this.tableIndex.emit(this.tables?.tableList.findIndex(a => a === newTable));
+    const index = this.tables?.tableList.findIndex(a => a === newTable);
+    console.log(index)
+    this.tableIndex.emit(index);
   }
 
   /**
