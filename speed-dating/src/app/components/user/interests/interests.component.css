@@ -1,0 +1,19 @@
+div {
+    margin: auto;
+    width: 7300px0vw;
+}
+
+.intrests {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+p {
+    border-style: solid;
+    border-radius: 15px;    
+    padding-left: 7px;
+    padding-right: 7px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-color: red;
+}
