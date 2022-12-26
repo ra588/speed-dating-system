@@ -47,8 +47,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     this.scaleHeight =
       this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
 
-    console.log(this.scaleWidth, this.scaleHeight)
-
     this.size = this.tables!!.size;
     this.clearScreen();
     this.draw();
@@ -71,8 +69,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
       this.canvasEl!!.nativeElement.clientWidth / this.tables!!.width;
     this.scaleHeight =
       this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
-
-    console.log(this.scaleWidth, this.scaleHeight)
 
     this.size = this.tables!!.size;
 
@@ -102,6 +98,7 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     const newTable = this.isInside(newEvent);
     if (newTable == undefined) return;
     const index = this.tables?.tableList.findIndex((a) => a.x == newTable.x && a.y == newTable.y);
+    console.log(index)
     this.tableIndex.emit(index);
   }
 
