@@ -23,6 +23,7 @@ import { FormsModule } from '@angular/forms';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
 import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
+import { ShowMatchesComponent } from './components/user/show-matches/show-matches.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +45,8 @@ import { ShareContactComponent } from './components/user/share-contact/share-con
     LoginFormComponent,
     TableTemplateComponent,
     ProfileImageComponent,
-    ShareContactComponent
+    ShareContactComponent,
+    ShowMatchesComponent
   ],
   providers: [],
   bootstrap: [AppComponent],
