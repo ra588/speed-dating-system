@@ -36,6 +36,9 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
 
   constructor() {}
 
+  /**
+   * Happens when things change
+   */
   ngOnChanges(_changes: SimpleChanges): void {
     if (!this.context) return;
 

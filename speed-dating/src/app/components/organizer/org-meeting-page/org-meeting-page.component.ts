@@ -130,6 +130,10 @@ export class OrgMeetingPageComponent implements OnInit {
     return true;
   }
 
+  /**
+   * Used to close the Socket
+   * Uses the {@link Socket}'s own endMeeting-method
+   */
   close(): void {
     // this.conn.deleteSocket(
     //     this.event!!._id.toString() + '/' + this.event!!.socket.toString()
@@ -142,6 +146,7 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Used to change to the next stage
+   * Uses the {@link Socket}'s own changeMeetingStage-method
    */
   nextStage(): void {
     const message = this.baseMessage;
