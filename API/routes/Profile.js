@@ -30,11 +30,11 @@ router.route("/:id").get((req, res) => {
       if (err) {
         return res.status(404).json(err);
       }
-      if (profile === null) {
-        res.status(404).json({error: "Wrong username"})
+      if(!profile) {
+        return res.status(401).json({ error: "Wrong username" });
       }
       if (profile.password !== user[1]) {
-        res.status(404).json({ error: "Wrong password" });
+        return res.status(401).json({ error: "Wrong password" });
       } else {
         return res.status(200).json(profile);
       }

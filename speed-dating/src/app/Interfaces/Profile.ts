@@ -1,7 +1,7 @@
 import { Event } from "./Event";
 
 export interface Profile {
-  _id: string,
+  _id: string | undefined,
   userName: string,
   sex: string,
   name: string,

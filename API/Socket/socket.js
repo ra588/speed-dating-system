@@ -1,7 +1,5 @@
 import { WebSocketServer } from "ws";
 import { Observable, Subject } from "rxjs";
-import { Worker } from "node:worker_threads";
-import { fileURLToPath } from "node:url";
 import eventSchema from "../modules/Event.js";
 
 const START = 1;
