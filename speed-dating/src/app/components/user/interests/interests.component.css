@@ -9,6 +9,7 @@ div {
 }
 
 p {
+    text-transform: capitalize;
     border-style: solid;
     border-radius: 15px;    
     padding-left: 7px;
@@ -16,4 +17,5 @@ p {
     padding-top: 4px;
     padding-bottom: 4px;
     border-color: red;
+    cursor: pointer;
 }

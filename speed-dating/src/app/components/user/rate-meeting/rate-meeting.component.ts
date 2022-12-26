@@ -78,6 +78,7 @@ export class RateMeetingComponent {
         description: this.description
       }
       this.api.postDateResult(this.dateResult).subscribe(res => this.dateResult = res)
+      alert("Saved date description")
     } else {
       this.dateResult = {
         _id: this.dateResult._id,
@@ -87,6 +88,7 @@ export class RateMeetingComponent {
         description: this.description
       }
       this.api.putDateResult(this.dateResult._id, this.dateResult).subscribe(res => this.dateResult = res)
+      alert("Updated date description")
     }
   }
 }
