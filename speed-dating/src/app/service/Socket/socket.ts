@@ -74,8 +74,19 @@ export class Socket {
     this.internalSendMessage(token);
   }
 
+  /**
+   * Used to send the message to end the meeting
+   * @param token - any other information to send
+   */
   public endMeeting(token: Message) {
     token.code = Codes.END;
     this.internalSendMessage(token);
+  }
+
+  /**
+   * Used to close the socket
+   */
+  public close(): void {
+    this.client.close();
   }
 }

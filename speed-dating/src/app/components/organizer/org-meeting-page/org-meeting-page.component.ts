@@ -41,15 +41,21 @@ export class OrgMeetingPageComponent implements OnInit {
     code: Codes.NONE,
   };
 
+  // Observer that handles getting the messages
   obs: Observer<Message> = {
-    next: (data) => {
-      switch(data.code) {
+    /**
+     * The next-event is when the next message comes
+     * @param data is a {@link Message}
+     */
+    next: (data: Message) => {
+      switch (data.code) {
         case Codes.START:
           this.started = true;
           break;
-        case Codes.NEXT: 
+        case Codes.NEXT:
           break;
         case Codes.END:
+          this.socket?.close();
           this.socket = undefined;
           this.started = false;
           break;
@@ -98,19 +104,26 @@ export class OrgMeetingPageComponent implements OnInit {
    * Used to start the eventID
    */
   start(): void {
-    this.started = true;
     this.conn
       .getSpecSocket(
         this.event!!._id.toString() + '/' + this.event!!.socket.toString()
       )
-      .subscribe((socket) => {
-        this.socket = new Socket(socket.socket, this.obs);
-        const message = this.baseMessage;
-        message.name = this.organizer!!.name;
-        this.socket.startMeeting(message);
+      .subscribe({
+        next: (_socket) => {
+          this.connect();
+          const message = this.baseMessage;
+          message.name = this.organizer!!.name;
+          this.socket?.startMeeting(message);
+        },
+        error: (err) => {
+          console.log(err);
+        },
       });
   }
 
+  /**
+   * A helper-method that is used to start a connection to a socket
+   */
   connect(): void {
     this.socket = new Socket(this.event!!.socket, this.obs);
     this.started = true;
