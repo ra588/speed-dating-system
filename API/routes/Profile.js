@@ -9,9 +9,10 @@ const router = Router();
 
 // Fetches all profiles
 router.route("").get((req, res) => {
-  profileSchema.find()
+  profileSchema
+    .find()
     .populate("events")
-    .exec(function(err, profile) {
+    .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
       }
@@ -26,24 +27,26 @@ router.route("/:id").get((req, res) => {
   profileSchema
     .findOne({ userName: user[0] })
     .populate("events")
-    .exec(function(err, profile) {
+    .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
       }
-      if (profile.password !== user[1]) {
-        res.status(404).json({ error: "Wrong password" });
-      } else {
-        return res.status(200).json(profile);
+      if (!profile) {
+        return res.status(404).json({ error: "Wrong username" });
       }
+      if (profile.password !== user[1]) {
+        return res.status(404).json({ error: "Wrong password" });
+      }
+      return res.status(200).json(profile);
     });
 });
 
 // Creates a new profile
-router.route("").post(function(req, res) {
+router.route("").post(function (req, res) {
   var newProfile = new profileSchema();
   var data = req.body;
 
-  profileSchema.findOne({ userName: data.userName }, function(err, profile) {
+  profileSchema.findOne({ userName: data.userName }, function (err, profile) {
     if (err) {
       return res.status(404).json(err);
     }
@@ -59,7 +62,7 @@ router.route("").post(function(req, res) {
       newProfile.interests = data.interests;
       newProfile.events = data.events;
 
-      newProfile.save(function(err) {
+      newProfile.save(function (err) {
         if (err) {
           return res.status(400).json(err);
         }
@@ -72,7 +75,7 @@ router.route("").post(function(req, res) {
 });
 
 // Updates profile of specified profile
-router.route("/:id").put(function(req, res) {
+router.route("/:id").put(function (req, res) {
   const data = req.body;
 
   profileSchema.findByIdAndUpdate(
@@ -91,7 +94,7 @@ router.route("/:id").put(function(req, res) {
         events: data.events,
       },
     },
-    function(err, profile) {
+    function (err, profile) {
       if (err) {
         return res.status(404).json({ error: "profile not found" });
       }
@@ -101,8 +104,8 @@ router.route("/:id").put(function(req, res) {
 });
 
 // Deletes specified profile
-router.route("/:id").delete(function(req, res) {
-  profileSchema.findByIdAndDelete(req.params.id, function(err, profile) {
+router.route("/:id").delete(function (req, res) {
+  profileSchema.findByIdAndDelete(req.params.id, function (err, profile) {
     if (err || profile === null) {
       return res.status(404).json({ error: err });
     }
