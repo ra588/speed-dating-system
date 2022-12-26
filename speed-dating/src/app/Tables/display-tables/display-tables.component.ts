@@ -10,7 +10,6 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Table } from '../Table';
-import { Tables } from '../Tables';
 
 @Component({
   selector: 'app-display-tables',
