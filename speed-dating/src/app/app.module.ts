@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http'
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -18,14 +19,15 @@ import { ParticipantInfoComponent } from './components/organizer/participant-inf
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { LoginFormComponent } from './app/login-form/login-form.component';
-import { FormsModule } from '@angular/forms';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
+import { MyProfileComponent } from './components/my-profile.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    MyProfileComponent,
     TableListComponent,
     DisplayTablesComponent,
     ImageUploadComponent,
@@ -50,7 +52,8 @@ import { ProfileImageComponent } from './components/user/profile-image/profile-i
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule,
   ]
 })
 export class AppModule { }

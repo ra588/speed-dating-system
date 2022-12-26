@@ -44,7 +44,20 @@ export class TableListComponent implements OnInit {
   /**
    * Creating all the tables for the tablelist
    */
-  constructor(private cdref: ChangeDetectorRef) { }
+  constructor(
+    private cdref: ChangeDetectorRef,
+  ) {
+    for (let i = 0; i < this.numTable; i++) {
+      this.tableList.push({ x: i, y: i })
+    }
+    this.numTable = this.tableList.length;
+    this.tables = {
+      tableList: this.tableList,
+      size: this.size,
+      width: this.canvaswidth,
+      height: this.canvasheight,
+    };
+  }
 
   ngOnInit(): void { }
 
