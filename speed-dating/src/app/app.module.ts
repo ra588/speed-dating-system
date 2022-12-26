@@ -22,6 +22,7 @@ import { LoginFormComponent } from './app/login-form/login-form.component';
 import { FormsModule } from '@angular/forms';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
+import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import { ProfileImageComponent } from './components/user/profile-image/profile-i
     ImageUploadComponent,
     LoginFormComponent,
     TableTemplateComponent,
-    ProfileImageComponent
+    ProfileImageComponent,
+    ShareContactComponent
   ],
   providers: [],
   bootstrap: [AppComponent],
