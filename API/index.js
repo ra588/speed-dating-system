@@ -36,9 +36,8 @@ import ImageUpload from "./routes/images.js";
 import Socket from "./routes/socket.js";
 
 // keywords for the backend
-index.use("/api/profile", Profile);
-index.use("/api/event", Event);
-index.use("/api/meeting", Meeting);
-index.use("/api/dateResults", DateResults);
-index.use("/api/imageUpload", ImageUpload);
-index.use("/api/socket", Socket);
+index.use('/api/profile', Profile);
+index.use('/api/event', Event);
+index.use('/api/meeting', Meeting);
+index.use('/api/dateResult', DateResults);
+index.use('/api/imageUpload', ImageUpload);

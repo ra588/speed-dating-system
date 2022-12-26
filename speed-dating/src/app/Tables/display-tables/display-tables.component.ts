@@ -91,6 +91,7 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
+      index: 3
     };
   }
 

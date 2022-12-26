@@ -13,13 +13,8 @@ export class MeetingInfoComponent implements OnInit {
   profile: Profile | null = null;
 
   ngOnInit(): void {
-    this.fetchProfile();
+    //should be changed to profile of the next user to meet
+    this.api.getProfile("petricia 123").subscribe(res => this.profile = res)
   }
   
-  fetchProfile() {
-    // change to sex to current users sex
-    this.api.getProfile("petricia 123").subscribe(res => this.profile = res)
-    
-  }
-
 }

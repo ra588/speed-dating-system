@@ -22,12 +22,12 @@ import { ImageUploadComponent } from './components/image-upload/image-upload.com
 import { LoginFormComponent } from './app/login-form/login-form.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
+import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { MyProfileComponent } from './components/my-profile.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    MyProfileComponent,
     TableListComponent,
     DisplayTablesComponent,
     ImageUploadComponent,
@@ -44,7 +44,9 @@ import { MyProfileComponent } from './components/my-profile.component';
     ImageUploadComponent,
     LoginFormComponent,
     TableTemplateComponent,
-    ProfileImageComponent
+    ProfileImageComponent,
+    RateMeetingComponent,
+    MyProfileComponent
   ],
   providers: [],
   bootstrap: [AppComponent],
@@ -53,7 +55,7 @@ import { MyProfileComponent } from './components/my-profile.component';
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule,
+    ReactiveFormsModule
   ]
 })
 export class AppModule { }

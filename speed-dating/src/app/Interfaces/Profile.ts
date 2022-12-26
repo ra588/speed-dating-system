@@ -2,10 +2,10 @@ import { Event } from "./Event";
 
 export interface Profile {
   _id: string | undefined,
-  password: string,
   userName: string,
   sex: string,
   name: string,
+  password: string,
   organizer: boolean,
   picture: string,
   phonenumber: number,
