@@ -53,6 +53,7 @@ export class OrgMeetingPageComponent implements OnInit {
           this.started = true;
           break;
         case Codes.NEXT:
+          if (data.stage > 0) this.started = true;
           break;
         case Codes.END:
           this.socket?.close();
@@ -110,10 +111,10 @@ export class OrgMeetingPageComponent implements OnInit {
       )
       .subscribe({
         next: (_socket) => {
-          this.connect();
-          const message = this.baseMessage;
-          message.name = this.organizer!!.name;
-          this.socket?.startMeeting(message);
+          if (this.connect()) {
+            this.socket!!.startMeeting(this.baseMessage);
+            this.started = true;
+          }
         },
         error: (err) => {
           console.log(err);
@@ -124,9 +125,9 @@ export class OrgMeetingPageComponent implements OnInit {
   /**
    * A helper-method that is used to start a connection to a socket
    */
-  connect(): void {
+  connect(): boolean {
     this.socket = new Socket(this.event!!.socket, this.obs);
-    this.started = true;
+    return true;
   }
 
   close(): void {
@@ -169,16 +170,19 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   saveEvent(): void {
     this.edit = false;
-    this.conn.putEvent(this.eventID, this.event!!).subscribe((data) => {
-      if (data.currentStage == undefined) data.currentStage = 0;
-      if (this.socket) {
-        const message = this.baseMessage;
-        message.name = this.organizer!!.name;
-        message.stage = data.currentStage;
-        this.socket.sendMessage(message);
-      } else {
-        this.event = data;
-      }
+    this.conn.putEvent(this.eventID, this.event!!).subscribe({
+      next: (data: Event) => {
+        if (data.currentStage == undefined) data.currentStage = 0;
+        if (this.socket) {
+          const message = this.baseMessage;
+          message.name = this.organizer!!.name;
+          message.stage = data.currentStage;
+          this.socket.sendMessage(message);
+        } else {
+          this.getEvent();
+        }
+      },
+      error: (err) => console.log(err)
     });
   }
 
