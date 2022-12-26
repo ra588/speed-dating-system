@@ -10,6 +10,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Table } from '../Table';
+import { Tables } from '../Tables';
 
 @Component({
   selector: 'app-display-tables',
@@ -28,17 +29,32 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
   @Input() tables: Tables | undefined;
   @Input() chosenIndex: number = -1;
 
-  constructor() { }
+  private scaleWidth = 0.0;
+  private scaleHeight = 0.0;
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if(!this.context) return;
+  private size: number = 0;
+
+  constructor() {}
+
+  ngOnChanges(_changes: SimpleChanges): void {
+    if (!this.context) return;
+
     this.canvasEl!!.nativeElement.width = this.tables?.width;
     this.canvasEl!!.nativeElement.height = this.tables?.height;
+
+    this.scaleWidth =
+      this.canvasEl!!.nativeElement.clientWidth / this.tables!!.width;
+    this.scaleHeight =
+      this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
+
+    console.log(this.scaleWidth, this.scaleHeight)
+
+    this.size = this.tables!!.size;
     this.clearScreen();
     this.draw();
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   /**
    * Displays the list of gotten tables, and set the one that the user is to be seated at
@@ -50,6 +66,16 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
 
     this.canvasEl!!.nativeElement.width = this.tables?.width;
     this.canvasEl!!.nativeElement.height = this.tables?.height;
+
+    this.scaleWidth =
+      this.canvasEl!!.nativeElement.clientWidth / this.tables!!.width;
+    this.scaleHeight =
+      this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
+
+    console.log(this.scaleWidth, this.scaleHeight)
+
+    this.size = this.tables!!.size;
+
     this.clearScreen();
     this.draw();
   }
@@ -62,8 +88,8 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
   private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
     return {
-      x: event.x - rect.x - this.tables!!.size / 2,
-      y: event.y - rect.y - this.tables!!.size / 2,
+      x: event.x - rect.x - this.size / 2,
+      y: event.y - rect.y - this.size / 2,
     };
   }
 
@@ -75,8 +101,7 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     let newEvent = this.getMousePos(event);
     const newTable = this.isInside(newEvent);
     if (newTable == undefined) return;
-    const index = this.tables?.tableList.findIndex(a => a === newTable);
-    console.log(index)
+    const index = this.tables?.tableList.findIndex((a) => a.x == newTable.x && a.y == newTable.y);
     this.tableIndex.emit(index);
   }
 
@@ -87,11 +112,14 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
    */
   private isInside(event: Table): Table | undefined {
     const tab = this.tables?.tableList
-      .filter((a: Table) => event.x >= a.x && event.y >= a.y)
       .filter(
         (a: Table) =>
-          event.x <= a.x + this.tables!!.size &&
-          event.y <= a.y + this.tables!!.size
+          event.x >= a.x * this.scaleWidth && event.y >= a.y * this.scaleHeight
+      )
+      .filter(
+        (a: Table) =>
+          event.x <= a.x * this.scaleWidth + this.size * this.scaleWidth &&
+          event.y <= a.y * this.scaleHeight + this.size * this.scaleHeight
       )
       .pop();
     if (tab == undefined) return;
@@ -110,9 +138,13 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     if (this.tables == undefined || this.context == undefined) return;
     for (let each of this.tables.tableList) {
       if (each == undefined) continue;
-      let color = !(this.tables.tableList.findIndex(a => a === each) == this.chosenIndex) ? '#FF0000' : '#00FF00';
+      let color = !(
+        this.tables.tableList.findIndex((a) => a === each) == this.chosenIndex
+      )
+        ? '#FF0000'
+        : '#00FF00';
       this.context.fillStyle = color;
-      this.context.fillRect(each.x, each.y, this.tables.size, this.tables.size);
+      this.context.fillRect(each.x, each.y, this.size, this.size);
     }
   }
 
