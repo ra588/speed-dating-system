@@ -30,6 +30,9 @@ router.route("/:id").get((req, res) => {
       if (err) {
         return res.status(404).json(err);
       }
+      if (profile === null) {
+        res.status(404).json({error: "Wrong username"})
+      }
       if (profile.password !== user[1]) {
         res.status(404).json({ error: "Wrong password" });
       } else {
@@ -42,6 +45,7 @@ router.route("/:id").get((req, res) => {
 router.route("").post(function(req, res) {
   var newProfile = new profileSchema();
   var data = req.body;
+  console.log(data)
 
   profileSchema.findOne({ userName: data.userName }, function(err, profile) {
     if (err) {
@@ -74,7 +78,7 @@ router.route("").post(function(req, res) {
 // Updates profile of specified profile
 router.route("/:id").put(function(req, res) {
   const data = req.body;
-
+  console.log(data)
   profileSchema.findByIdAndUpdate(
     req.params.id,
     {
