@@ -1,9 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-
 import { Connection } from '../../../service/_connections/connection';
-
 import { Profile } from '../../../Interfaces/Profile';
 
 @Component({
@@ -38,16 +35,27 @@ export class RegisterComponent implements OnInit {
     private formBuilder: FormBuilder,
 
     private connection: Connection
-  ) { }
+  ) {}
 
-  ngOnInit(): void { }
+  ngOnInit(): void {}
 
   get f() {
     return this.registerForm.controls;
   }
 
   onSubmit() {
-    this.newProfile = new Profile();
+    this.newProfile = {
+      _id: undefined,
+      userName: '',
+      sex: '',
+      name: '',
+      organizer: false,
+      picture: '',
+      phonenumber: 0,
+      description: '',
+      interests: [],
+      events: [],
+    };
 
     this.submitted = true;
 
@@ -59,7 +67,7 @@ export class RegisterComponent implements OnInit {
 
     this.newProfile.organizer = true;
 
-    this.newProfile.password = this.registerForm.controls['Password'].value;
+    // this.newProfile.password = this.registerForm.controls['Password'].value;
 
     this.connection.postProfile(this.newProfile).subscribe(() => {
       console.log('User Registered Successfully');

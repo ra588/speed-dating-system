@@ -38,7 +38,7 @@ export class TableListComponent implements OnInit {
     private cdref: ChangeDetectorRef,
   ) {
     for (let i = 0; i < this.numTable; i++) {
-      this.tableList.push({ x: i, y: i, index: i })
+      this.tableList.push({ x: i, y: i })
     }
     this.numTable = this.tableList.length;
     this.tables = {
@@ -171,7 +171,7 @@ export class TableListComponent implements OnInit {
     this.numTable = num;
     this.cdref.detectChanges();
     if (num > this.tableList.length) {
-      this.tableList.push({ x: 0, y: 0, index: this.tableList.length });
+      this.tableList.push({ x: 0, y: 0 });
     } else {
       this.tableList.pop();
     }
@@ -241,7 +241,6 @@ export class TableListComponent implements OnInit {
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
-      index: 0,
     };
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Connection } from '../../service/_connections/connection';
+import { Connection } from '../service/_connections/connection';
 
 @Component({
   selector: 'app-myprofile',
