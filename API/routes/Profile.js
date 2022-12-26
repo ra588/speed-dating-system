@@ -22,6 +22,8 @@ router.route("").get((req, res) => {
 // Fetches profile with specified id
 router.route("/:id").get((req, res) => {
   const user = req.params.id.split(" ");
+  const body = req.body;
+  console.log(body)
 
   profileSchema
     .findOne({ userName: user[0] })
