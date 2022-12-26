@@ -46,6 +46,7 @@ export class RegisterComponent implements OnInit {
   onSubmit() {
     this.newProfile = {
       _id: undefined,
+      password: '',
       userName: '',
       sex: '',
       name: '',
@@ -67,7 +68,7 @@ export class RegisterComponent implements OnInit {
 
     this.newProfile.organizer = true;
 
-    // this.newProfile.password = this.registerForm.controls['Password'].value;
+    this.newProfile.password = this.registerForm.controls['Password'].value;
 
     this.connection.postProfile(this.newProfile).subscribe(() => {
       console.log('User Registered Successfully');
