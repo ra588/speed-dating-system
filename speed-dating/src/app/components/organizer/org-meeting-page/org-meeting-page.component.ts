@@ -79,8 +79,10 @@ export class OrgMeetingPageComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    if (this.eventID == '')
+    if (this.eventID == '') {
+      console.log(this.currentRoute.snapshot)
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
+    }
     this.getEvent();
   }
 
