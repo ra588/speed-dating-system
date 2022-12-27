@@ -14,9 +14,21 @@ router.route("").get((req, res) => {
   .populate({
     path: 'meetings',
     populate: {
-      path: 'user1',
-      path: 'user2',
-      path: 'user1Results',
+      path: 'user1'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user2'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user1Results'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
       path: 'user2Results'
     }})
   .exec(function(err, event) {

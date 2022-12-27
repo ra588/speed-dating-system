@@ -12,6 +12,5 @@ export class ShowMatchesComponent {
   constructor() { }
 
   ngOnInit(): void {
-    console.log(this.profile)
   }
 }
