@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Connection } from '../service/_connections/connection';
-
 @Component({
   selector: 'app-myprofile',
 
@@ -18,7 +17,7 @@ export class MyProfileComponent implements OnInit {
   constructor(private connection: Connection) { }
 
   ngOnInit(): void {
-    this.connection.getProfile(this.userId).subscribe((res) => {
+    this.connection.getProfile("Rama2333 1234567").subscribe((res) => {
       // Showing Other things...
 
       this.name = res['name'];
