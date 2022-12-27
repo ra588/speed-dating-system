@@ -1,7 +1,6 @@
-import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Meeting } from 'src/app/Interfaces/Meeting';
+import { Event } from 'src/app/Interfaces/Event';
 import { Connection } from 'src/app/service/_connections/connection';
 
 @Component({
@@ -10,34 +9,40 @@ import { Connection } from 'src/app/service/_connections/connection';
   styleUrls: ['./org-meeting-page.component.css'],
 })
 export class OrgMeetingPageComponent implements OnInit {
-  private meetingID: string = '';
-
-  meeting: Meeting | undefined;
+  @Input() event: Event | undefined;
+  @Input() meeting: Meeting | undefined;
+  @Output('done') done: EventEmitter<Boolean> = new EventEmitter<Boolean>();
 
   constructor(
     private conn: Connection,
-    private currentRoute: ActivatedRoute,
-    private router: Router,
-    private location: Location
   ) {}
+
+  /**
+   * Fetches the meeting
+   */
   ngOnInit(): void {
-    if (this.meetingID == '') {
-      console.log(this.currentRoute.snapshot)
-      this.meetingID = this.currentRoute.snapshot.paramMap.get('meetingID')!!;
-    }
     this.getMeeting();
   }
 
+  /**
+   * Used to go back to the previous page
+   */
   back(): void {
-    this.location.back();
+    this.done.emit(true);
   }
 
+  /**
+   * Used to get a meeting
+   */
   private getMeeting(): void {
-    this.conn.getMeeting(this.meetingID).subscribe({
+    this.conn.getMeeting(this.meeting!!._id).subscribe({
       next: (data: Meeting) => {
         this.meeting = data;
       },
       error: (err) => console.log(err)
     })
+  }
+
+  changeTable(): void {
   }
 }

@@ -9,6 +9,7 @@ import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 import { Codes } from 'src/app/service/Socket/Codes';
 import { Location } from '@angular/common';
+import { Meeting } from 'src/app/Interfaces/Meeting';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -70,7 +71,7 @@ export class OrgEventPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => { },
+    complete: () => {},
   };
 
   constructor(
@@ -78,12 +79,12 @@ export class OrgEventPageComponent implements OnInit {
     private currentRoute: ActivatedRoute,
     private router: Router,
     private location: Location
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // TODO add check for correct user
     if (this.eventID == '') {
-      console.log(this.currentRoute.snapshot)
+      console.log(this.currentRoute.snapshot);
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
     }
     this.getEvent();
@@ -186,7 +187,7 @@ export class OrgEventPageComponent implements OnInit {
           this.getEvent();
         }
       },
-      error: (err) => console.log(err)
+      error: (err) => console.log(err),
     });
   }
 
@@ -205,6 +206,8 @@ export class OrgEventPageComponent implements OnInit {
     this.event!!.tables = tables;
   }
 
+  public meeting: Meeting | undefined;
+
   /**
    * Used to recieve which index was clicked
    * Can be used to further go to the meeting itself
@@ -212,9 +215,18 @@ export class OrgEventPageComponent implements OnInit {
    */
   clickedIndex(event: Number): void {
     const meeting = this.event?.meetings.find((a) => a.table == event);
-    if(meeting)
-      this.router.navigateByUrl(`orgMeetingPage/${meeting?._id}`); // TODO add the correct URL and info
-    else
-      console.log(meeting)
+    if (meeting) {
+      this.conn.getMeeting(meeting?._id).subscribe({
+        next: (data: Meeting) => {
+          this.meeting = data;
+        },
+        error: (err) => console.log(err),
+      });
+    } else console.log(meeting);
+  }
+
+  doneWithMeeting() {
+    this.meeting = undefined;
+    this.getEvent();
   }
 }
