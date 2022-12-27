@@ -21,7 +21,7 @@ export class OrgMeetingPageComponent implements OnInit {
 
   meetingList: Array<Meeting> | undefined;
 
-  constructor(private conn: Connection, private currentRoute: ActivatedRoute) {}
+  constructor(private conn: Connection, private currentRoute: ActivatedRoute) { }
 
   /**
    * Fetches the meeting
@@ -63,11 +63,13 @@ export class OrgMeetingPageComponent implements OnInit {
 
   private getAllMeetings(): Array<Meeting> {
     let retVal: Array<Meeting> = [];
-    this.event?.meetings.forEach(meeting => this.conn.getMeeting(meeting._id).subscribe({
-      next: (meet: Meeting) => {
-        retVal.push(meet);
-      }
-    }))
+    this.event?.meetings.forEach((meeting) =>
+      this.conn.getMeeting(meeting._id).subscribe({
+        next: (meet: Meeting) => {
+          retVal.push(meet);
+        },
+      })
+    );
     return retVal;
   }
 
@@ -76,33 +78,63 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   save(): void {
-    console.log("Temp1: ", this.temp1);
-    console.log("Temp2: ", this.temp2);
-    console.log("num: ", this.meetingNumber)
-    if(this.temp1 && this.temp2) {
-      this.choices(this.choice1, this.choice2)
-      this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
-        next: (data: Meeting) => {
-
-        }
-      })
-    }
-  }
-
-  private choices(choice1: boolean, choice2: boolean): void {
-    if(choice1) {
-      if(choice2) {
-        let temp = this.getUser(this.temp1!!);
-        this.meeting!!.user1 = this.getUser(this.temp2!!);
-      } else {
-
+    console.log('Temp1: ', this.temp1);
+    console.log('Temp2: ', this.temp2);
+    console.log('num: ', this.meetingNumber);
+    if (this.temp1 && this.temp2) {
+      if (this.choices(this.choice1, this.choice2)) {
+        this.putMeeting(this.meeting!!._id, this.meeting!!);
       }
     }
-    else {
-      if(choice2) {
+    this.getMeeting();
+    this.meetingList = this.getAllMeetings();
+    this.changeTable();
+  }
 
+  private putMeeting(meeting: string, info: Meeting): boolean {
+    let retVal = false;
+    this.conn.putMeeting(meeting, info).subscribe({
+      next: (data: Meeting) => { retVal = true },
+    });
+    return retVal;
+  }
+
+  private choices(choice1: boolean, choice2: boolean): boolean {
+    if (choice1) {
+      if (choice2) {
+        let temp = this.getUser(this.temp1!!);
+        this.meeting!!.user1 = this.getUser(this.temp2!!);
+        let tempMeeting = this.meetingList?.find(
+          (a) => a._id == this.meetingNumber
+        );
+        tempMeeting!!.user1 = temp;
+        return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
       } else {
-
+        let temp = this.getUser(this.temp1!!);
+        this.meeting!!.user1 = this.getUser(this.temp2!!);
+        let tempMeeting = this.meetingList?.find(
+          (a) => a._id == this.meetingNumber
+        );
+        tempMeeting!!.user2 = temp;
+        return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
+      }
+    } else {
+      if (choice2) {
+        let temp = this.getUser(this.temp1!!);
+        this.meeting!!.user2 = this.getUser(this.temp2!!);
+        let tempMeeting = this.meetingList?.find(
+          (a) => a._id == this.meetingNumber
+        );
+        tempMeeting!!.user1 = temp;
+        return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
+      } else {
+        let temp = this.getUser(this.temp1!!);
+        this.meeting!!.user2 = this.getUser(this.temp2!!);
+        let tempMeeting = this.meetingList?.find(
+          (a) => a._id == this.meetingNumber
+        );
+        tempMeeting!!.user2 = temp;
+        return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
       }
     }
   }
@@ -110,8 +142,10 @@ export class OrgMeetingPageComponent implements OnInit {
   private getUser(id: string): Profile {
     let retVal: Profile | undefined;
     this.conn.getProfile(id).subscribe({
-      next: (data: Profile) => { retVal = data; }
-    })
+      next: (data: Profile) => {
+        retVal = data;
+      },
+    });
     return retVal!!;
   }
 }
