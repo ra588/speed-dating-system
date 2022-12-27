@@ -11,9 +11,9 @@
       <input type="button" (click)="editEvent()" value="EDIT" />
     </aside>
     <aside *ngIf="edit">
-      <input type="button" (click)="saveEvent()" value="EDIT" />
+      <input type="button" (click)="saveEvent()" value="SAVE" />
     </aside>
-    <input type="button" value="BACK">
+    <input type="button" value="BACK" (click)="back()">
   </div>
   <div>
     <aside *ngIf="!edit">

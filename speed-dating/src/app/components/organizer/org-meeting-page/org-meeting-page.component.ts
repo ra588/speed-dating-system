@@ -8,6 +8,7 @@ import { Socket } from 'src/app/service/Socket/socket';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 import { Codes } from 'src/app/service/Socket/Codes';
+import { Location } from '@angular/common';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -75,7 +76,8 @@ export class OrgMeetingPageComponent implements OnInit {
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private location: Location
   ) { }
 
   ngOnInit(): void {
@@ -185,6 +187,13 @@ export class OrgMeetingPageComponent implements OnInit {
       },
       error: (err) => console.log(err)
     });
+  }
+
+  /**
+   * Used to navigate back from the page
+   */
+  back(): void {
+    this.location.back();
   }
 
   /**
