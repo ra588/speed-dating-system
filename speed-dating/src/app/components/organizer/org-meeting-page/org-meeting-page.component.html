@@ -27,6 +27,9 @@
         </aside>
       </div>
     </aside>
-    <p>{{ meeting?.table }}</p>
+    <aside>
+      <p>{{ meeting?.table }}</p>
+      <input type="button" (click)="changeTable()" value="change table"/>
+    </aside>
   </article>
 </section>
