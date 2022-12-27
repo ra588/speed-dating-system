@@ -102,7 +102,7 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   /**
-   * Used to start the eventID
+   * Used to start the event
    */
   start(): void {
     this.conn
@@ -135,12 +135,6 @@ export class OrgMeetingPageComponent implements OnInit {
    * Uses the {@link Socket}'s own endMeeting-method
    */
   close(): void {
-    // this.conn.deleteSocket(
-    //     this.event!!._id.toString() + '/' + this.event!!.socket.toString()
-    // ).subscribe((data) => {
-    //   console.log(data);
-    //   this.started = false;
-    // })
     this.socket?.endMeeting(baseMessage);
   }
 
