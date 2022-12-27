@@ -206,7 +206,6 @@ export class OrgMeetingPageComponent implements OnInit {
    */
   clickedIndex(event: Number): void {
     const meeting = this.event?.meetings.find((a) => a.table == event);
-    this.router.navigateByUrl(''); // TODO add the correct URL and info
-    console.log(meeting);
+    this.router.navigateByUrl(`meetingInfo/${meeting?._id}`); // TODO add the correct URL and info
   }
 }
