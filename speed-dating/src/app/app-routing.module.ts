@@ -6,13 +6,14 @@ import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
+import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
-  { path: 'orgMeetingPage/:eventID', component: OrgEventPageComponent },
-
+  { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
+  { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
 
 
   { path: 'tableTemplate', component: TableTemplateComponent },
