@@ -1,6 +1,6 @@
 <div class="view">
     <div *ngFor="let profile of profiles">
-        <app-show-matches class="image" [profile]="profile"></app-show-matches>
+        <app-show-matches class="image" [profile]="profile" (shareContact)="share($event)"></app-show-matches>
     </div>
     <body>
         <div class="content">

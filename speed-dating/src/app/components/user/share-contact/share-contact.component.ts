@@ -31,6 +31,7 @@ export class ShareContactComponent {
    */
   getProfiles(meetings: Array<Meeting>) {
     for (let i = 0; i<meetings.length; i++) {
+      console.log(meetings[i])
       if (this.currentProfile === null) {
         console.log({error: "could not find current profile"})
       } else {
@@ -43,4 +44,8 @@ export class ShareContactComponent {
       }
     }
   }    
+
+  share(event: any) {
+    console.log(event)
+  }
 }
