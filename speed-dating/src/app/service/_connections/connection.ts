@@ -58,6 +58,16 @@ export class Connection {
   }
 
   /**
+   * Used to login or send other data to the profile
+   * @param id - the id of the user to send to
+   * @param body - the body to send, should be { password: xxx }
+   * @return an {@link Observable} containing the response
+   */
+  loginProfile(id: string, body: any): Observable<Profile> {
+    return this.http.post<Profile>(API_URL + `profile/${id}`, { body: body })
+  }
+
+  /**
    * Used to delete a profile
    * @param id - is the id of the Profile to delete
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}

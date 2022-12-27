@@ -14,17 +14,19 @@ export class MyProfileComponent implements OnInit {
   name: String = '';
   username: String = '';
   userImage: String = '';
-  constructor(private connection: Connection) { }
+  constructor(private connection: Connection) {}
 
   ngOnInit(): void {
-    this.connection.getProfile("Rama2333 1234567").subscribe((res) => {
-      // Showing Other things...
+    this.connection
+      .loginProfile('Rama2333', { password: '1234567' })
+      .subscribe((res) => {
+        // Showing Other things...
 
-      this.name = res['name'];
+        this.name = res['name'];
 
-      this.username = res['userName'];
+        this.username = res['userName'];
 
-      this.userImage = res['picture'];
-    });
+        this.userImage = res['picture'];
+      });
   }
 }
