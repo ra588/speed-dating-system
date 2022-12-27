@@ -1,35 +1,48 @@
 <section class="intop">
-  <aside>
+  <div class="profiles">
+    <img
+      src="{{ meeting?.user1?.picture }}"
+      alt="{{ meeting?.user1?.name }} image"
+      class="image"
+    />
+    <aside>
+      <p>
+        Name:
+        {{ meeting?.user1?.name }}
+      </p>
+      <p>
+        Description:
+        {{ meeting?.user1?.description }}
+      </p>
+    </aside>
+  </div>
+  <div>
     <input type="button" (click)="back()" value="BACK" />
-  </aside>
-  <article>
+  </div>
+  <div class="profiles">
+    <img
+      src="{{ meeting?.user2?.picture }}"
+      alt="{{ meeting?.user1?.name }} image"
+      class="image"
+    />
     <aside>
-      <div>
-        <p>{{ meeting?.user1?.name }}</p>
-        <img
-          src="{{ meeting?.user1?.picture }}"
-          alt="{{ meeting?.user1?.name }} image"
-          class="image"
-        />
-        <aside>
-          {{ meeting?.user1?.description }}
-        </aside>
-      </div>
-      <div>
-        <p>{{ meeting?.user2?.name }}</p>
-        <img
-          src="{{ meeting?.user2?.picture }}"
-          alt="{{ meeting?.user1?.name }} image"
-          class="image"
-        />
-        <aside>
-          {{ meeting?.user2?.description }}
-        </aside>
-      </div>
+      <p>Name: {{ meeting?.user2?.name }}</p>
+      <p>
+        Description:
+        {{ meeting?.user2?.description }}
+      </p>
     </aside>
-    <aside>
-      <p>{{ meeting?.table }}</p>
-      <input type="button" (click)="changeTable()" value="change table"/>
-    </aside>
-  </article>
+  </div>
+  <div>
+    <p>Current Table: {{ meeting?.table }}</p>
+    <input type="button" (click)="changeTable()" value="change table" />
+    <ol *ngIf="hidden">
+      <ng-container *ngFor="let table of meetingList">
+        <li *ngIf="table.table != meeting!!.table">
+          <p >{{ table._id }}</p>
+          <p></p>
+        </li>
+      </ng-container>
+    </ol>
+  </div>
 </section>

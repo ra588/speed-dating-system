@@ -3,6 +3,7 @@ import { Meeting } from 'src/app/Interfaces/Meeting';
 import { Event } from 'src/app/Interfaces/Event';
 import { Connection } from 'src/app/service/_connections/connection';
 import { ActivatedRoute } from '@angular/router';
+import { Tables } from 'src/app/Tables/Tables';
 
 @Component({
   selector: 'app-org-meeting-page',
@@ -15,6 +16,10 @@ export class OrgMeetingPageComponent implements OnInit {
   @Output('done') done: EventEmitter<Boolean> = new EventEmitter<Boolean>();
   private meetingID: string = '';
 
+  hidden: boolean = false;
+
+  meetingList: Array<Meeting> | undefined;
+
   constructor(private conn: Connection, private currentRoute: ActivatedRoute) {}
 
   /**
@@ -25,6 +30,7 @@ export class OrgMeetingPageComponent implements OnInit {
       this.meetingID = this.currentRoute.snapshot.paramMap.get('meetingID')!!;
       this.getMeeting();
     }
+    this.meetingList = this.getAllMeetings();
   }
 
   /**
@@ -46,7 +52,17 @@ export class OrgMeetingPageComponent implements OnInit {
     });
   }
 
+  private getAllMeetings(): Array<Meeting> {
+    let retVal: Array<Meeting> = [];
+    this.event?.meetings.forEach(meeting => this.conn.getMeeting(meeting._id).subscribe({
+      next: (meet: Meeting) => {
+        retVal.push(meet);
+      }
+    }))
+    return retVal;
+  }
+
   changeTable(): void {
-    console.log('HELLO');
+    this.hidden = !this.hidden;
   }
 }
