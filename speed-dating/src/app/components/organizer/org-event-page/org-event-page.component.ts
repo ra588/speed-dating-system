@@ -18,15 +18,15 @@ const baseMessage: Message = {
 };
 
 @Component({
-  selector: 'app-org-meeting-page',
-  templateUrl: './org-meeting-page.component.html',
-  styleUrls: ['./org-meeting-page.component.css'],
+  selector: 'app-org-event-page',
+  templateUrl: './org-event-page.component.html',
+  styleUrls: ['./org-event-page.component.css'],
 })
 /**
  * Component to handle the Meeting-page, specifically for the organizer
  * @author Sven Englsperger Raswill
  */
-export class OrgMeetingPageComponent implements OnInit {
+export class OrgEventPageComponent implements OnInit {
   @Input() eventID: string = '';
   profiles: Array<Profile> = [];
   organizer: Profile | undefined;
