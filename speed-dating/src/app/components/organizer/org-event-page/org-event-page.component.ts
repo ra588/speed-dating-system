@@ -78,7 +78,7 @@ export class OrgEventPageComponent implements OnInit {
     private conn: Connection,
     private currentRoute: ActivatedRoute,
     private router: Router,
-    private location: Location
+    private location: Location,
   ) {}
 
   ngOnInit(): void {

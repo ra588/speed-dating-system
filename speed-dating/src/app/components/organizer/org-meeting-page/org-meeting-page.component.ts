@@ -35,12 +35,6 @@ export class OrgMeetingPageComponent implements OnInit {
    * Used to get a meeting
    */
   private getMeeting(): void {
-    this.conn.getMeeting(this.meeting!!._id).subscribe({
-      next: (data: Meeting) => {
-        this.meeting = data;
-      },
-      error: (err) => console.log(err)
-    })
   }
 
   changeTable(): void {

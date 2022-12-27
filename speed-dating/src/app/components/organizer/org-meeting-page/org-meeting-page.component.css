@@ -2,3 +2,10 @@
   width: 15vw;
   height: 15vw;
 }
+
+.intop {
+  z-index: 10;
+  position: absolute;
+  top: 2vh;
+  left: 2vh;
+}

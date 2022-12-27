@@ -1,5 +1,5 @@
-<section>
-  <aside *ngIf="meeting == undefined" class="formatting">
+<section class="onbottom">
+  <aside [ngClass]="meeting != undefined? ['shade']: ''" class="formatting">
     <div class="flex">
       <p>Current stage: {{ event?.currentStage }}</p>
       <input
