@@ -81,6 +81,7 @@ export class OrgMeetingPageComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // TODO add check for correct user
     if (this.eventID == '') {
       console.log(this.currentRoute.snapshot)
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
