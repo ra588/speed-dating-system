@@ -36,7 +36,7 @@ router.route("/:id").get((req, res) => {
 // Creates a new event
 router.route("").post(function(req, res) {
   var newEvent = new eventSchema();
-  var data = req.body;
+  var data = req.body.body;
 
   eventSchema.findOne({ _id: req.params.id }, function(err, event) {
     if (err) {
@@ -67,7 +67,7 @@ router.route("").post(function(req, res) {
 
 // Updates a existing event
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
+  const data = req.body.body;
 
   eventSchema.findByIdAndUpdate(req.params.id, {
     $set: {

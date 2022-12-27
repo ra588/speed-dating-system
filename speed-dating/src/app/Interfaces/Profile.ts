@@ -8,7 +8,7 @@ export interface Profile {
   password: string,
   organizer: boolean,
   picture: string,
-  phonenumber: number,
+  phoneNumber: number,
   description: string,
   interests: Array<string>,
   events: Array<Event>

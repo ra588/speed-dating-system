@@ -41,7 +41,7 @@ router.route("/:id").get(async (req, res) => {
 // Creates a new meeting
 router.route("").post(function(req, res) {
   var newMeeting = new meetingSchema();
-  var data = req.body;
+  var data = req.body.body;
 
   if (data.User1 === "" || data.User2 === "") {
     return res.status(404).send({ message: "users are required" });
@@ -74,7 +74,7 @@ router.route("").post(function(req, res) {
 
 // Updates existing meeting with specified id
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
+  const data = req.body.body;
 
   meetingSchema.findByIdAndUpdate(
     req.params.id,
