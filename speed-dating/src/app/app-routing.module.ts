@@ -5,13 +5,13 @@ import { MeetingInfoComponent } from './components/user/meeting-info/meeting-inf
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
-import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
-  { path: 'orgMeetingPage/:eventID', component: OrgMeetingPageComponent },
+  { path: 'orgMeetingPage/:eventID', component: OrgEventPageComponent },
 
 
 

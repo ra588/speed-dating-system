@@ -19,7 +19,7 @@ import { ParticipantInfoComponent } from './components/organizer/participant-inf
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { LoginFormComponent } from './app/login-form/login-form.component';
-import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
@@ -42,7 +42,7 @@ import { MyProfileComponent } from './components/my-profile.component';
     FlaggedComponent,
     ImageUploadComponent,
     LoginFormComponent,
-    OrgMeetingPageComponent,
+    OrgEventPageComponent,
     TableTemplateComponent,
     ProfileImageComponent,
     RateMeetingComponent,
