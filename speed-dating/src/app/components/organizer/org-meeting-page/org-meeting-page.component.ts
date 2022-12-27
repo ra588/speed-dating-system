@@ -21,7 +21,7 @@ export class OrgMeetingPageComponent implements OnInit {
 
   meetingList: Array<Meeting> | undefined;
 
-  constructor(private conn: Connection, private currentRoute: ActivatedRoute) { }
+  constructor(private conn: Connection, private currentRoute: ActivatedRoute) {}
 
   /**
    * Fetches the meeting
@@ -43,10 +43,10 @@ export class OrgMeetingPageComponent implements OnInit {
 
   // true = user1 false = user2
   public choice1: boolean = true;
-  public temp1: string | undefined;
+  public temp1: Profile | undefined;
   // true = user1 false = user2
   public choice2: boolean = true;
-  public temp2: string | undefined;
+  public temp2: Profile | undefined;
   public meetingNumber: string | undefined;
 
   /**
@@ -57,7 +57,7 @@ export class OrgMeetingPageComponent implements OnInit {
       next: (data: Meeting) => {
         this.meeting = data;
       },
-      error: (err) => console.log(err),
+      error: (err) => console.log('Error: ', err),
     });
   }
 
@@ -78,23 +78,28 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   save(): void {
-    console.log('Temp1: ', this.temp1);
-    console.log('Temp2: ', this.temp2);
-    console.log('num: ', this.meetingNumber);
-    if (this.temp1 && this.temp2) {
-      if (this.choices(this.choice1, this.choice2)) {
-        this.putMeeting(this.meeting!!._id, this.meeting!!);
-      }
+    if (!this.temp1 && !this.temp2) return;
+    if (!this.choices(this.choice1, this.choice2)) {
+      console.log("Could not do choices");
+      return;
+    };
+    if (!this.putMeeting(this.meeting!!._id, this.meeting!!)) {
+      console.log("Could not put meeting");
+      return;
     }
     this.getMeeting();
     this.meetingList = this.getAllMeetings();
     this.changeTable();
+    console.log(this.meeting!!);
   }
 
   private putMeeting(meeting: string, info: Meeting): boolean {
     let retVal = false;
     this.conn.putMeeting(meeting, info).subscribe({
-      next: (data: Meeting) => { retVal = true },
+      next: (data: Meeting) => {
+        retVal = true;
+      },
+      error: (err) => console.log('Error: ', err),
     });
     return retVal;
   }
@@ -102,16 +107,16 @@ export class OrgMeetingPageComponent implements OnInit {
   private choices(choice1: boolean, choice2: boolean): boolean {
     if (choice1) {
       if (choice2) {
-        let temp = this.getUser(this.temp1!!);
-        this.meeting!!.user1 = this.getUser(this.temp2!!);
+        let temp = this.temp1!!;
+        this.meeting!!.user1 = this.temp2!!;
         let tempMeeting = this.meetingList?.find(
           (a) => a._id == this.meetingNumber
         );
         tempMeeting!!.user1 = temp;
         return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
       } else {
-        let temp = this.getUser(this.temp1!!);
-        this.meeting!!.user1 = this.getUser(this.temp2!!);
+        let temp = this.temp1!!;
+        this.meeting!!.user1 = this.temp2!!;
         let tempMeeting = this.meetingList?.find(
           (a) => a._id == this.meetingNumber
         );
@@ -120,16 +125,16 @@ export class OrgMeetingPageComponent implements OnInit {
       }
     } else {
       if (choice2) {
-        let temp = this.getUser(this.temp1!!);
-        this.meeting!!.user2 = this.getUser(this.temp2!!);
+        let temp = this.temp2!!;
+        this.meeting!!.user2 = this.temp2!!;
         let tempMeeting = this.meetingList?.find(
           (a) => a._id == this.meetingNumber
         );
         tempMeeting!!.user1 = temp;
         return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
       } else {
-        let temp = this.getUser(this.temp1!!);
-        this.meeting!!.user2 = this.getUser(this.temp2!!);
+        let temp = this.temp2!!;
+        this.meeting!!.user2 = this.temp2!!;
         let tempMeeting = this.meetingList?.find(
           (a) => a._id == this.meetingNumber
         );
@@ -137,15 +142,5 @@ export class OrgMeetingPageComponent implements OnInit {
         return this.putMeeting(tempMeeting!!._id, tempMeeting!!);
       }
     }
-  }
-
-  private getUser(id: string): Profile {
-    let retVal: Profile | undefined;
-    this.conn.getProfile(id).subscribe({
-      next: (data: Profile) => {
-        retVal = data;
-      },
-    });
-    return retVal!!;
   }
 }
