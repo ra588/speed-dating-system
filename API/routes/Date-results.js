@@ -35,17 +35,17 @@ router.route("/:id").get((req, res) => {
 // Creates a data-result
 router.route("").post(function(req, res) {
   var newResults = new resultsSchema();
-  var data = req.body;
+  var data = req.body.body;
 
   resultsSchema.findOne({ _id: req.params.id }, function(err, results) {
     if (err) {
       return res.status(404).send(err);
     }
     if (results === null) {
-      if (data.User === "") {
+      if (data.user === null) {
         return res.status(404).send({ message: "user are required" });
       }
-      newResults.user = data.user;
+      newResults.user = data.user._id;
       newResults.shareDetails = data.shareDetails;
       newResults.disinterests = data.disinterests;
       newResults.description = data.description;
@@ -64,16 +64,15 @@ router.route("").post(function(req, res) {
 
 // Updates information for user with specified id
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
+  const data = req.body.body;
 
-  resultsSchema.findByIdAndUpdate(
+  resultsSchema.findByIdAndUpdate(req.params.id,
     {
       $set: {
-        user1: data.user1,
-        user2: data.user2,
-        table: data.table,
-        user1Results: data.user1Results,
-        user2Results: data.user2Results,
+        user: data.user._id,
+        shareDetails: data.shareDetails,
+        disinterests: data.disinterests,
+        description: data.description,
       },
     },
     function(err, results) {

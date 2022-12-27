@@ -9,10 +9,10 @@ import { Tables } from '../Tables';
 export class TableTemplateComponent {
   public tables: Tables = {
     tableList: [
-      { x: 0, y: 0, index: 0 },
-      { x: 70, y: 50, index: 1 },
-      { x: 20, y: 40, index: 2 },
-      { x: 100, y: 50, index: 3 }
+      { x: 0, y: 0},
+      { x: 70, y: 50},
+      { x: 20, y: 40},
+      { x: 100, y: 50}
     ],
     width: 300,
     height: 150,
