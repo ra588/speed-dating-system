@@ -26,3 +26,7 @@
   display: grid;
   grid: none / 50% auto;
 }
+
+.clicked {
+  background-color: green;
+}

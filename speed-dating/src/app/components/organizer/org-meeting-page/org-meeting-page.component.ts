@@ -3,7 +3,6 @@ import { Meeting } from 'src/app/Interfaces/Meeting';
 import { Event } from 'src/app/Interfaces/Event';
 import { Connection } from 'src/app/service/_connections/connection';
 import { ActivatedRoute } from '@angular/router';
-import { Tables } from 'src/app/Tables/Tables';
 import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
@@ -16,6 +15,8 @@ export class OrgMeetingPageComponent implements OnInit {
   @Input() meeting: Meeting | undefined;
   @Output('done') done: EventEmitter<Boolean> = new EventEmitter<Boolean>();
   private meetingID: string = '';
+
+  message: string | undefined;
 
   hidden: boolean = false;
 
@@ -41,10 +42,14 @@ export class OrgMeetingPageComponent implements OnInit {
     this.done.emit(true);
   }
 
+// Below is all about the switcing of the meetings
+
+  public chosenElem1: any | undefined;
   // true = user1 false = user2
   public choice1: boolean = true;
   public temp1: Profile | undefined;
   // true = user1 false = user2
+  public chosenElem2: any | undefined;
   public choice2: boolean = true;
   public temp2: Profile | undefined;
   public meetingNumber: string | undefined;
@@ -73,10 +78,22 @@ export class OrgMeetingPageComponent implements OnInit {
     return retVal;
   }
 
+  /**
+   * Used to hide or show the list of tables
+   * also resets any tempvalues used to null again
+   */
   changeTable(): void {
     this.hidden = !this.hidden;
+    this.choice1 = true;
+    this.temp1 = undefined;
+    this.choice2 = true;
+    this.temp2 = undefined;
+    this.meetingNumber = undefined;
   }
 
+  /**
+   * Used to save and change the participants
+   */
   save(): void {
     if (!this.temp1 && !this.temp2) return;
     if (!this.choices(this.choice1, this.choice2)) {
@@ -90,9 +107,14 @@ export class OrgMeetingPageComponent implements OnInit {
     this.getMeeting();
     this.meetingList = this.getAllMeetings();
     this.changeTable();
-    console.log(this.meeting!!);
   }
 
+  /**
+   * Helper used to actually put the meeting where it should
+   * @param meeting - is the id of the meeting
+   * @param info - is the changed meeting
+   * @return true if it works, else false
+   */
   private putMeeting(meeting: string, info: Meeting): boolean {
     let retVal = false;
     this.conn.putMeeting(meeting, info).subscribe({

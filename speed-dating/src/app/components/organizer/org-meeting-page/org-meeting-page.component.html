@@ -1,5 +1,11 @@
 <section class="intop">
-  <div class="profiles" #option1 (click)="temp1 = meeting?.user1!!">
+  <h1 *ngIf="message">{{ message }}</h1>
+  <div
+    class="profiles"
+    #option1
+    [ngClass]="chosenElem1==option1? 'clicked': ''"
+    (click)="temp1 = meeting?.user1!!; chosenElem1 = option1"
+  >
     <img
       src="{{ meeting?.user1?.picture }}"
       alt="{{ meeting?.user1?.name }} image"
@@ -16,7 +22,12 @@
   <div>
     <input type="button" (click)="back()" value="BACK" />
   </div>
-  <div class="profiles" #option2 (click)="temp1 = meeting?.user2!!; choice1 = false">
+  <div
+    class="profiles"
+    #option2
+    [ngClass]="chosenElem1==option2? 'clicked': ''"
+    (click)="temp1 = meeting?.user2!!; choice1 = false; chosenElem1 = option2"
+  >
     <img
       src="{{ meeting?.user2?.picture }}"
       alt="{{ meeting?.user1?.name }} image"
@@ -36,12 +47,33 @@
     <ol *ngIf="hidden">
       <ng-container *ngFor="let table of meetingList">
         <li *ngIf="table.table != meeting!!.table">
-          <p #user1 (click)="temp2 = table.user1; meetingNumber = table._id">{{ table.user1.name }}</p>
-          <p #user2 (click)="temp2 = table.user2; meetingNumber = table._id; choice2 = false">{{ table.user2.name }}</p>
+          <p
+            #user1
+            [ngClass]="chosenElem2 == user1? 'clicked': ''"
+            (click)="
+              temp2 = table.user1;
+              meetingNumber = table._id;
+              chosenElem2 = user1
+            "
+          >
+            {{ table.user1.name }}
+          </p>
+          <p
+            #user2
+            [ngClass]="chosenElem2 == user2? 'clicked': ''"
+            (click)="
+              temp2 = table.user2;
+              meetingNumber = table._id;
+              choice2 = false;
+              chosenElem2 = user2
+            "
+          >
+            {{ table.user2.name }}
+          </p>
         </li>
       </ng-container>
       <li>
-        <input (click)="save()" value="Save Selection">
+        <input (click)="save()" value="Save Selection" />
       </li>
     </ol>
   </div>
