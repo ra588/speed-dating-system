@@ -1,0 +1,220 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observer } from 'rxjs';
+import { Event } from 'src/app/Interfaces/Event';
+import { Profile } from 'src/app/Interfaces/Profile';
+import { Message } from 'src/app/service/Socket/Message';
+import { Socket } from 'src/app/service/Socket/socket';
+import { Connection } from 'src/app/service/_connections/connection';
+import { Tables } from 'src/app/Tables/Tables';
+import { Codes } from 'src/app/service/Socket/Codes';
+import { Location } from '@angular/common';
+
+const baseMessage: Message = {
+  name: 'placeholder',
+  message: '',
+  stage: 0,
+  code: 0,
+};
+
+@Component({
+  selector: 'app-org-meeting-page',
+  templateUrl: './org-meeting-page.component.html',
+  styleUrls: ['./org-meeting-page.component.css'],
+})
+/**
+ * Component to handle the Meeting-page, specifically for the organizer
+ * @author Sven Englsperger Raswill
+ */
+export class OrgMeetingPageComponent implements OnInit {
+  @Input() eventID: string = '';
+  profiles: Array<Profile> = [];
+  organizer: Profile | undefined;
+  event: Event | undefined;
+  socket: Socket | undefined;
+  edit: Boolean = false;
+  started: boolean = false;
+
+  baseMessage: Message = {
+    name: 'placeholder',
+    message: '',
+    stage: 0,
+    code: Codes.NONE,
+  };
+
+  // Observer that handles getting the messages
+  obs: Observer<Message> = {
+    /**
+     * The next-event is when the next message comes
+     * @param data is a {@link Message}
+     */
+    next: (data: Message) => {
+      switch (data.code) {
+        case Codes.START:
+          this.started = true;
+          break;
+        case Codes.NEXT:
+          if (data.stage > 0) this.started = true;
+          break;
+        case Codes.END:
+          this.socket?.close();
+          this.socket = undefined;
+          this.started = false;
+          break;
+        default:
+          break;
+      }
+      this.getEvent();
+      this.baseMessage.code = Codes.NONE;
+    },
+    error: (err) => {
+      console.log(err);
+    },
+    complete: () => { },
+  };
+
+  constructor(
+    private conn: Connection,
+    private currentRoute: ActivatedRoute,
+    private router: Router,
+    private location: Location
+  ) { }
+
+  ngOnInit(): void {
+    // TODO add check for correct user
+    if (this.eventID == '') {
+      console.log(this.currentRoute.snapshot)
+      this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
+    }
+    this.getEvent();
+  }
+
+  /**
+   * Send a request to the API to get the information about the current event
+   */
+  private getEvent() {
+    this.conn.getEvent(this.eventID).subscribe({
+      next: (data) => {
+        if (data.currentStage == undefined) data.currentStage = 0;
+        this.event = data;
+        this.profiles = data.participants;
+        if (this.organizer == undefined) this.organizer = data.organizer;
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
+  }
+
+  /**
+   * Used to start the event
+   */
+  start(): void {
+    this.conn
+      .getSpecSocket(
+        this.event!!._id.toString() + '/' + this.event!!.socket.toString()
+      )
+      .subscribe({
+        next: (_socket) => {
+          if (this.connect()) {
+            this.socket!!.startMeeting(this.baseMessage);
+            this.started = true;
+          }
+        },
+        error: (err) => {
+          console.log(err);
+        },
+      });
+  }
+
+  /**
+   * A helper-method that is used to start a connection to a socket
+   */
+  connect(): boolean {
+    this.socket = new Socket(this.event!!.socket, this.obs);
+    return true;
+  }
+
+  /**
+   * Used to close the Socket
+   * Uses the {@link Socket}'s own endMeeting-method
+   */
+  close(): void {
+    this.socket?.endMeeting(baseMessage);
+  }
+
+  /**
+   * Used to change to the next stage
+   * Uses the {@link Socket}'s own changeMeetingStage-method
+   */
+  nextStage(): void {
+    const message = this.baseMessage;
+    message.name = this.organizer!!.name;
+    this.socket?.changeMeetingStage(message);
+  }
+
+  /**
+   * Used to hide and show an element that is clicked
+   * @param elem is the element to hide or show
+   */
+  showHide(elem: any): void {
+    if (elem.classList.contains('hidden')) elem.classList = '';
+    else elem.classList += 'hidden';
+  }
+
+  /**
+   * Start to edit an event
+   */
+  editEvent(): void {
+    this.edit = true;
+  }
+
+  /**
+   * Done editing an event
+   */
+  saveEvent(): void {
+    this.edit = false;
+    this.conn.putEvent(this.eventID, this.event!!).subscribe({
+      next: (data: Event) => {
+        if (data.currentStage == undefined) data.currentStage = 0;
+        if (this.socket) {
+          const message = this.baseMessage;
+          message.name = this.organizer!!.name;
+          message.stage = data.currentStage;
+          this.socket.sendMessage(message);
+        } else {
+          this.getEvent();
+        }
+      },
+      error: (err) => console.log(err)
+    });
+  }
+
+  /**
+   * Used to navigate back from the page
+   */
+  back(): void {
+    this.location.back();
+  }
+
+  /**
+   * Handles recieving an event with Tables
+   * @param tables are the recieved {@link Tables}
+   */
+  getTables(tables: Tables): void {
+    this.event!!.tables = tables;
+  }
+
+  /**
+   * Used to recieve which index was clicked
+   * Can be used to further go to the meeting itself
+   * @param event is the index-number of the clicked table
+   */
+  clickedIndex(event: Number): void {
+    const meeting = this.event?.meetings.find((a) => a.table == event);
+    if(meeting)
+      this.router.navigateByUrl(`meetingPage/${meeting?._id}`); // TODO add the correct URL and info
+    else
+      console.log(meeting)
+  }
+}

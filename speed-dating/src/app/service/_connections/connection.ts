@@ -23,7 +23,7 @@ export class Connection {
 
   /**
    * Used to get a singel profile
-   * @param user - the user to get
+   * @param login - the user to get
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   getProfile(login: string): Observable<Profile> {
@@ -214,7 +214,7 @@ export class Connection {
    * @param socket - the socket to start
    * @return an {@link Observable} containing the socket-number
    */
-  getSpecSocket(socket: number): Observable<SocketInterface> {
+  getSpecSocket(socket: string): Observable<SocketInterface> {
     return this.http.get<SocketInterface>(API_URL + 'socket/' + socket);
   }
 
@@ -223,7 +223,7 @@ export class Connection {
    * @param socket - is the socket to Close
    * @return an {@link Observable} with true if the socket is closed
    */
-  deleteSocket(socket: number): Observable<SocketInterface> {
+  deleteSocket(socket: string): Observable<SocketInterface> {
     return this.http.delete<SocketInterface>(API_URL + 'socket/' + socket);
   }
 }

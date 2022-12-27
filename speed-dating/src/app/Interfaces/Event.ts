@@ -2,20 +2,16 @@ import { Tables } from "../Tables/Tables";
 import { Meeting } from "./Meeting";
 import { Profile } from "./Profile";
 
+/**
+ * Interface for the event, which contains important information
+ */
 export interface Event {
   _id: string,
-  location: Tables,
+  location: String,
   organizer: Profile,
-  tables: {
-    tableList: [{
-      x: Number,
-      y: Number,
-    }],
-    size: Number,
-    width: Number,
-    height: Number,
-  },
-  socket: Number,
+  tables: Tables,
+  currentStage: number,
+  socket: number,
   map: string,
   date: Date,
   participants: Array<Profile>,

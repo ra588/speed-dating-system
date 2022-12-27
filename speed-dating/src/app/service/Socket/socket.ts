@@ -1,7 +1,8 @@
 import { Observer, Subject } from 'rxjs';
 import { AppConstants } from 'src/app/constants';
-import { Websocket, WebsocketBuilder } from 'websocket-ts';
+import { ConstantBackoff, Websocket, WebsocketBuilder } from 'websocket-ts';
 import { Message } from './Message';
+import { Codes } from './Codes';
 
 /**
  * Class that handles the connection to a given socket
@@ -19,9 +20,8 @@ export class Socket {
    *        All messages come as {@link Message} objects
    */
   constructor(socket: Number, listener: Observer<Message>) {
-    const address = AppConstants.localURL;
-    const fulladdress = `wss://${address}:${socket}`;
-    this.client = new WebsocketBuilder(fulladdress)
+    const address = AppConstants.localWS + `:${socket}`;
+    this.client = new WebsocketBuilder(address)
       .onOpen((_i) => {
         this.messageObservable.subscribe(listener);
       })
@@ -31,13 +31,8 @@ export class Socket {
       })
       .onClose((_i, _) => {
         const userAgent = navigator.userAgent.toLowerCase();
-        // TODO add phone-reconnection here
-        const phone =
-          userAgent.indexOf('android') > -1 || userAgent.indexOf('iOS') > -1;
-        // if (phone) {
-        //   setTimeout(this.client.retry(new Socket(socket, address, listener)), 500);
-        // }
       })
+      .withBackoff(new ConstantBackoff(1000))
       .build();
   }
 
@@ -66,7 +61,7 @@ export class Socket {
    * @param token - any other information you want to send
    */
   public changeMeetingStage(token: Message) {
-    token.code = NEXT;
+    token.code = Codes.NEXT;
     this.internalSendMessage(token);
   }
 
@@ -75,11 +70,23 @@ export class Socket {
    * @param token - any other information you want to send;
    */
   public startMeeting(token: Message) {
-    token.code = START;
+    token.code = Codes.START;
     this.internalSendMessage(token);
   }
+
+  /**
+   * Used to send the message to end the meeting
+   * @param token - any other information to send
+   */
+  public endMeeting(token: Message) {
+    token.code = Codes.END;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used to close the socket
+   */
+  public close(): void {
+    this.client.close();
+  }
 }
-
-const START: number = 1;
-const NEXT: number = 2;
-

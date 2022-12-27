@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableInfoComponent } from './table-info.component';
+import { MeetingPageComponent } from './meeting-page.component';
 
-describe('TableInfoComponent', () => {
-  let component: TableInfoComponent;
-  let fixture: ComponentFixture<TableInfoComponent>;
+describe('MeetingPageComponent', () => {
+  let component: MeetingPageComponent;
+  let fixture: ComponentFixture<MeetingPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TableInfoComponent ]
+      declarations: [ MeetingPageComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableInfoComponent);
+    fixture = TestBed.createComponent(MeetingPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

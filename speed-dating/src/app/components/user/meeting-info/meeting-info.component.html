@@ -1,12 +1,14 @@
 <div class="view">
-    <body>
-        <div class="content">
-            <app-profile-image class="image" [profile]="profile"></app-profile-image>
-            <div class="description">
-                <p>Description</p>
-                <textarea readonly name="description" >{{profile?.description}}</textarea>
-            </div>
-            <app-interests class="intrests" [profile]="profile"></app-interests>
-        </div>
-    </body>
+  <body>
+    <div class="content">
+      <app-profile-image class="image" [profile]="profile"></app-profile-image>
+      <div class="description">
+        <p>Description</p>
+        <textarea readonly name="description">{{
+          profile?.description
+        }}</textarea>
+      </div>
+      <app-interests class="intrests" [profile]="profile"></app-interests>
+    </div>
+  </body>
 </div>
