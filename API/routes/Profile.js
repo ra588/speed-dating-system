@@ -45,8 +45,7 @@ router.route("/:id").get((req, res) => {
 // Creates a new profile
 router.route("").post(function (req, res) {
   var newProfile = new profileSchema();
-  var data = req.body;
-  console.log(data)
+  var data = req.body.body;
 
   profileSchema.findOne({ userName: data.userName }, function (err, profile) {
     if (err) {
@@ -77,9 +76,9 @@ router.route("").post(function (req, res) {
 });
 
 // Updates profile of specified profile
-router.route("/:id").put(function (req, res) {
-  const data = req.body;
-  console.log(data)
+router.route("/:id").put(function(req, res) {
+  const data = req.body.body;
+  
   profileSchema.findByIdAndUpdate(
     req.params.id,
     {
