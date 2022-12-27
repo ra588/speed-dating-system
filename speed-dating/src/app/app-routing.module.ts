@@ -9,7 +9,7 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-  { path: 'meetingInfo', component: MeetingInfoComponent },
+  { path: 'meetingInfo/:meetingID', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'orgMeetingPage/:eventID', component: OrgMeetingPageComponent },
 
