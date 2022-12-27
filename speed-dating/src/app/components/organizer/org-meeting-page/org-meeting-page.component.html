@@ -1,15 +1,12 @@
 <section class="intop">
-  <div class="profiles">
+  <div class="profiles" #option1 (click)="temp1 = meeting?.user1?._id">
     <img
       src="{{ meeting?.user1?.picture }}"
       alt="{{ meeting?.user1?.name }} image"
       class="image"
     />
     <aside>
-      <p>
-        Name:
-        {{ meeting?.user1?.name }}
-      </p>
+      <p>Name: {{ meeting?.user1?.name }}</p>
       <p>
         Description:
         {{ meeting?.user1?.description }}
@@ -19,7 +16,7 @@
   <div>
     <input type="button" (click)="back()" value="BACK" />
   </div>
-  <div class="profiles">
+  <div class="profiles" #option2 (click)="temp1 = meeting?.user2?._id; choice1 = false">
     <img
       src="{{ meeting?.user2?.picture }}"
       alt="{{ meeting?.user1?.name }} image"
@@ -39,10 +36,13 @@
     <ol *ngIf="hidden">
       <ng-container *ngFor="let table of meetingList">
         <li *ngIf="table.table != meeting!!.table">
-          <p >{{ table._id }}</p>
-          <p></p>
+          <p #user1 (click)="temp2 = table.user1._id; meetingNumber = table._id">{{ table.user1.name }}</p>
+          <p #user2 (click)="temp2 = table.user2._id; meetingNumber = table._id; choice2 = false">{{ table.user2.name }}</p>
         </li>
       </ng-container>
+      <li>
+        <input (click)="save()" value="Save Selection">
+      </li>
     </ol>
   </div>
 </section>

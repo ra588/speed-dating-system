@@ -4,6 +4,7 @@ import { Event } from 'src/app/Interfaces/Event';
 import { Connection } from 'src/app/service/_connections/connection';
 import { ActivatedRoute } from '@angular/router';
 import { Tables } from 'src/app/Tables/Tables';
+import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
   selector: 'app-org-meeting-page',
@@ -40,6 +41,14 @@ export class OrgMeetingPageComponent implements OnInit {
     this.done.emit(true);
   }
 
+  // true = user1 false = user2
+  public choice1: boolean = true;
+  public temp1: string | undefined;
+  // true = user1 false = user2
+  public choice2: boolean = true;
+  public temp2: string | undefined;
+  public meetingNumber: string | undefined;
+
   /**
    * Used to get a meeting
    */
@@ -64,5 +73,45 @@ export class OrgMeetingPageComponent implements OnInit {
 
   changeTable(): void {
     this.hidden = !this.hidden;
+  }
+
+  save(): void {
+    console.log("Temp1: ", this.temp1);
+    console.log("Temp2: ", this.temp2);
+    console.log("num: ", this.meetingNumber)
+    if(this.temp1 && this.temp2) {
+      this.choices(this.choice1, this.choice2)
+      this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
+        next: (data: Meeting) => {
+
+        }
+      })
+    }
+  }
+
+  private choices(choice1: boolean, choice2: boolean): void {
+    if(choice1) {
+      if(choice2) {
+        let temp = this.getUser(this.temp1!!);
+        this.meeting!!.user1 = this.getUser(this.temp2!!);
+      } else {
+
+      }
+    }
+    else {
+      if(choice2) {
+
+      } else {
+
+      }
+    }
+  }
+
+  private getUser(id: string): Profile {
+    let retVal: Profile | undefined;
+    this.conn.getProfile(id).subscribe({
+      next: (data: Profile) => { retVal = data; }
+    })
+    return retVal!!;
   }
 }
