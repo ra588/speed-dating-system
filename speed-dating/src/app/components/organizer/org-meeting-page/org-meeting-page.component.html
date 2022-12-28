@@ -3,8 +3,8 @@
   <div
     class="profiles"
     #option1
-    [ngClass]="chosenElem1 == option1 ? 'clicked' : ''"
-    (click)="chooseUser(true); chosenElem1 = option1"
+    [ngClass]="chosenElem1==option1? 'clicked': ''"
+    (click)="chosenElem1 = option1"
   >
     <img
       src="{{ meeting?.user1?.picture }}"
@@ -25,8 +25,8 @@
   <div
     class="profiles"
     #option2
-    [ngClass]="chosenElem1 == option2 ? 'clicked' : ''"
-    (click)="chooseUser(false); chosenElem1 = option2"
+    [ngClass]="chosenElem1==option2? 'clicked': ''"
+    (click)="choice1 = false; chosenElem1 = option2"
   >
     <img
       src="{{ meeting?.user2?.picture }}"
@@ -49,15 +49,24 @@
         <li *ngIf="table.table != meeting!!.table">
           <p
             #user1
-            [ngClass]="chosenElem2 == user1 ? 'clicked' : ''"
-            (click)="getOption(false, table); chosenElem2 = user1;"
+            [ngClass]="chosenElem2 == user1? 'clicked': ''"
+            (click)="
+              temp2 = table.user1;
+              meetingNumber = table._id;
+              chosenElem2 = user1
+            "
           >
             {{ table.user1.name }}
           </p>
           <p
             #user2
-            [ngClass]="chosenElem2 == user2 ? 'clicked' : ''"
-            (click)="getOption(true, table); chosenElem2 = user2;"
+            [ngClass]="chosenElem2 == user2? 'clicked': ''"
+            (click)="
+              temp2 = table.user2;
+              meetingNumber = table._id;
+              choice2 = false;
+              chosenElem2 = user2
+            "
           >
             {{ table.user2.name }}
           </p>
