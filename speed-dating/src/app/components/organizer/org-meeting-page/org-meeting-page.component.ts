@@ -121,8 +121,10 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Handles the switching of the choices
-   * @param choice1 - is true if user1 from the active meeting is to be switch, else user2
-   * @param choice2 - is true if user1 from the other meeting is to be switch, else user2
+   * @param choice1 - is true if user1 from the active meeting is to be switch,
+     *                else user2
+   * @param choice2 - is true if user1 from the other meeting is to be switch,
+     *                else user2
    */
   private choices(choice1: boolean, choice2: boolean): Observable<Meeting> {
     let tempMeeting = this.meetingList?.find(
