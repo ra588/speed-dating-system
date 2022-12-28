@@ -225,6 +225,7 @@ export class Connection {
    * @return an {@link Observable} containing the socket-number
    */
   getSpecSocket(socket: string): Observable<SocketInterface> {
+    console.log(socket)
     return this.http.get<SocketInterface>(API_URL + 'socket/' + socket);
   }
 

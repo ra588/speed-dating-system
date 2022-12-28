@@ -42,10 +42,11 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Used to go back to the previous page
-  * @param changed - true if the event should be reloaded, else false
+   * @param changed - true if the event should be reloaded, else false
    */
   back(changed: boolean): void {
     this.done.emit(changed);
+    this.reloadMeetings();
   }
 
   /**
@@ -67,6 +68,9 @@ export class OrgMeetingPageComponent implements OnInit {
         next: (meet: Meeting) => {
           retVal.push(meet);
         },
+        error: (err) => {
+          console.log("Error while getting a meeting", err);
+        }
       })
     );
     return retVal;
@@ -83,15 +87,18 @@ export class OrgMeetingPageComponent implements OnInit {
   public temp2: Profile | undefined;
   public meetingNumber: string | undefined;
 
+  private reloadMeetings(): void {
+    this.choice1 = true;
+    this.choice2 = true;
+    this.temp2 = undefined;
+    this.meetingNumber = undefined;
+  }
+
   /**
    * Used to hide or show the list of tables
    * also resets any tempvalues used to null again
    */
   changeTable(): void {
-    this.choice1 = true;
-    this.choice2 = true;
-    this.temp2 = undefined;
-    this.meetingNumber = undefined;
     this.hidden = !this.hidden;
   }
 
@@ -112,20 +119,20 @@ export class OrgMeetingPageComponent implements OnInit {
             this.back(true);
           },
           error: (err) => {
-            console.log("Could not put the meeting itself", err);
+            console.log('Could not put the meeting itself', err);
           },
         });
       },
-      error: (err) => console.log("Could not put the choices", err)
+      error: (err) => console.log('Could not put the choices', err),
     });
   }
 
   /**
    * Handles the switching of the choices
    * @param choice1 - is true if user1 from the active meeting is to be switch,
-     *                else user2
+   *                else user2
    * @param choice2 - is true if user1 from the other meeting is to be switch,
-     *                else user2
+   *                else user2
    */
   private choices(choice1: boolean, choice2: boolean): Observable<Meeting> {
     let tempMeeting = this.meetingList?.find(
