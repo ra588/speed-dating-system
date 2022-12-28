@@ -75,6 +75,6 @@
     </div>
   </aside>
   <aside *ngIf="meeting != undefined">
-    <app-org-meeting-page (done)="doneWithMeeting()" [meeting]="meeting" [event]="event"></app-org-meeting-page>
+    <app-org-meeting-page (done)="doneWithMeeting($event)" [meeting]="meeting" [event]="event"></app-org-meeting-page>
   </aside>
 </section>

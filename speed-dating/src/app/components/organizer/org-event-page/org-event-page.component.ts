@@ -78,7 +78,7 @@ export class OrgEventPageComponent implements OnInit {
     private conn: Connection,
     private currentRoute: ActivatedRoute,
     private router: Router,
-    private location: Location,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
@@ -226,9 +226,14 @@ export class OrgEventPageComponent implements OnInit {
     } else console.log(meeting);
   }
 
-  doneWithMeeting() {
+  /**
+   * Used to handle what happens when the meeting is doneWithMeeting
+   * @param changed - is true if the event should be reloaded, else false
+   */
+  doneWithMeeting(changed: Boolean) {
     this.meeting = undefined;
-    if(this.socket) {
+    if (!changed) return;
+    if (this.socket) {
       this.socket.sendMessage(baseMessage);
     } else {
       this.getEvent();

@@ -42,9 +42,10 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Used to go back to the previous page
+  * @param changed - true if the event should be reloaded, else false
    */
-  back(): void {
-    this.done.emit(true);
+  back(changed: boolean): void {
+    this.done.emit(changed);
   }
 
   /**
@@ -108,7 +109,7 @@ export class OrgMeetingPageComponent implements OnInit {
         this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
           next: () => {
             this.changeTable();
-            this.back();
+            this.back(true);
           },
           error: (err) => {
             console.log("Could not put the meeting itself", err);
