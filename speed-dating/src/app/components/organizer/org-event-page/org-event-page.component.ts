@@ -112,7 +112,7 @@ export class OrgEventPageComponent implements OnInit {
   start(): void {
     this.conn
       .getSpecSocket(
-        this.event!!._id.toString() + '/' + this.event!!.socket.toString()
+        this.event!!._id.toString(), this.event!!.socket.toString()
       )
       .subscribe({
         next: (_socket) => {

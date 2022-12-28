@@ -39,4 +39,5 @@ index.use('/api/profile', Profile);
 index.use('/api/event', Event);
 index.use('/api/meeting', Meeting);
 index.use('/api/dateResult', DateResults);
+index.use('/api/socket', Socket);
 index.use('/api/imageUpload', ImageUpload);
