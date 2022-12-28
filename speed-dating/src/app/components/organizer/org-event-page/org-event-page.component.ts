@@ -36,7 +36,7 @@ export class OrgEventPageComponent implements OnInit {
   edit: Boolean = false;
   started: boolean = false;
 
-  baseMessage: Message = {
+  message: Message = {
     name: 'placeholder',
     message: '',
     stage: 0,
@@ -66,7 +66,7 @@ export class OrgEventPageComponent implements OnInit {
           break;
       }
       this.getEvent();
-      this.baseMessage.code = Codes.NONE;
+      this.message.code = Codes.NONE;
     },
     error: (err) => {
       console.log(err);
@@ -118,8 +118,9 @@ export class OrgEventPageComponent implements OnInit {
       .subscribe({
         next: (_socket) => {
           if (this.connect()) {
-            this.socket!!.startMeeting(this.baseMessage);
+            this.socket!!.startMeeting(this.message);
             this.started = true;
+            this.socket?.changeMeetingStage(this.message);
           }
         },
         error: (err) => {
@@ -149,7 +150,7 @@ export class OrgEventPageComponent implements OnInit {
    * Uses the {@link Socket}'s own changeMeetingStage-method
    */
   nextStage(): void {
-    const message = this.baseMessage;
+    const message = this.message;
     message.name = this.organizer!!.name;
     this.socket?.changeMeetingStage(message);
   }
@@ -179,7 +180,7 @@ export class OrgEventPageComponent implements OnInit {
       next: (data: Event) => {
         if (data.currentStage == undefined) data.currentStage = 0;
         if (this.socket) {
-          const message = this.baseMessage;
+          const message = this.message;
           message.name = this.organizer!!.name;
           message.stage = data.currentStage;
           this.socket.sendMessage(message);
@@ -227,6 +228,10 @@ export class OrgEventPageComponent implements OnInit {
 
   doneWithMeeting() {
     this.meeting = undefined;
-    this.getEvent();
+    if(this.socket) {
+      this.socket.sendMessage(baseMessage);
+    } else {
+      this.getEvent();
+    }
   }
 }
