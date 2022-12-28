@@ -89,7 +89,7 @@ class SocketHandler {
             });
             break;
           case END:
-            eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+            eventSchema.findOne({ _id: this.#event }).exec(() => {
               em.next(new_msg);
               this.close();
             });
