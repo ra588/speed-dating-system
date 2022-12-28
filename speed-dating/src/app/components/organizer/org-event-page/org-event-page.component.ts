@@ -134,6 +134,7 @@ export class OrgEventPageComponent implements OnInit {
    */
   connect(): boolean {
     this.socket = new Socket(this.event!!.socket, this.obs);
+    this.started = true;
     return true;
   }
 
