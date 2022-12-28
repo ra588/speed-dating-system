@@ -10,6 +10,10 @@ import { Profile } from 'src/app/Interfaces/Profile';
   templateUrl: './org-meeting-page.component.html',
   styleUrls: ['./org-meeting-page.component.css'],
 })
+/**
+ * Component for the organizer to handle meetings
+ * @author Sven Englsperger Raswill
+ */
 export class OrgMeetingPageComponent implements OnInit {
   @Input() event: Event | undefined;
   @Input() meeting: Meeting | undefined;
@@ -42,18 +46,6 @@ export class OrgMeetingPageComponent implements OnInit {
     this.done.emit(true);
   }
 
-// Below is all about the switcing of the meetings
-
-  public chosenElem1: any | undefined;
-  // true = user1 false = user2
-  public choice1: boolean = true;
-  public temp1: Profile | undefined;
-  // true = user1 false = user2
-  public chosenElem2: any | undefined;
-  public choice2: boolean = true;
-  public temp2: Profile | undefined;
-  public meetingNumber: string | undefined;
-
   /**
    * Used to get a meeting
    */
@@ -78,6 +70,19 @@ export class OrgMeetingPageComponent implements OnInit {
     return retVal;
   }
 
+
+// Below is all about the switcing of the meetings
+
+  public chosenElem1: any | undefined;
+  // true = user1 false = user2
+  public choice1: boolean = true;
+  public temp1: Profile | undefined;
+  // true = user1 false = user2
+  public chosenElem2: any | undefined;
+  public choice2: boolean = true;
+  public temp2: Profile | undefined;
+  public meetingNumber: string | undefined;
+
   /**
    * Used to hide or show the list of tables
    * also resets any tempvalues used to null again
@@ -89,6 +94,35 @@ export class OrgMeetingPageComponent implements OnInit {
     this.choice2 = true;
     this.temp2 = undefined;
     this.meetingNumber = undefined;
+  }
+
+  /**
+   * getOption is used to get the options from the list
+   * @param choice is true for user1 and false for user2
+   * @param table is the meeting itself
+   */
+  public getOption(choice: boolean, table: Meeting) {
+    this.choice2 = choice;
+    if(choice) {
+      this.temp2 = table.user1;
+      this.meetingNumber = table._id;
+    } else {
+      this.temp2 = table.user2;
+      this.meetingNumber = table._id;
+    }
+  }
+
+  /**
+   * Used to choose of the two users who to switch
+   * @param choice is true for user1 and false for user2
+   */
+  public chooseUser(choice: boolean) {
+    this.choice1 = choice;
+    if(choice) {
+      this.temp1 = this.meeting?.user1!!;
+    } else {
+      this.temp1 = this.meeting?.user2!!;
+    }
   }
 
   /**
