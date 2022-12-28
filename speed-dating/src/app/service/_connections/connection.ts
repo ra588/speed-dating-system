@@ -224,8 +224,8 @@ export class Connection {
    * @param socket - the socket to start
    * @return an {@link Observable} containing the socket-number
    */
-  getSpecSocket(socket: string): Observable<SocketInterface> {
-    return this.http.get<SocketInterface>(API_URL + `socket/${socket}`);
+  getSpecSocket(eventID: string, socket: string): Observable<SocketInterface> {
+    return this.http.get<SocketInterface>(API_URL + `socket/${eventID}/${socket}`);
   }
 
   /**
@@ -233,7 +233,7 @@ export class Connection {
    * @param socket - is the socket to Close
    * @return an {@link Observable} with true if the socket is closed
    */
-  deleteSocket(socket: string): Observable<SocketInterface> {
-    return this.http.delete<SocketInterface>(API_URL + `socket/${socket}`);
+  deleteSocket(eventID: string, socket: string): Observable<SocketInterface> {
+    return this.http.delete<SocketInterface>(API_URL + `socket/${eventID}/${socket}`);
   }
 }
