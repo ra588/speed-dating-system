@@ -129,22 +129,19 @@ export class OrgMeetingPageComponent implements OnInit {
       (a) => a._id == this.meetingNumber
     );
     let temp: Profile | undefined;
+    // Handles the active-meeting users
     if (choice1) {
       temp = this.meeting!!.user1;
       this.meeting!!.user1 = this.temp2!!;
-      if (choice2) {
-        tempMeeting!!.user1 = temp;
-      } else {
-        tempMeeting!!.user2 = temp;
-      }
     } else {
       temp = this.meeting!!.user2;
       this.meeting!!.user2 = this.temp2!!;
-      if (choice2) {
-        tempMeeting!!.user1 = temp;
-      } else {
-        tempMeeting!!.user2 = temp;
-      }
+    }
+    // handles the list-options
+    if (choice2) {
+      tempMeeting!!.user1 = temp;
+    } else {
+      tempMeeting!!.user2 = temp;
     }
     return this.conn.putMeeting(tempMeeting!!._id, tempMeeting!!);
   }
