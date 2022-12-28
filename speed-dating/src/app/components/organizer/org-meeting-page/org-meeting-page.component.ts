@@ -112,7 +112,7 @@ export class OrgMeetingPageComponent implements OnInit {
           },
           error: (err) => {
             console.log(err);
-          }
+          },
         });
       },
       error: (err) => console.log(err),
@@ -125,38 +125,24 @@ export class OrgMeetingPageComponent implements OnInit {
    * @param choice2 - is true if user1 from the other meeting is to be switch, else user2
    */
   private choices(choice1: boolean, choice2: boolean): Observable<Meeting> {
-    let tempMeeting: Meeting | undefined;
+    let tempMeeting = this.meetingList?.find(
+      (a) => a._id == this.meetingNumber
+    );
     let temp: Profile | undefined;
     if (choice1) {
+      temp = this.meeting!!.user1;
+      this.meeting!!.user1 = this.temp2!!;
       if (choice2) {
-        temp = this.meeting!!.user1;
-        this.meeting!!.user1 = this.temp2!!;
-        tempMeeting = this.meetingList?.find(
-          (a) => a._id == this.meetingNumber
-        );
         tempMeeting!!.user1 = temp;
       } else {
-        temp = this.meeting!!.user1;
-        this.meeting!!.user1 = this.temp2!!;
-        tempMeeting = this.meetingList?.find(
-          (a) => a._id == this.meetingNumber
-        );
         tempMeeting!!.user2 = temp;
       }
     } else {
+      temp = this.meeting!!.user2;
+      this.meeting!!.user2 = this.temp2!!;
       if (choice2) {
-        temp = this.meeting!!.user2;
-        this.meeting!!.user2 = this.temp2!!;
-        tempMeeting = this.meetingList?.find(
-          (a) => a._id == this.meetingNumber
-        );
         tempMeeting!!.user1 = temp;
       } else {
-        temp = this.meeting!!.user2;
-        this.meeting!!.user2 = this.temp2!!;
-        tempMeeting = this.meetingList?.find(
-          (a) => a._id == this.meetingNumber
-        );
         tempMeeting!!.user2 = temp;
       }
     }
