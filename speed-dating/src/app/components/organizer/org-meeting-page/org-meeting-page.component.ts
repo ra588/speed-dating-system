@@ -96,6 +96,7 @@ export class OrgMeetingPageComponent implements OnInit {
 
   /**
    * Used to save and change the participants
+   * First checks if the first put goes through, and then does the next one
    */
   save(): void {
     if (!this.temp2 && !this.meetingNumber) {
@@ -109,22 +110,13 @@ export class OrgMeetingPageComponent implements OnInit {
             this.changeTable();
             this.back();
           },
+          error: (err) => {
+            console.log(err);
+          }
         });
       },
       error: (err) => console.log(err),
     });
-  }
-
-  /**
-   * Helper used to actually put the meeting where it should
-   * @param meeting - is the id of the meeting
-   * @param info - is the changed meeting
-   * @return true if it works, else false
-   */
-  private putMeeting(meeting: string, info: Meeting): boolean {
-    let retVal = false;
-    this.conn.putMeeting(meeting, info);
-    return retVal;
   }
 
   /**
