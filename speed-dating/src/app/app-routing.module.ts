@@ -15,7 +15,6 @@ const routes: Routes = [
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
 
-
   { path: 'tableTemplate', component: TableTemplateComponent },
 ];
 
