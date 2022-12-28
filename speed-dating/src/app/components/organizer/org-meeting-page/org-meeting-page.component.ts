@@ -111,11 +111,11 @@ export class OrgMeetingPageComponent implements OnInit {
             this.back();
           },
           error: (err) => {
-            console.log(err);
+            console.log("Could not put the meeting itself", err);
           },
         });
       },
-      error: (err) => console.log(err),
+      error: (err) => console.log("Could not put the choices", err)
     });
   }
 
