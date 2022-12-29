@@ -13,6 +13,7 @@ export class ShareContactComponent {
 
   currentProfile: Profile | null = null;
   profiles: Array<Profile> = [];
+  meeting: Array<Meeting> = [];
 
   constructor(private api: Connection) { }
   
@@ -31,15 +32,16 @@ export class ShareContactComponent {
    */
   getProfiles(meetings: Array<Meeting>) {
     for (let i = 0; i<meetings.length; i++) {
-      console.log(meetings[i])
       if (this.currentProfile === null) {
         console.log({error: "could not find current profile"})
       } else {
         if (meetings[i].user1._id === this.currentProfile._id) {
           this.profiles.push(meetings[i].user2)
+          this.meeting.push(meetings[i])
         }
         if (meetings[i].user2._id === this.currentProfile._id) {
           this.profiles.push(meetings[i].user1)
+          this.meeting.push(meetings[i])
         }
       }
     }

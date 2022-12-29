@@ -1,9 +1,5 @@
 <div class="view">
-    <div *ngFor="let profile of profiles">
-        <app-show-matches class="image" [profile]="profile" (shareContact)="share($event)"></app-show-matches>
+    <div *ngFor="let profile of profiles; let i = index" class="content">
+        <app-show-matches class="image" [profile]="profile" [meeting]="meeting[i]" (shareContact)="share($event)"></app-show-matches>
     </div>
-    <body>
-        <div class="content">
-        </div>
-    </body>
 </div>
