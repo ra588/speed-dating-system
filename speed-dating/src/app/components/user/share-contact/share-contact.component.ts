@@ -59,5 +59,6 @@ export class ShareContactComponent {
     this.results.forEach(element => {
       this.api.putDateResult(element._id, element).subscribe()
     });
+    alert("Detailes saved!")
   }
 }
