@@ -10,6 +10,7 @@ body {
 }
 
 .content {
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -18,13 +19,19 @@ body {
 .content div {
     flex: 1;
     width: 100%;
-    margin-bottom: 15vh;
+    margin-bottom: 12vh;
 }
 
 .content div:first-of-type {
     flex: 1;
     width: 100%;
     margin-bottom: 0px;
+}
+
+.image {
+    height: 300px;
+    width: 300px;
+    margin: auto;
 }
 
 .content div:last-of-type {
@@ -55,4 +62,24 @@ body {
     }
 }
 
+input, label, select {
+    display: block;
+    margin: auto;
+}
 
+.select {
+    margin-bottom: 5px;
+}
+
+select {
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+p, input{
+    text-transform: capitalize;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
+}

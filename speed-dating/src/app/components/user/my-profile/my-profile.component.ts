@@ -49,11 +49,17 @@ export class MyProfileComponent implements OnInit {
    * @param intres intrest
    */
   onSelected(intres: string) {
-    if (this.intrests.length < 3) {
+    const index = this.intrests.indexOf(intres, 0)
+    if (this.intrests.length < 3 && index === -1) {
       this.intrests.push(intres)
     } else {
+      // alrt that intres is allready added
       console.log(intres)
     }
+  }
+
+  saveProfile() {
+    console.log(this.profile)
   }
 
 }

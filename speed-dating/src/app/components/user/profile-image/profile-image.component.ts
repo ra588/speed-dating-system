@@ -7,7 +7,8 @@ import { Profile } from 'src/app/Interfaces/Profile';
   styleUrls: ['./profile-image.component.css']
 })
 export class ProfileImageComponent {
-  @Input() profile: Profile | null = null; 
+  @Input() profile: Profile | null = null;
+  @Input() edit: boolean = false; 
 
   constructor() { }
 

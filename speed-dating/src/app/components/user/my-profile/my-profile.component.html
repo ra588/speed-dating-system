@@ -6,10 +6,18 @@
                 <button class="edit" (click)="editButton()" >EDIT</button>
             </div>
             <div class="image">
-                <app-profile-image class="img" [profile]="profile"></app-profile-image>
+                <app-profile-image class="img" [profile]="profile" [edit]="edit"></app-profile-image>
+                <div *ngIf="edit">
+                    <label> Enter name:
+                        <input type="text"  [(ngModel)]="profile.name">
+                    </label>
+                    <label> Change password:
+                        <input type="password"  [(ngModel)]="profile.password">
+                    </label>
+                </div>
             </div>
             <div class="intrests">
-                <label *ngIf="edit" for="intres">Select a maximum of 3 intrests: 
+                <label *ngIf="edit" class="select">Select a maximum of 3 intrests: 
                     <select name="intres" id="intres" #intres (change)="onSelected(intres.value)">
                         <option default>Select your intrest</option>
                         <option *ngFor="let i of allIntrests" value="{{i}}">{{i}}</option>
@@ -22,7 +30,7 @@
                 <textarea [readOnly]="!edit" name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
             </div>
             <div>
-                <button class="save">SAVE</button>
+                <button class="save" (click)="saveProfile()">SAVE</button>
             </div>
         </div>
     </body>

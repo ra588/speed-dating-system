@@ -32,7 +32,7 @@ img {
     border-radius: 50%;
 }
 
-p {
+p, input {
     margin-top: 5px;
     text-transform: capitalize;
     font-size: 20px;
