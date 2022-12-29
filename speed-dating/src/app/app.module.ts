@@ -23,7 +23,7 @@ import { OrgEventPageComponent } from './components/organizer/org-event-page/org
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
-import { MyProfileComponent } from './components/my-profile.component';
+import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 
 @NgModule({
   declarations: [
@@ -46,7 +46,7 @@ import { MyProfileComponent } from './components/my-profile.component';
     TableTemplateComponent,
     ProfileImageComponent,
     RateMeetingComponent,
-    MyProfileComponent
+    MyProfileComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],
