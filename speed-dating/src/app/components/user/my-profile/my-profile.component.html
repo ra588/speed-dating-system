@@ -1,7 +1,16 @@
-<h3>This is My Profile Component</h3>
-
-<h2>Hello {{ name }}</h2>
-
-<h2>Username: {{ username }}</h2>
-
-<img src="{{ userImage }}" />
+<div class="view">
+    <body>
+        <div class="content" *ngIf="profile !== null">
+            <div class="image">
+                <app-profile-image [profile]="profile"></app-profile-image>
+            </div>
+            <div class="intrests">
+                <app-interests [profile]="profile"></app-interests>
+            </div>
+            <div class="description">
+                <p>Personal description</p>
+                <textarea name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
+            </div>
+        </div>
+    </body>
+</div>

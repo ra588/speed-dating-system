@@ -1,0 +1,26 @@
+.view {
+    height: 100vh;
+    position: relative;
+    max-width: 300px;
+    margin: auto;
+}
+
+body {
+    text-align: center;
+}
+
+textarea {
+    width: 300px;
+}
+
+.image {
+    margin-top: 50px;
+}
+
+.description {
+    margin-top: 20px;
+}
+
+.intrests {
+    margin-top: 80px;
+}
