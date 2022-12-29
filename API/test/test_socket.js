@@ -7,7 +7,6 @@ import { socketPort } from '../constants.js';
 const socket_port = socketPort;
 const socket = getSocket(socket_port);
 var num = 0;
-
 /**
  * Method to get a WebSocket
  * Tries to close the socket after getting a message

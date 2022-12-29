@@ -21,7 +21,9 @@ export class ShareContactComponent {
   ngOnInit(): void {
     // change profile to current
     // change event id to current id
-    this.api.getProfile("anton 123").subscribe(res => this.currentProfile = res)
+    this.api
+      .loginProfile('anton', { password: '123' })
+      .subscribe((res) => (this.currentProfile = res));
     this.api.getEvent("639448cc504b35e613e02655").subscribe(res => this.getProfiles(res.meetings))
 
   }

@@ -36,6 +36,9 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
 
   constructor() {}
 
+  /**
+   * Happens when things change
+   */
   ngOnChanges(_changes: SimpleChanges): void {
     if (!this.context) return;
 
@@ -46,8 +49,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
       this.canvasEl!!.nativeElement.clientWidth / this.tables!!.width;
     this.scaleHeight =
       this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
-
-    console.log(this.scaleWidth, this.scaleHeight)
 
     this.size = this.tables!!.size;
     this.clearScreen();
@@ -72,8 +73,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     this.scaleHeight =
       this.canvasEl!!.nativeElement.clientHeight / this.tables!!.height;
 
-    console.log(this.scaleWidth, this.scaleHeight)
-
     this.size = this.tables!!.size;
 
     this.clearScreen();
@@ -87,7 +86,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
    */
   private getMousePos(event: any): Table {
     const rect = this.canvasEl!!.nativeElement.getBoundingClientRect();
-    console.log(event)
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
@@ -103,6 +101,7 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     const newTable = this.isInside(newEvent);
     if (newTable == undefined) return;
     const index = this.tables?.tableList.findIndex((a) => a.x == newTable.x && a.y == newTable.y);
+    console.log(index)
     this.tableIndex.emit(index);
   }
 

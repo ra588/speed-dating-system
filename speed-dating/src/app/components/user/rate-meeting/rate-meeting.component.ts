@@ -30,10 +30,14 @@ export class RateMeetingComponent {
   ngOnInit(): void {
     // temporariy profiles that should be replaced with the
     // current user and thier match.
-    this.api.getProfile("anton 123").subscribe(res => 
-      this.currentProfile = res)
-    this.api.getProfile("petricia 123").subscribe(res => 
-      this.matchProfile = res)
+
+    this.api
+      .loginProfile('anton', { password: '123' })
+      .subscribe((res) => (this.currentProfile = res));
+    this.api
+      .loginProfile('petricia', { password: '123' })
+      .subscribe((res) => (this.matchProfile = res));
+
   }
   
   /**

@@ -52,7 +52,7 @@ export class RegisterComponent implements OnInit {
       name: '',
       organizer: false,
       picture: '',
-      phonenumber: 0,
+      phoneNumber: 0,
       description: '',
       interests: [],
       events: [],

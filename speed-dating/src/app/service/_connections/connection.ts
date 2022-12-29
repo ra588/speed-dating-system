@@ -23,11 +23,11 @@ export class Connection {
 
   /**
    * Used to get a singel profile
-   * @param user - the user to get
+   * @param login - the user to get
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   getProfile(login: string): Observable<Profile> {
-    return this.http.get<Profile>(API_URL + 'profile/' + login, { responseType: 'json' });
+    return this.http.get<Profile>(API_URL + `profile/${login}`, { responseType: 'json' });
   }
 
   /**
@@ -54,7 +54,17 @@ export class Connection {
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   putProfile(id: string, updateProfile: Profile): Observable<Profile> {
-    return this.http.put<Profile>(API_URL + 'profile/' + id, { body: updateProfile });
+    return this.http.put<Profile>(API_URL + `profile/${id}`, { body: updateProfile });
+  }
+
+  /**
+   * Used to login or send other data to the profile
+   * @param id - the id of the user to send to
+   * @param body - the body to send, should be { password: xxx }
+   * @return an {@link Observable} containing the response
+   */
+  loginProfile(id: string, body: any): Observable<Profile> {
+    return this.http.post<Profile>(API_URL + `profile/${id}`, { body: body })
   }
 
   /**
@@ -63,7 +73,7 @@ export class Connection {
    * @return an {@link Observable} to the Profile-response, contains {@link Profile}
    */
   deletProfile(id: string): Observable<Profile> {
-    return this.http.delete<Profile>(API_URL + 'profile/' + id);
+    return this.http.delete<Profile>(API_URL + `profile/${id}`);
   }
 
   /**
@@ -72,7 +82,7 @@ export class Connection {
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
   getEvent(user: string): Observable<Event> {
-    return this.http.get<Event>(API_URL + 'event/' + user, { responseType: 'json' });
+    return this.http.get<Event>(API_URL + `event/${user}`, { responseType: 'json' });
   }
 
   /**
@@ -99,7 +109,7 @@ export class Connection {
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
   putEvent(id: string, updateEvent: Event): Observable<Event> {
-    return this.http.put<Event>(API_URL + 'event/' + id, { body: updateEvent });
+    return this.http.put<Event>(API_URL + `event/${id}`, { body: updateEvent });
   }
 
   /**
@@ -108,7 +118,7 @@ export class Connection {
    * @return an {@link Observable} to the Event-response, contains {@link Event}
    */
   deletEvent(id: string): Observable<Event> {
-    return this.http.delete<Event>(API_URL + 'event/' + id);
+    return this.http.delete<Event>(API_URL + `event/${id}`);
   }
 
   /**
@@ -117,7 +127,7 @@ export class Connection {
    * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
    */
   getMeeting(user: string): Observable<Meeting> {
-    return this.http.get<Meeting>(API_URL + 'meeting/' + user, { responseType: 'json' });
+    return this.http.get<Meeting>(API_URL + `meeting/${user}`, { responseType: 'json' });
   }
 
   /**
@@ -144,7 +154,7 @@ export class Connection {
    * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
    */
   putMeeting(id: string, updateMeeting: Meeting): Observable<Meeting> {
-    return this.http.put<Meeting>(API_URL + 'meeting/' + id, { body: updateMeeting });
+    return this.http.put<Meeting>(API_URL + `meeting/${id}`, { body: updateMeeting });
   }
 
   /**
@@ -153,7 +163,7 @@ export class Connection {
    * @return an {@link Observable} to the Meeting-response, contains {@link Meeting}
    */
   deletMeeting(id: string): Observable<Meeting> {
-    return this.http.delete<Meeting>(API_URL + 'meeting/' + id);
+    return this.http.delete<Meeting>(API_URL + `meeting/${id}`);
   }
 
   /**
@@ -162,7 +172,7 @@ export class Connection {
    * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
    */
   getDateResult(user: string): Observable<DateResult> {
-    return this.http.get<DateResult>(API_URL + 'dateResult/' + user, { responseType: 'json' });
+    return this.http.get<DateResult>(API_URL + `dateResult/${user}`, { responseType: 'json' });
   }
 
   /**
@@ -189,7 +199,7 @@ export class Connection {
    * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
    */
   putDateResult(id: string, updateDateResult: DateResult): Observable<DateResult> {
-    return this.http.put<DateResult>(API_URL + 'dateResult/' + id, { body: updateDateResult });
+    return this.http.put<DateResult>(API_URL + `dateResult/${id}`, { body: updateDateResult });
   }
 
   /**
@@ -198,7 +208,7 @@ export class Connection {
    * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
    */
   deletDateResult(id: string): Observable<DateResult> {
-    return this.http.delete<DateResult>(API_URL + 'dateResult/' + id);
+    return this.http.delete<DateResult>(API_URL + `dateResult/${id}`);
   }
 
   /**
@@ -214,8 +224,8 @@ export class Connection {
    * @param socket - the socket to start
    * @return an {@link Observable} containing the socket-number
    */
-  getSpecSocket(socket: number): Observable<SocketInterface> {
-    return this.http.get<SocketInterface>(API_URL + 'socket/' + socket);
+  getSpecSocket(eventID: string, socket: string): Observable<SocketInterface> {
+    return this.http.get<SocketInterface>(API_URL + `socket/${eventID}/${socket}`);
   }
 
   /**
@@ -223,7 +233,7 @@ export class Connection {
    * @param socket - is the socket to Close
    * @return an {@link Observable} with true if the socket is closed
    */
-  deleteSocket(socket: number): Observable<SocketInterface> {
-    return this.http.delete<SocketInterface>(API_URL + 'socket/' + socket);
+  deleteSocket(eventID: string, socket: string): Observable<SocketInterface> {
+    return this.http.delete<SocketInterface>(API_URL + `socket/${eventID}/${socket}`);
   }
 }

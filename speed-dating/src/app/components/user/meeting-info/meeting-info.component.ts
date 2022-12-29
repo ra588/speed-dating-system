@@ -14,7 +14,9 @@ export class MeetingInfoComponent implements OnInit {
 
   ngOnInit(): void {
     //should be changed to profile of the next user to meet
-    this.api.getProfile("petricia 123").subscribe(res => this.profile = res)
+    this.api
+      .loginProfile('petricia', { password: '123' })
+      .subscribe((res) => (this.profile = res));
   }
   
 }

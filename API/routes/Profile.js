@@ -9,9 +9,10 @@ const router = Router();
 
 // Fetches all profiles
 router.route("").get((req, res) => {
-  profileSchema.find()
+  profileSchema
+    .find()
     .populate("events")
-    .exec(function(err, profile) {
+    .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
       }
@@ -21,19 +22,36 @@ router.route("").get((req, res) => {
 
 // Fetches profile with specified id
 router.route("/:id").get((req, res) => {
-  const user = req.params.id.split(" ");
-
   profileSchema
-    .findOne({ userName: user[0] })
+    .findOne({ userName: req.params.id })
     .populate("events")
-    .exec(function(err, profile) {
+    .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
       }
       if(!profile) {
         return res.status(401).json({ error: "Wrong username" });
       }
-      if (profile.password !== user[1]) {
+      return res.status(200).json(profile);
+    });
+})
+// Logins the profile with the specified ID
+.post((req, res) => {
+  const password = req.body.body.password;
+
+  if(!password) return res.status(404).json({ error: "Need a password"});
+
+  profileSchema
+    .findOne({ userName: req.params.id })
+    .populate("events")
+    .exec(function (err, profile) {
+      if (err) {
+        return res.status(404).json(err);
+      }
+      if(!profile) {
+        return res.status(401).json({ error: "Wrong username" });
+      }
+      if (profile.password !== password) {
         return res.status(401).json({ error: "Wrong password" });
       } else {
         return res.status(200).json(profile);
@@ -42,12 +60,11 @@ router.route("/:id").get((req, res) => {
 });
 
 // Creates a new profile
-router.route("").post(function(req, res) {
+router.route("").post(function (req, res) {
   var newProfile = new profileSchema();
-  var data = req.body;
-  console.log(data)
+  var data = req.body.body;
 
-  profileSchema.findOne({ userName: data.userName }, function(err, profile) {
+  profileSchema.findOne({ userName: data.userName }, function (err, profile) {
     if (err) {
       return res.status(404).json(err);
     }
@@ -63,7 +80,7 @@ router.route("").post(function(req, res) {
       newProfile.interests = data.interests;
       newProfile.events = data.events;
 
-      newProfile.save(function(err) {
+      newProfile.save(function (err) {
         if (err) {
           return res.status(400).json(err);
         }
@@ -77,8 +94,8 @@ router.route("").post(function(req, res) {
 
 // Updates profile of specified profile
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
-  console.log(data)
+  const data = req.body.body;
+  
   profileSchema.findByIdAndUpdate(
     req.params.id,
     {
@@ -95,7 +112,7 @@ router.route("/:id").put(function(req, res) {
         events: data.events,
       },
     },
-    function(err, profile) {
+    function (err, profile) {
       if (err) {
         return res.status(404).json({ error: "profile not found" });
       }
@@ -105,8 +122,8 @@ router.route("/:id").put(function(req, res) {
 });
 
 // Deletes specified profile
-router.route("/:id").delete(function(req, res) {
-  profileSchema.findByIdAndDelete(req.params.id, function(err, profile) {
+router.route("/:id").delete(function (req, res) {
+  profileSchema.findByIdAndDelete(req.params.id, function (err, profile) {
     if (err || profile === null) {
       return res.status(404).json({ error: err });
     }
