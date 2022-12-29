@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Meeting } from 'src/app/Interfaces/Meeting';
+import { DateResult } from 'src/app/Interfaces/DateResult';
 
 @Component({
   selector: 'app-show-matches',
@@ -10,31 +11,39 @@ import { Meeting } from 'src/app/Interfaces/Meeting';
 export class ShowMatchesComponent {
   @Input() profile: Profile | null = null;
   @Input() meeting: Meeting | null = null;
-  @Output() shareContact = new EventEmitter<Meeting>();
-
+  shareDetails: boolean = false;
   
 
   constructor() { }
 
+  /**
+   * gets shareDetails of the user
+   */
   ngOnInit(): void {
+    if (this.profile !== null && this.meeting !== null) {
+      if (this.meeting.user1._id === this.profile._id) {
+        this.shareDetails = this.meeting.user1Results.shareDetails;
+      }
+      if (this.meeting.user2._id === this.profile._id) {
+        this.shareDetails = this.meeting.user2Results.shareDetails;
+      }
+    }
   }
 
   /**
-   * stores the result in the meeting and sends them to
-   * parent component
+   * stores the new value of shareDetails in Results
    * @param event boolean for checkbox
    */
   share(event: any) {
     if (this.profile !== null && this.meeting !== null) {
       let e = event.checked === true? true: false
-      let newMeeting: Meeting = this.meeting;
       if (this.meeting.user1._id === this.profile._id) {
-        newMeeting.user1Results.shareDetails = e;
+        this.meeting.user1Results.shareDetails = e;
+
       }
       if (this.meeting.user2._id === this.profile._id) {
-        newMeeting.user2Results.shareDetails = e;
+        this.meeting.user2Results.shareDetails = e;
       }
-      this.shareContact.emit(newMeeting);
     }
   }
 }

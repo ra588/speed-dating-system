@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Meeting } from 'src/app/Interfaces/Meeting';
-import { Event } from '@angular/router';
+import { DateResult } from 'src/app/Interfaces/DateResult';
 
 @Component({
   selector: 'app-share-contact',
@@ -14,6 +14,7 @@ export class ShareContactComponent {
   currentProfile: Profile | null = null;
   profiles: Array<Profile> = [];
   meeting: Array<Meeting> = [];
+  results: Array<DateResult> = [];
 
   constructor(private api: Connection) { }
   
@@ -38,16 +39,23 @@ export class ShareContactComponent {
         if (meetings[i].user1._id === this.currentProfile._id) {
           this.profiles.push(meetings[i].user2)
           this.meeting.push(meetings[i])
+          this.results.push(meetings[i].user2Results)
         }
         if (meetings[i].user2._id === this.currentProfile._id) {
           this.profiles.push(meetings[i].user1)
           this.meeting.push(meetings[i])
+          this.results.push(meetings[i].user1Results)
         }
       }
     }
-  }    
+  }
 
-  share(event: any) {
-    console.log(event)
+  /**
+   * saves results in the database
+   */
+  saveResults() {
+    this.results.forEach(element => {
+      this.api.putDateResult(element._id, element).subscribe()
+    });
   }
 }

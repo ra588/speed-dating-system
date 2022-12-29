@@ -1,5 +1,8 @@
 <div class="view">
     <div *ngFor="let profile of profiles; let i = index" class="content">
-        <app-show-matches class="image" [profile]="profile" [meeting]="meeting[i]" (shareContact)="share($event)"></app-show-matches>
+        <app-show-matches class="image" [profile]="profile" [meeting]="meeting[i]"></app-show-matches>
+    </div>
+    <div class="save">
+        <button (click)="saveResults()">SAVE</button>
     </div>
 </div>

@@ -4,6 +4,6 @@
     </div>
     <div class="content">
         <p>{{ profile?.name }}</p>
-        <label><input type="checkbox" name="share" id="share" (change)="share($event.srcElement)">Share contact details?</label>
+        <label><input type="checkbox" name="share" id="share" (change)="share($event.srcElement)" [checked]="shareDetails">Share contact details?</label>
     </div>
 </div>
