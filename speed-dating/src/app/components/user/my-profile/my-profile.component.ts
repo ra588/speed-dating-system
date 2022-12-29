@@ -4,14 +4,11 @@ import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
   selector: 'app-myprofile',
-
   templateUrl: './my-profile.component.html',
-
   styleUrls: ['./my-profile.component.css'],
 })
 export class MyProfileComponent implements OnInit {
   profile: Profile | null = null;
-
 
   constructor(private connection: Connection) {}
 
@@ -20,4 +17,5 @@ export class MyProfileComponent implements OnInit {
       .loginProfile('anton', { password: '123' })
       .subscribe((res) => {this.profile = res});
   }
+
 }

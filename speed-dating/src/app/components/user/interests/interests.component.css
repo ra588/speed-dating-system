@@ -1,7 +1,17 @@
-div {
-    margin: auto;
-    width: 7300px0vw;
+@media screen and (min-width: 450px) {
+    div {
+        margin: auto;
+        width: 450px;
+    }
 }
+
+@media screen and (max-width: 450px) {
+    div {
+        margin: auto;
+        width: 100vw;
+    }
+}
+
 
 .intrests {
     display: flex;

@@ -1,9 +1,11 @@
 <div class="view">
     <body>
         <div class="content" *ngIf="profile !== null">
-            <button class="edit">EDIT</button>
+            <div>
+                <button class="edit">EDIT</button>
+            </div>
             <div class="image">
-                <app-profile-image [profile]="profile"></app-profile-image>
+                <app-profile-image class="img" [profile]="profile"></app-profile-image>
             </div>
             <div class="intrests">
                 <app-interests [profile]="profile"></app-interests>
@@ -12,7 +14,9 @@
                 <p>Personal description</p>
                 <textarea name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
             </div>
-            <button>SAVE</button>
+            <div>
+                <button class="save">SAVE</button>
+            </div>
         </div>
     </body>
 </div>
