@@ -1,14 +1,21 @@
 <div class="view">
     <body>
         <div class="content" *ngIf="profile !== null">
+            <p *ngIf="edit"></p>
             <div>
-                <button class="edit">EDIT</button>
+                <button class="edit" (click)="editButton()" >EDIT</button>
             </div>
             <div class="image">
                 <app-profile-image class="img" [profile]="profile"></app-profile-image>
             </div>
             <div class="intrests">
-                <app-interests [profile]="profile"></app-interests>
+                <label *ngIf="edit" for="intres">Select a maximum of 3 intrests: 
+                    <select name="intres" id="intres" #intres (change)="onSelected(intres.value)">
+                        <option default>Select your intrest</option>
+                        <option *ngFor="let i of allIntrests" value="{{i}}">{{i}}</option>
+                    </select>
+                </label>
+                <app-interests (click)="chosenIntrests($event)" [profile]="profile"></app-interests>
             </div>
             <div class="description">
                 <p>Personal description</p>

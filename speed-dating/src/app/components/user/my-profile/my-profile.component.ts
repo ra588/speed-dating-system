@@ -9,13 +9,51 @@ import { Profile } from 'src/app/Interfaces/Profile';
 })
 export class MyProfileComponent implements OnInit {
   profile: Profile | null = null;
+  intrests: Array<string> = []
+
+  edit: boolean = false;
+
+  allIntrests: Array<string> = ['hiking', "movies", "sports", "travel", "food", "gaming", "animals", "liquor", "training"];
 
   constructor(private connection: Connection) {}
 
   ngOnInit(): void {
     this.connection
       .loginProfile('anton', { password: '123' })
-      .subscribe((res) => {this.profile = res});
+      .subscribe((res) => {
+        this.profile = res;
+        this.intrests = res.interests;
+      });
+  }
+
+  editButton() {
+    this.edit = this.edit === true? false: true;
+  }
+
+  /**
+   * removes clicked intrests if user is editing profile
+   * @param event clicked exsisting intress
+   */
+  chosenIntrests(event: any) {
+    var interest = event.target.firstChild.data;
+    const index = this.intrests.indexOf(interest, 0);
+    if (this.edit) {
+      if (index > -1) {
+        this.intrests.splice(index, 1);
+      }
+    }
+  }
+
+  /**
+   * stores selected intrest
+   * @param intres intrest
+   */
+  onSelected(intres: string) {
+    if (this.intrests.length < 3) {
+      this.intrests.push(intres)
+    } else {
+      console.log(intres)
+    }
   }
 
 }
