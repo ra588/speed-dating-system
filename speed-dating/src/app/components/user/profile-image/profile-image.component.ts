@@ -12,6 +12,20 @@ export class ProfileImageComponent {
 
   constructor() { }
 
+  p: Profile = {
+    _id: undefined,
+    userName: '',
+    sex: '',
+    name: '',
+    password: '',
+    organizer: false,
+    picture: '',
+    phoneNumber: 0,
+    description: '',
+    interests: [],
+    events: []
+  }
+
   ngOnInit(): void {
   }
 }
