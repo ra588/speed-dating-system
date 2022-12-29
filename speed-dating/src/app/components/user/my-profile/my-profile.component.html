@@ -19,7 +19,7 @@
             </div>
             <div class="description">
                 <p>Personal description</p>
-                <textarea name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
+                <textarea [readOnly]="!edit" name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
             </div>
             <div>
                 <button class="save">SAVE</button>
