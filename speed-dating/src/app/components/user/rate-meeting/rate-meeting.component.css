@@ -1,9 +1,6 @@
         
 .view {
-    height: 100vh;
-    position: relative;
     max-width: 300px;
-    margin: auto;
 }
 
 body {
