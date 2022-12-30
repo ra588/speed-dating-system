@@ -1,4 +1,13 @@
-import { Component, ElementRef, OnInit, ViewChild, ChangeDetectorRef, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  ChangeDetectorRef,
+  Output,
+  EventEmitter,
+  Input,
+} from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
 import { Table } from '../Table';
 import { Tables } from '../Tables';
@@ -6,15 +15,16 @@ import { Tables } from '../Tables';
 @Component({
   selector: 'app-table-list',
   templateUrl: './table-list.component.html',
-  styleUrls: ['./table-list.component.css']
+  styleUrls: ['./table-list.component.css'],
 })
 /**
  * Component to handle creating a map of tables
  * @output tables - a {@link Tables}
  */
 export class TableListComponent implements OnInit {
-  @Output("tables") getTables: EventEmitter<Tables> = new EventEmitter<Tables>();
-  private tables: Tables;
+  @Output('tables') getTables: EventEmitter<Tables> =
+    new EventEmitter<Tables>();
+  @Input() tables: Tables | undefined;
   private tableList: Array<Table> = [];
   /** Template reference to the canvas element */
   public size = 20;
@@ -26,7 +36,7 @@ export class TableListComponent implements OnInit {
   // Canvassize
   public canvaswidth: number = 0;
   public canvasheight: number = 0;
-  @ViewChild("myCanvas") canvasEl: ElementRef | undefined;
+  @ViewChild('myCanvas') canvasEl: ElementRef | undefined;
   private context: CanvasRenderingContext2D | undefined;
 
   public numTable: number = 3;
@@ -38,7 +48,7 @@ export class TableListComponent implements OnInit {
     private cdref: ChangeDetectorRef,
   ) {
     for (let i = 0; i < this.numTable; i++) {
-      this.tableList.push({ x: i, y: i, index: i })
+      this.tableList.push({ x: i, y: i })
     }
     this.numTable = this.tableList.length;
     this.tables = {
@@ -49,43 +59,52 @@ export class TableListComponent implements OnInit {
     };
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void { }
 
   private test: boolean = false;
   private obs: Observable<any> | undefined = undefined;
 
   /**
-   * After the screen is ready, display the map, 
+   * After the screen is ready, display the map,
    * also:
    *  sets up the observable for the mouse
    *  sets the this.tables
    */
   ngAfterViewInit() {
-    if(this.canvasEl == undefined) return;
+    if (this.canvasEl == undefined) return;
     this.context = (
       this.canvasEl.nativeElement as HTMLCanvasElement
     ).getContext('2d')!!;
 
-    this.canvaswidth = this.canvasEl.nativeElement.clientWidth;
-    this.canvasheight = this.canvasEl.nativeElement.clientHeight;
+    if (this.tables == undefined) {
+      for (let i = 0; i < this.numTable; i++) {
+        this.tableList.push({ x: i, y: i });
+      }
+      this.canvaswidth = this.canvasEl.nativeElement.clientWidth;
+      this.canvasheight = this.canvasEl.nativeElement.clientHeight;
+      this.size = 20;
+      this.tables = {
+        tableList: this.tableList,
+        size: this.size,
+        width: this.canvaswidth,
+        height: this.canvasheight,
+      };
+    } else {
+      this.tableList = this.tables.tableList;
+      this.size = this.tables.size;
+      this.canvaswidth = this.tables.width;
+      this.canvasheight = this.tables.height;
+    }
     this.canvasEl.nativeElement.width = this.canvaswidth;
     this.canvasEl.nativeElement.height = this.canvasheight;
-    this.size = 20;
+    this.numTable = this.tableList.length;
+
     this.cdref.detectChanges();
-
-    this.tables = {
-      tableList: this.tableList,
-      size: this.size,
-      width: this.canvaswidth,
-      height: this.canvasheight,
-    };
-
     // Redraw the screen
     this.draw();
 
-    this.obs = fromEvent(this.canvasEl?.nativeElement, 'mousemove')
-    this.obs.subscribe(event => {
+    this.obs = fromEvent(this.canvasEl?.nativeElement, 'mousemove');
+    this.obs.subscribe((event) => {
       if (this.test && this.temp != undefined) {
         const newTable = this.clampTable(this.getMousePos(event));
         if (newTable != undefined) {
@@ -112,10 +131,10 @@ export class TableListComponent implements OnInit {
     if (table.x + this.size > this.canvaswidth)
       table.x = this.canvaswidth - this.size;
     if (table.y < 0) {
-      table.y = 0
+      table.y = 0;
     }
     if (table.x < 0) {
-      table.x = 0
+      table.x = 0;
     }
     if (table.x % 5 != 0) {
       table.x -= table.x % 5;
@@ -133,14 +152,14 @@ export class TableListComponent implements OnInit {
   public changeWidth(value: string): void {
     this.canvaswidth = +value;
     this.canvasEl!!.nativeElement.width = this.canvaswidth;
-    this.tableList.forEach(a => {
+    this.tableList.forEach((a) => {
       if (a.x + this.size > this.canvaswidth) {
         a.x = this.canvaswidth - this.size;
       }
     });
     // Redraw the screen
     this.draw();
-    this.tables.width = this.canvaswidth;
+    this.tables!!.width = this.canvaswidth;
     this.getTables.emit(this.tables);
   }
 
@@ -151,14 +170,14 @@ export class TableListComponent implements OnInit {
   public changeHeight(value: string): void {
     this.canvasheight = +value;
     this.canvasEl!!.nativeElement.height = this.canvasheight;
-    this.tableList.forEach(a => {
+    this.tableList.forEach((a) => {
       if (a.y + this.size > this.canvasheight) {
         a.y = this.canvasheight - this.size;
       }
     });
     // Redraw the screen
     this.draw();
-    this.tables.height = this.canvasheight;
+    this.tables!!.height = this.canvasheight;
     this.getTables.emit(this.tables);
   }
 
@@ -171,7 +190,7 @@ export class TableListComponent implements OnInit {
     this.numTable = num;
     this.cdref.detectChanges();
     if (num > this.tableList.length) {
-      this.tableList.push({ x: 0, y: 0, index: this.tableList.length });
+      this.tableList.push({ x: 0, y: 0 });
     } else {
       this.tableList.pop();
     }
@@ -179,7 +198,7 @@ export class TableListComponent implements OnInit {
     // Clear and redraw the screen
     this.clearScreen();
     this.draw();
-    this.tables.tableList = this.tableList;
+    this.tables!!.tableList = this.tableList;
     this.getTables.emit(this.tables);
   }
 
@@ -190,14 +209,13 @@ export class TableListComponent implements OnInit {
   public changeTableSize(value: string): void {
     const num: number = +value;
     this.size = num;
-    this.tableList
-    .forEach(a => {
+    this.tableList.forEach((a) => {
       this.clampTable(a);
-    })
+    });
     // Clear and redraw the screen
     this.clearScreen();
     this.draw();
-    this.tables.size = this.size;
+    this.tables!!.size = this.size;
     this.getTables.emit(this.tables);
   }
 
@@ -223,7 +241,7 @@ export class TableListComponent implements OnInit {
     this.temp = undefined;
     this.test = false;
     // Add the new tableList and send it upwards
-    this.tables.tableList = this.tableList;
+    this.tables!!.tableList = this.tableList;
     this.getTables.emit(this.tables);
 
     // Clear and redraw the screen
@@ -241,7 +259,6 @@ export class TableListComponent implements OnInit {
     return {
       x: event.x - rect.x - this.size / 2,
       y: event.y - rect.y - this.size / 2,
-      index: 0,
     };
   }
 
@@ -253,7 +270,9 @@ export class TableListComponent implements OnInit {
   private isInside(event: Table): Table | undefined {
     const tab = this.tableList
       .filter((a: Table) => event.x >= a.x && event.y >= a.y)
-      .filter((a: Table) => event.x <= (a.x + this.size) && event.y <= (a.y + this.size))
+      .filter(
+        (a: Table) => event.x <= a.x + this.size && event.y <= a.y + this.size
+      )
       .pop();
     if (tab == undefined) return;
     this.tableList.splice(this.tableList.indexOf(tab!!), 1);
@@ -267,8 +286,8 @@ export class TableListComponent implements OnInit {
   private drawBox(event: Table) {
     let rect = this.canvasEl?.nativeElement.getBoundingClientRect();
     this.context!!.clearRect(0, 0, rect.width, rect.height);
-    let color = "#FF0000";
-    this.context!!.fillStyle = color
+    let color = '#FF0000';
+    this.context!!.fillStyle = color;
     this.context!!.fillRect(event.x, event.y, this.size, this.size);
   }
 
@@ -278,8 +297,8 @@ export class TableListComponent implements OnInit {
   private draw(): void {
     for (let each of this.tableList) {
       if (each == undefined) continue;
-      let color = "#FF0000";
-      this.context!!.fillStyle = color
+      let color = '#FF0000';
+      this.context!!.fillStyle = color;
       this.context!!.fillRect(each.x, each.y, this.size, this.size);
     }
   }

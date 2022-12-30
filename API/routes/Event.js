@@ -1,6 +1,5 @@
-import { Router } from 'express';
-import eventSchema from '../modules/Event.js';
-import profileSchema from '../modules/Profile.js';
+import { Router } from "express";
+import eventSchema from "../modules/Event.js";
 const router = Router();
 
 /**
@@ -10,84 +9,72 @@ const router = Router();
 
 // Fetches all events
 router.route("").get((req, res) => {
-  eventSchema.find().lean()
-      .populate('participants')
-      .populate({
-        path: 'meetings',
-        populate: [
-          {
-            path: 'user1',
-            model: 'Profile'
-          },
-          {
-            path: 'user2',
-            model: 'Profile'
-          }
-        ]
-      })
-      .exec((err, events) => {
-        if (err) {
-          return res.status(404).send(err);
-        }
-        events.forEach(event => {
-          event.meetings.forEach(meeting => {
-            meeting.user1 = {_id: meeting.user1._id, userName: meeting.user1.userName};
-            meeting.user2 = {_id: meeting.user2._id, userName: meeting.user2.userName};
-          });
-        });
-        return res.status(200).json(events);
-      });
-});
-
-
-// Fetches route with specified id
-router.route("/:id").get((req, res) => {
-  eventSchema.findById(req.params.id, function(err, event) {
+  eventSchema.find()
+  .populate('participants')
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user1'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user2'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user1Results'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user2Results'
+    }})
+  .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);
     }
     return res.status(200).json(event);
   });
-})
+});
 
-router.route("/personalEvent/:id").get((req, res) => {
-  const userId = req.params.id;
-  console.log(userId)
-
-  eventSchema.find({ participants: userId }).lean()
-      .populate('participants')
-      .populate({
-        path: 'meetings',
-        populate: [
-          {
-            path: 'user1',
-            model: 'Profile'
-          },
-          {
-            path: 'user2',
-            model: 'Profile'
-          }
-        ]
-      })
-      .exec((err, events) => {
-        if (err) {
-          return res.status(404).send(err);
-        }
-        events.forEach(event => {
-          event.meetings.forEach(meeting => {
-            meeting.user1 = {_id: meeting.user1._id, userName: meeting.user1.userName};
-            meeting.user2 = {_id: meeting.user2._id, userName: meeting.user2.userName};
-          });
-        });
-        console.log(events)
-        return res.status(200).json(events);
-      });
+// Fetches route with specified id
+router.route("/:id").get((req, res) => {
+  eventSchema.findById(req.params.id)
+    .populate('participants')
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user1'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user2'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user1Results'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user2Results'
+      }})
+    .exec(function(err, event) {
+    if (err) {
+      return res.status(404).send(err);
+    }
+    return res.status(200).json(event);
+  });
 });
 
 // Creates a new event
 router.route("").post(function(req, res) {
   var newEvent = new eventSchema();
-  var data = req.body;
+  var data = req.body.body;
 
   eventSchema.findOne({ _id: req.params.id }, function(err, event) {
     if (err) {
@@ -95,9 +82,12 @@ router.route("").post(function(req, res) {
     }
     if (event === null) {
       newEvent.location = data.Location;
+      newEvent.organizer = data.organizer;
       newEvent.map = data.map;
       newEvent.date = data.date;
       newEvent.participants = data.participants;
+      newEvent.currentStage = 0;
+      newEvent.socket = 0;
       newEvent.meetings = data.meetings;
       newEvent.tables = date.tables;
 
@@ -105,42 +95,53 @@ router.route("").post(function(req, res) {
         if (err) {
           return res.status(400).send(err);
         }
-      })
+      });
       return res.status(201).json(newEvent);
     } else {
-      return res.status(404).send({ "message": "event id already exists" })
+      return res.status(404).send({ message: "event id already exists" });
     }
-  })
-})
+  });
+});
 
 // Updates a existing event
 router.route("/:id").put(function(req, res) {
-  const data = req.body;
+  const data = req.body.body;
 
-  eventSchema.findByIdAndUpdate(req.params.id, {
-    $set: {
-      location: data.location,
-      map: data.map,
-      date: data.date,
-      participants: data.participants,
-      meetings: data.meetings
+  const tables = {
+    tableList: data.tables.tableList,
+    size: data.tables.size,
+    width: data.tables.width,
+    height: data.tables.height,
+  };
+  eventSchema.findByIdAndUpdate(
+    req.params.id,
+    {
+      $set: {
+        location: data.location,
+        tables: tables,
+        map: data.map,
+        date: data.date,
+        participants: data.participants,
+        meetings: data.meetings,
+      },
+    },
+    function(err, event) {
+      if (err) {
+        return res.status(404).send({ error: "event not found" });
+      }
+      return res.status(200).json(event);
     }
-  }, function(err, event) {
-    if (err) {
-      return res.status(404).send({ "error": "event not found" });
-    }
-    return res.status(200).json(event);
-  });
-})
+  );
+});
 
 // Deletes a existing event
 router.route("/:id").delete(function(req, res) {
   eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
     if (err || event === null) {
-      return res.status(405).send({ "error": err });
+      return res.status(405).send({ error: err });
     }
-    return res.status(200).json({ "message": event + " deleted" })
-  })
-})
+    return res.status(200).json({ message: event + " deleted" });
+  });
+});
 
 export default router;

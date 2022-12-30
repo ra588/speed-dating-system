@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Tables } from './Tables/Tables';
 
 @Component({
   selector: 'app-root',
@@ -8,22 +7,7 @@ import { Tables } from './Tables/Tables';
 })
 export class AppComponent {
   title = 'speed-dating';
-  public tables: Tables = {
-    tableList: [
-      { x: 0, y: 0, index: 0 },
-      { x: 70, y: 50, index: 1 },
-      { x: 20, y: 40, index: 2 },
-      { x: 100, y: 50, index: 3 }
-    ],
-    width: 300,
-    height: 150,
-    size: 20,
-  };
-
+  eventID = "639448cc504b35e613e02656";
   constructor() {
-  }
-
-  public updateTables(event: Tables) {
-    this.tables = event;
   }
 }

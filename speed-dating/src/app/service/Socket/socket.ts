@@ -1,6 +1,8 @@
 import { Observer, Subject } from 'rxjs';
-import { WebSocket } from 'ws';
+import { AppConstants } from 'src/app/constants';
+import { ConstantBackoff, Websocket, WebsocketBuilder } from 'websocket-ts';
 import { Message } from './Message';
+import { Codes } from './Codes';
 
 /**
  * Class that handles the connection to a given socket
@@ -8,7 +10,8 @@ import { Message } from './Message';
  */
 export class Socket {
   // This holds the websocket
-  private client: WebSocket;
+  private client: Websocket;
+  private messageObservable: Subject<Message> = new Subject();
 
   /**
    * Constructor for the class
@@ -16,50 +19,74 @@ export class Socket {
    * @param listener is the listener that will listen to the incoming messages from the socket
    *        All messages come as {@link Message} objects
    */
-  constructor(socket: Number, address: String, listener: Observer<Message>) {
-    this.client = new WS(`wss://${address}:${socket}`, listener, (newWs: WS) => {
-      this.client = newWs;
-    });
+  constructor(socket: Number, listener: Observer<Message>) {
+    const address = AppConstants.localWS + `:${socket}`;
+    this.client = new WebsocketBuilder(address)
+      .onOpen((_i) => {
+        this.messageObservable.subscribe(listener);
+      })
+      .onMessage((_i, msg) => {
+        const gotten_message: Message = JSON.parse(msg.data.toString());
+        this.messageObservable.next(gotten_message);
+      })
+      .onClose((_i, _) => {
+        const userAgent = navigator.userAgent.toLowerCase();
+      })
+      .withBackoff(new ConstantBackoff(1000))
+      .build();
   }
 
   /**
-    * Function to send a message
-    * @param content is the content to send
-    * @return a WebSocket-object
-    */
-  public sendMessage(content: Message) {
-    this.client.send(JSON.stringify(content))
-  }
-}
-
-class WS extends WebSocket {
-  private messageObservable: Subject<Message> = new Subject();
-
-  /**
-   * Constructor which takes an entire address, a listener, and a reconnection-function
-   * @param fullAddress - takes the form wss://rest
-   * @param listener - is an Observer, and recieves the incoming messages
-   * @param connection - is what happens if it needs to reconnect
+   * Used to internally add information, such as the name of the one sending the message
+   * This to ourself handle who actually sends the message
+   * @param content - the content to send
    */
-  constructor(fullAddress: string, listener: Observer<Message>, connection: Function) {
-    super(fullAddress);
+  private internalSendMessage(content: Message): void {
+    // TODO add the name gotten from the profile stored in memory
+    // content.name = ADD IT HERE
+    this.client.send(JSON.stringify(content));
+  }
 
-    this.onmessage = (msg) => {
-      const gotten_message: Message = JSON.parse(msg.data.toString());
-      this.messageObservable.next(gotten_message);
-    };
+  /**
+   * Function to send a message
+   * @param content is the content to send
+   * @return a WebSocket-object
+   */
+  public sendMessage(content: Message) {
+    this.internalSendMessage(content);
+  }
 
-    // Wait for the client to connect using async/await
-    this.onopen = () => {
-      this.messageObservable.subscribe(listener);
-    }
+  /**
+   * Used to update the meetingState
+   * @param token - any other information you want to send
+   */
+  public changeMeetingStage(token: Message) {
+    token.code = Codes.NEXT;
+    this.internalSendMessage(token);
+  }
 
-    this.onclose = (_) => {
-      const userAgent = navigator.userAgent.toLowerCase();
-      const phone = userAgent.indexOf("android") > -1 || userAgent.indexOf("iOS") > -1;
-      if (phone) {
-        setTimeout(connection(new WS(fullAddress, listener, connection)), 500);
-      }
-    }
+  /**
+   * Used to start the startMeeting
+   * @param token - any other information you want to send;
+   */
+  public startMeeting(token: Message) {
+    token.code = Codes.START;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used to send the message to end the meeting
+   * @param token - any other information to send
+   */
+  public endMeeting(token: Message) {
+    token.code = Codes.END;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used to close the socket
+   */
+  public close(): void {
+    this.client.close();
   }
 }

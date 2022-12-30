@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableInfoComponent } from './table-info.component';
+import { ProfileImageComponent } from './profile-image.component';
 
-describe('TableInfoComponent', () => {
-  let component: TableInfoComponent;
-  let fixture: ComponentFixture<TableInfoComponent>;
+describe('ProfileImageComponent', () => {
+  let component: ProfileImageComponent;
+  let fixture: ComponentFixture<ProfileImageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TableInfoComponent ]
+      declarations: [ ProfileImageComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableInfoComponent);
+    fixture = TestBed.createComponent(ProfileImageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

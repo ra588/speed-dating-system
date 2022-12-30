@@ -18,7 +18,9 @@ var eventSchema = new Schema({
     width: Number,
     height: Number
   },
+  currentStage: Number,
   map: String,
+  socket: Number,
   date: Date,
   participants: [{ type: _Schema.Types.ObjectId, ref: 'Profile' }],
   meetings: [{ type: _Schema.Types.ObjectId, ref: 'Meeting' }]

@@ -12,7 +12,7 @@ export class ProfileInfoComponent implements OnInit {
 
 
   ngOnInit(): void {
-    this.api.getProfile("anton 123").subscribe(s => console.log(s))
+    this.api.loginProfile("anton", { password: "123" }).subscribe(s => console.log(s))
   }
 
 }
