@@ -39,5 +39,9 @@ export class AllEventsComponent implements OnInit {
     };
   }
 
-
+  deleteEvent(eventId: string) {
+    this.connection.deletEvent(eventId).subscribe(res => {
+      this.events = this.events.filter(event => event._id !== eventId);  // delete the event locally direcetly so the page does not need to be reloaded
+    });
+  }
 }

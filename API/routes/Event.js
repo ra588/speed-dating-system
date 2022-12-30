@@ -136,7 +136,7 @@ router.route("/:id").put(function(req, res) {
 // Deletes a existing event
 router.route("/:id").delete(function(req, res) {
   eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
-    if (err || profile === null) {
+    if (err || event === null) {
       return res.status(405).send({ "error": err });
     }
     return res.status(200).json({ "message": event + " deleted" })

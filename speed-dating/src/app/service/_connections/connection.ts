@@ -75,7 +75,6 @@ export class Connection {
   }
 
   getPersonalEvents(user: string): Observable<Array<Event>> {
-    console.log("Tjo")
     return this.http.get<Array<Event>>(API_URL + 'event/' + 'personalEvent/' + user, { responseType: 'json' });
   }
 
