@@ -38,4 +38,6 @@ export class AllEventsComponent implements OnInit {
       'red': !event.participants.some(p => p.userName === this.profile?.userName),
     };
   }
+
+
 }

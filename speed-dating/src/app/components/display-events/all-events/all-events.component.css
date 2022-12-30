@@ -21,3 +21,8 @@ th {
 .red {
   background-color: red;
 }
+
+.delete-event:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
