@@ -4,14 +4,26 @@ const Schema = _Schema;
 /**
  * module for event
  * @author anton byström
+ * @author Sven Englsperger Raswill
  */
-
 var eventSchema = new Schema({
-    Location: {type: String, required: true},
-    Map: String,
-    Date: Date,
-    Participants: [{type: _Schema.Types.ObjectId, ref: 'Profile'}],
-    Meetings: [{type: _Schema.Types.ObjectId, ref: 'Meeting'}]
+  location: { type: _Schema.Types.ObjectId, ref: 'Tables' },
+  organizer: { type: _Schema.Types.ObjectId, ref: 'Profile' },
+  tables: {
+    tableList: [{
+      x: Number,
+      y: Number,
+    }],
+    size: Number,
+    width: Number,
+    height: Number
+  },
+  currentStage: Number,
+  map: String,
+  socket: Number,
+  date: Date,
+  participants: [{ type: _Schema.Types.ObjectId, ref: 'Profile' }],
+  meetings: [{ type: _Schema.Types.ObjectId, ref: 'Meeting' }]
 })
 
 export default model('Event', eventSchema)

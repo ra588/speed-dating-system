@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { ImageService } from '../../service/image.service';
+import { ImageService } from '../../service/Image/image.service';
 
 /**
  * Uploads a image to aws and gets the url back

@@ -1,4 +1,7 @@
 .vscode
+.fleet
+*/.fleet
+*/.vscode
 /node_modules
 npm-debug.log
 .DS_Store
@@ -6,6 +9,12 @@ npm-debug.log
 
 **/node_modules
 **/package-lock.json
+/package-lock.json
+**/package.json
+/package.json
 
 /tags
 **/tags
+
+.projectionist.json
+*/.projectionist.json
