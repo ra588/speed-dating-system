@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-@media screen and (min-width: 450px) {
-    div {
-        margin: auto;
-        width: 450px;
-    }
-}
-=======
->>>>>>> 678aba91306de351110689744f773ee173de091d
 
 @media screen and (max-width: 450px) {
     div {

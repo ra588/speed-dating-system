@@ -13,7 +13,6 @@ router.route("").post(function(req, res) {
         if (err) {
             return res.status(404).send({errors: [{title: "error in image upload", details: err.message}]})
         }
-        console.log("image.js: "+req.file.location)
         return res.json({'imageUrl': req.file.location})
     })
 })
