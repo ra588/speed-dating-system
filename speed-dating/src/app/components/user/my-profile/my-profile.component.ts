@@ -22,7 +22,7 @@ export class MyProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.connection
-      .loginProfile('anton', { password: '123' })
+      .loginProfile('carl', { password: '123' })
       .subscribe((res) => {
         this.profile = res;
         this.intrests = res.interests;
