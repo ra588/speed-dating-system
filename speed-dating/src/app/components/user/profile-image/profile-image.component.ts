@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
+import { ImageUploadComponent } from '../../image-upload/image-upload.component';
 
 @Component({
   selector: 'app-profile-image',
@@ -11,20 +12,6 @@ export class ProfileImageComponent {
   @Input() edit: boolean = false; 
 
   constructor() { }
-
-  p: Profile = {
-    _id: undefined,
-    userName: '',
-    sex: '',
-    name: '',
-    password: '',
-    organizer: false,
-    picture: '',
-    phoneNumber: 0,
-    description: '',
-    interests: [],
-    events: []
-  }
 
   ngOnInit(): void {
   }

@@ -1,8 +1,14 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ImageCropperModule } from 'ngx-image-cropper';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDialogModule } from '@angular/material/dialog';
+
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -24,38 +30,45 @@ import { TableTemplateComponent } from './Tables/table-template/table-template.c
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    TableListComponent,
-    DisplayTablesComponent,
-    ImageUploadComponent,
-    LoginComponent,
-    RegisterComponent,
-    MeetingInfoComponent,
-    ProfileInfoComponent,
-    InterestsComponent,
-    MeetingTableComponent,
-    EventComponent,
-    ParticipantInfoComponent,
-    FlaggedComponent,
-    ImageUploadComponent,
-    LoginFormComponent,
-    OrgEventPageComponent,
-    TableTemplateComponent,
-    ProfileImageComponent,
-    RateMeetingComponent,
-    MyProfileComponent,
-  ],
-  providers: [],
-  bootstrap: [AppComponent],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule
-  ]
+    declarations: [
+        AppComponent,
+        TableListComponent,
+        DisplayTablesComponent,
+        LoginComponent,
+        RegisterComponent,
+        MeetingInfoComponent,
+        ProfileInfoComponent,
+        InterestsComponent,
+        MeetingTableComponent,
+        EventComponent,
+        ParticipantInfoComponent,
+        FlaggedComponent,
+        LoginFormComponent,
+        OrgEventPageComponent,
+        TableTemplateComponent,
+        ProfileImageComponent,
+        RateMeetingComponent,
+        MyProfileComponent,
+        ImageUploadComponent,
+    ],
+    providers: [],
+    bootstrap: [AppComponent],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        FormsModule,
+        ReactiveFormsModule,
+        ImageCropperModule,
+        NoopAnimationsModule,
+        MatButtonModule,
+        MatCardModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatInputModule,
+    ]
 })
 export class AppModule { }

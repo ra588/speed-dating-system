@@ -59,6 +59,7 @@ export class MyProfileComponent implements OnInit {
   }
 
   saveProfile() {
+    this.edit = false;
     console.log(this.profile)
   }
 
