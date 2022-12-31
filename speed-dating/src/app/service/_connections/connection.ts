@@ -233,7 +233,7 @@ export class Connection {
   }
 
   /**
-   * Close a socket on the API 
+   * Close a socket on the API
    * @param socket - is the socket to Close
    * @return an {@link Observable} with true if the socket is closed
    */

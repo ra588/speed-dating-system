@@ -8,7 +8,7 @@ import { Profile } from "../../Interfaces/Profile";
 
 
 @Component({
-  selector: 'app-display-meetings',
+  selector: 'app-display-events',
   templateUrl: './display-events.component.html',
   styleUrls: ['./display-events.component.css']
 })
