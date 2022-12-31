@@ -4,7 +4,6 @@ import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { ImageService } from '../../service/Image/image.service';
 import { MatDialog } from '@angular/material/dialog';
-import { outputAst } from '@angular/compiler';
 
 /**
  * Uploads a image to aws and gets the url back
@@ -25,13 +24,13 @@ class ImageSnippet {
   styleUrls: ['./image-upload.component.css']
 })
 export class ImageUploadComponent implements OnInit {
-  @Input() profile: Profile | null = null;
-  @Output() ifCrop = new EventEmitter<boolean>();
+  @Input() profile: Profile | null = null; // profile
+  @Output() ifCrop = new EventEmitter<boolean>(); // if image croping is active
 
-  cropImage: boolean = false;
-  image!: ImageSnippet; // upload image
-  imageChangedEvent: any;
-  croppedImage: any;
+  cropImage: boolean = false; // if image croping is active
+  image!: ImageSnippet; // loading circle
+  imageChangedEvent: any; // image to crop
+  croppedImage: any; // croped image
 
   constructor(private imageService: ImageService,
     public dialog: MatDialog) { }
@@ -39,19 +38,27 @@ export class ImageUploadComponent implements OnInit {
   ngOnInit(): void {
   }
 
-
+  /**
+   * removes loading circle
+   */
   private onSuccess() {
     this.image.pending = false;
     this.image.status = 'ok';
   }
 
+  /**
+   * displays loading circle
+   */
   private onError() {
     this.image.pending = false;
     this.image.status = 'fail';
     this.image.src = '';
   }
 
-  // on selected file uploads it and returns the url
+  /**
+   * uploads file to fileserver
+   * @param file file to upload
+   */
   onFileSelected(file: any) {
     const reader = new FileReader();
 
@@ -79,19 +86,28 @@ export class ImageUploadComponent implements OnInit {
     reader.readAsDataURL(file);
   }
 
-  
+  /**
+   * Image to crop
+   * @param event current file
+   */
   fileChangeEvent(event: any) {
     this.cropImage = true;
     this.updateParent();
     this.imageChangedEvent = event;
   }
 
+  /**
+   * gets croped image
+   * @param event croped image
+   */
   imageCropped(event: ImageCroppedEvent) {
     this.croppedImage = event.base64
   }
 
+  /**
+   * transforms image to faile
+   */
   saveImage() {
-    
     const imageFile = new File(
       [base64ToFile(this.croppedImage)], 
       this.imageChangedEvent.target.files[0].name,
@@ -100,6 +116,11 @@ export class ImageUploadComponent implements OnInit {
       this.onFileSelected(imageFile);
   }
 
+  /**
+   * converst 64bit image string to blob 
+   * @param dataURI 64bit image
+   * @returns blob of 64bit image
+   */
   dataURItoBlob(dataURI: string) {
     const byteString = window.atob(dataURI);
     const arrayBuffer = new ArrayBuffer(byteString.length);
@@ -111,6 +132,9 @@ export class ImageUploadComponent implements OnInit {
     return blob;
  }
 
+ /**
+  * boolean to hide elements
+  */
  updateParent() {
   this.ifCrop.emit(this.cropImage);
  }

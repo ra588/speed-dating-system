@@ -8,13 +8,14 @@ import { Profile } from 'src/app/Interfaces/Profile';
   styleUrls: ['./my-profile.component.css'],
 })
 export class MyProfileComponent implements OnInit {
-  profile: Profile | null = null;
-  intrests: Array<string> = []
+  profile: Profile | null = null; // profile
+  intrests: Array<string> = [] // curent instrests
 
   
-  ifCrop: boolean = false;
-  edit: boolean = false;
+  ifCrop: boolean = false; // if croping is active
+  edit: boolean = false; // if page is active
 
+  // all available intrests
   allIntrests: Array<string> = ['hiking', "movies", "sports", "travel", "food", "gaming", "animals", "liquor", "training"];
 
   constructor(private connection: Connection) {}
@@ -28,6 +29,9 @@ export class MyProfileComponent implements OnInit {
       });
   }
 
+  /**
+   * profile edit
+   */
   editButton() {
     this.edit = this.edit === true? false: true;
   }
@@ -60,13 +64,19 @@ export class MyProfileComponent implements OnInit {
     }
   }
 
+  /**
+   * stores boolean if ifCrop in image-upload is active
+   * @param event croping
+   */
   updateParent(event: boolean) {
     this.ifCrop = event;
   }
 
+  /**
+   * stores updated profile
+   */
   saveProfile() {
     this.edit = false;
-    console.log(this.profile)
     if (this.profile && this.profile._id) {
       this.connection.putProfile(this.profile._id, this.profile).subscribe()
     }

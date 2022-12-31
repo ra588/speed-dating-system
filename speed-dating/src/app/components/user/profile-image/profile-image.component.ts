@@ -1,6 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
-import { ImageUploadComponent } from '../../image-upload/image-upload.component';
 
 @Component({
   selector: 'app-profile-image',
@@ -17,6 +16,10 @@ export class ProfileImageComponent {
   ngOnInit(): void {
   }
 
+  /**
+   * sends boolean to parent ifCrop in image-upload is active
+   * @param event croping
+   */
   updateParent(event: boolean) {
     this.ifCrop.emit(event);
   }
