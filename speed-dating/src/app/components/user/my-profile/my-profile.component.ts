@@ -11,6 +11,8 @@ export class MyProfileComponent implements OnInit {
   profile: Profile | null = null;
   intrests: Array<string> = []
 
+  
+  ifCrop: boolean = false;
   edit: boolean = false;
 
   allIntrests: Array<string> = ['hiking', "movies", "sports", "travel", "food", "gaming", "animals", "liquor", "training"];
@@ -55,6 +57,14 @@ export class MyProfileComponent implements OnInit {
     } else {
       // alrt that intres is allready added
       console.log(intres)
+    }
+  }
+
+  updateParent(event: boolean) {
+    this.ifCrop = event;
+
+    if (this.ifCrop) {
+      
     }
   }
 

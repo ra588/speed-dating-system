@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { ImageUploadComponent } from '../../image-upload/image-upload.component';
 
@@ -10,9 +10,14 @@ import { ImageUploadComponent } from '../../image-upload/image-upload.component'
 export class ProfileImageComponent {
   @Input() profile: Profile | null = null;
   @Input() edit: boolean = false; 
+  @Output() ifCrop = new EventEmitter<boolean>();
 
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  updateParent(event: boolean) {
+    this.ifCrop.emit(event);
   }
 }

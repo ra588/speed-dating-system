@@ -1,9 +1,10 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { base64ToFile } from 'ngx-image-cropper';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { ImageService } from '../../service/Image/image.service';
 import { MatDialog } from '@angular/material/dialog';
+import { outputAst } from '@angular/compiler';
 
 /**
  * Uploads a image to aws and gets the url back
@@ -25,12 +26,12 @@ class ImageSnippet {
 })
 export class ImageUploadComponent implements OnInit {
   @Input() profile: Profile | null = null;
+  @Output() ifCrop = new EventEmitter<boolean>();
 
   cropImage: boolean = false;
   image!: ImageSnippet; // upload image
   imageChangedEvent: any;
   croppedImage: any;
-  imageFile: any;
 
   constructor(private imageService: ImageService,
     public dialog: MatDialog) { }
@@ -66,6 +67,7 @@ export class ImageUploadComponent implements OnInit {
             this.onSuccess();
             this.profile.picture = res.imageUrl; // return of url
             this.cropImage = false;
+            this.updateParent();
           }          
         },
         (err) => {
@@ -80,6 +82,7 @@ export class ImageUploadComponent implements OnInit {
   
   fileChangeEvent(event: any) {
     this.cropImage = true;
+    this.updateParent();
     this.imageChangedEvent = event;
   }
 
@@ -108,4 +111,7 @@ export class ImageUploadComponent implements OnInit {
     return blob;
  }
 
+ updateParent() {
+  this.ifCrop.emit(this.cropImage);
+ }
 }
