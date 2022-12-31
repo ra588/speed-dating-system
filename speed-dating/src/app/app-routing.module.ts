@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {AllEventsComponent} from "./components/display-events/all-events/all-events.component";
 import {PersonalEventsComponent} from "./components/display-events/personal-events/personal-events.component";
-
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';

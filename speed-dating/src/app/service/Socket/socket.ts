@@ -17,19 +17,19 @@ export class Socket {
    * Constructor for the class
    * @param socket is the socket-number to use
    * @param listener is the listener that will listen to the incoming messages from the socket
-   *        All messages come as {@link Message} objects
+   * All messages come as {@link Message} objects
    */
   constructor(socket: Number, listener: Observer<Message>) {
     const address = AppConstants.localWS + `:${socket}`;
     this.client = new WebsocketBuilder(address)
-      .onOpen((_i) => {
+      .onOpen((_i: any) => {
         this.messageObservable.subscribe(listener);
       })
-      .onMessage((_i, msg) => {
+      .onMessage((_i: any, msg: { data: { toString: () => string; }; }) => {
         const gotten_message: Message = JSON.parse(msg.data.toString());
         this.messageObservable.next(gotten_message);
       })
-      .onClose((_i, _) => {
+      .onClose((_i: any, _: any) => {
         const userAgent = navigator.userAgent.toLowerCase();
       })
       .withBackoff(new ConstantBackoff(1000))

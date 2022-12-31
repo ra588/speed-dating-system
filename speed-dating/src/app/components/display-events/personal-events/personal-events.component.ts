@@ -17,22 +17,20 @@ export class PersonalEventsComponent implements OnInit {
   constructor(private route: ActivatedRoute, private connection: Connection) { }
 
   ngOnInit(): void {
-    const credentials = this.route.snapshot.paramMap.get('profile');
+    const credentials = this.route.snapshot.paramMap.get('profile')!;
     if (credentials !== null) {
       this.credentials = credentials;
     }
 
-    console.log(this.credentials)
-
-
     this.connection.getProfile(this.credentials).subscribe((profile: Profile) => {
       this.profile = profile;
 
-      this.connection.getPersonalEvents(this.profile!._id).subscribe(
-        (personalEvents: Array<Event>) => {
-          this.personalEvents = personalEvents;
-          console.log(this.personalEvents);
-        });
+      if (this.profile._id !== undefined) {
+        this.connection.getPersonalEvents(this.profile._id).subscribe(
+          (personalEvents: Array<Event>) => {
+            this.personalEvents = personalEvents;
+          });
+      }
     });
   }
 
