@@ -27,7 +27,7 @@
             </div>
             <div *ngIf="!ifCrop" class="description">
                 <p>Personal description</p>
-                <textarea [readOnly]="!edit" name="description" placeholder="Write a short description about your shelf..." rows="5">{{profile.description}}</textarea>
+                <textarea [readOnly]="!edit" name="description" placeholder="Write a short description about your shelf..." rows="5" [(ngModel)]="profile.description"></textarea>
             </div>
             <div *ngIf="edit && !ifCrop">
                 <button class="save" (click)="saveProfile()">SAVE</button>

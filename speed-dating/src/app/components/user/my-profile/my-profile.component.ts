@@ -62,15 +62,14 @@ export class MyProfileComponent implements OnInit {
 
   updateParent(event: boolean) {
     this.ifCrop = event;
-
-    if (this.ifCrop) {
-      
-    }
   }
 
   saveProfile() {
     this.edit = false;
     console.log(this.profile)
+    if (this.profile && this.profile._id) {
+      this.connection.putProfile(this.profile._id, this.profile).subscribe()
+    }
   }
 
 }

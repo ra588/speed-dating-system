@@ -28,6 +28,9 @@ input {
   
 button {
     margin: auto;
+    background-color: #4CAF50;
+    color: white;
+    
 }
 
 .image-upload-container {
