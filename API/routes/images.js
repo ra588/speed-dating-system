@@ -17,5 +17,4 @@ router.route("").post(function(req, res) {
     })
 })
 
-
 export default router;

@@ -7,6 +7,7 @@
  */
 // local api connection url
 export const localURL = "http://localhost:3000/api";
+export const localWS = "wss://localhost";
 // heroku api connection url
 export const herokuURL = "https://dt198g-speed-dating.herokuapp.com/api";
 // mongoDB connection url

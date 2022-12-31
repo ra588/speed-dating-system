@@ -1,0 +1,65 @@
+        
+.view {
+    max-width: 300px;
+}
+
+body {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+.description {
+    margin-top: 20px;
+}
+
+.intrests {
+    margin-top: 130px;
+}
+
+.checkboxes {
+    margin-top: 40px;
+}
+
+.saveRating {
+    margin-top: 20px;
+}
+
+button {
+    padding: 5px;
+    border-radius: 10px;
+}
+
+label {
+    float: left;
+    margin: 5px 0px;
+    width: 300px;
+    text-align: left;
+}
+
+input {
+    float: right;
+    margin: 5px 0px;
+    border: solid 1px;
+    cursor: pointer;
+}
+
+textarea {
+    width: 300px;
+    min-height: 50px;
+    max-height: 150px;
+    display: block;
+    text-align: left;
+}
+
+p {
+    text-transform: capitalize;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
+}
+

@@ -7,16 +7,16 @@ const Schema = _Schema;
  */
 
 var profileSchema = new Schema({
-    UserName: {type: String, required: true},
-    Name: String,
-    Sex: String, // man or woman
-    Password: {type: String, required: true},
-    Organizer: {type: Boolean, required: true},
-    Picture: String, // store link to file server for images
-    PhoneNumber: Number,
-    Description: String,
-    Interests: [String],
-    Events: [{type: _Schema.Types.ObjectId, ref: 'Event'}]
+    userName: {type: String, required: true},
+    name: String,
+    sex: String, // man or woman
+    password: {type: String, required: true},
+    organizer: {type: Boolean, required: true},
+    picture: String, // store link to file server for images
+    phoneNumber: Number,
+    description: String,
+    interests: [String],
+    events: [{type: _Schema.Types.ObjectId, ref: 'Event'}]
 })
 
 export default model('Profile', profileSchema);
