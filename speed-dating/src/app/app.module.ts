@@ -28,6 +28,8 @@ import { LoginFormComponent } from './app/login-form/login-form.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
+import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
+import { ShowMatchesComponent } from './components/user/show-matches/show-matches.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -53,6 +55,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
         RateMeetingComponent,
         MyProfileComponent,
         ImageUploadComponent,
+        ShareContactComponent,
+        ShowMatchesComponent,
     ],
     providers: [],
     bootstrap: [AppComponent],

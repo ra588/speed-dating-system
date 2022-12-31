@@ -11,7 +11,26 @@ const router = Router();
 router.route("").get((req, res) => {
   eventSchema.find()
   .populate('participants')
-  .populate('meetings')
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user1'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user2'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user1Results'
+    }})
+  .populate({
+    path: 'meetings',
+    populate: {
+      path: 'user2Results'
+    }})
   .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);
@@ -23,8 +42,27 @@ router.route("").get((req, res) => {
 // Fetches route with specified id
 router.route("/:id").get((req, res) => {
   eventSchema.findById(req.params.id)
-    .populate('meetings')
     .populate('participants')
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user1'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user2'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user1Results'
+      }})
+    .populate({
+      path: 'meetings',
+      populate: {
+        path: 'user2Results'
+      }})
     .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);
