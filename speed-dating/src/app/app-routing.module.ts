@@ -7,6 +7,7 @@ import { TableTemplateComponent } from './Tables/table-template/table-template.c
 import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
+import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 
 const routes: Routes = [
@@ -14,9 +15,9 @@ const routes: Routes = [
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
+  { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
-
 
   { path: 'tableTemplate', component: TableTemplateComponent },
 ];

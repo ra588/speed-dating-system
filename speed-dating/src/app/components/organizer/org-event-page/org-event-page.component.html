@@ -1,70 +1,80 @@
-<section class="formatting">
-  <div class="flex">
-    <p>Current stage: {{ event?.currentStage }}</p>
-    <input *ngIf="started" type="button" (click)="nextStage()" value="CHANGE STAGE"/>
-    <input *ngIf="!started" type="button" (click)="start()" value="START"/>
-    <input type="button" (click)="connect()" value="connect"/>
-    <input *ngIf="started" type="button" (click)="close()" value="CLOSE"/>
-  </div>
-  <div class="flex">
-    <aside *ngIf="!edit">
-      <input type="button" (click)="editEvent()" value="EDIT" />
-    </aside>
-    <aside *ngIf="edit">
-      <input type="button" (click)="saveEvent()" value="SAVE" />
-    </aside>
-    <input type="button" value="BACK" (click)="back()">
-  </div>
-  <div>
-    <aside *ngIf="!edit">
-      <app-display-tables
-        *ngIf="event?.tables != undefined"
-        [tables]="event?.tables"
-        (tableIndex)="clickedIndex($event)"
-      ></app-display-tables>
-    </aside>
-    <aside *ngIf="edit">
-      <app-table-list
-        [tables]="event?.tables"
-        (tables)="getTables($event)"
-      ></app-table-list>
-    </aside>
-  </div>
-  <div *ngIf="!edit">
-    <table class="border">
-      <tr>
-        <th>name</th>
-        <th>information</th>
-      </tr>
-      <tr *ngFor="let profile of profiles">
-        <td>{{ profile.name }}</td>
-        <td>
-          <span class="spanner border" (click)="showHide(elem)">
-            <span #elem class="hidden">
-              <ul>
-                <li>
-                  Description:
-                  <p class="wrap">
-                    {{ profile.description }}
-                  </p>
-                </li>
-                <li>
-                  Interests:
-                  <ul>
-                    <li *ngFor="let int of profile.interests">
-                      {{ int }}
-                    </li>
-                  </ul>
-                </li>
-              </ul>
-            </span>
-          </span>
-        </td>
-      </tr>
-    </table>
-    <div>
-      <h1>INSERT INFO HERE</h1>
-      <!-- TODO Add the relevant updates from the meetings here -->
+<section class="onbottom">
+  <aside [ngClass]="meeting != undefined? ['shade']: ''" class="formatting">
+    <div class="flex">
+      <p>Current stage: {{ event?.currentStage }}</p>
+      <input
+        *ngIf="started"
+        type="button"
+        (click)="nextStage()"
+        value="CHANGE STAGE"
+      />
+      <input *ngIf="!started" type="button" (click)="start()" value="START" />
+      <input type="button" (click)="connect()" value="connect" />
+      <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
     </div>
-  </div>
+    <div class="flex">
+      <aside *ngIf="!edit">
+        <input type="button" (click)="editEvent()" value="EDIT" />
+      </aside>
+      <aside *ngIf="edit">
+        <input type="button" (click)="saveEvent()" value="SAVE" />
+      </aside>
+      <input type="button" value="BACK" (click)="back()" />
+    </div>
+    <div>
+      <aside *ngIf="!edit">
+        <app-display-tables
+          *ngIf="event?.tables != undefined"
+          [tables]="event?.tables"
+          (tableIndex)="clickedIndex($event)"
+        ></app-display-tables>
+      </aside>
+      <aside *ngIf="edit">
+        <app-table-list
+          [tables]="event?.tables"
+          (tables)="getTables($event)"
+        ></app-table-list>
+      </aside>
+    </div>
+    <div *ngIf="!edit">
+      <table class="border">
+        <tr>
+          <th>name</th>
+          <th>information</th>
+        </tr>
+        <tr *ngFor="let profile of profiles">
+          <td>{{ profile.name }}</td>
+          <td>
+            <span class="spanner border" (click)="showHide(elem)">
+              <span #elem class="hidden">
+                <ul>
+                  <li>
+                    Description:
+                    <p class="wrap">
+                      {{ profile.description }}
+                    </p>
+                  </li>
+                  <li>
+                    Interests:
+                    <ul>
+                      <li *ngFor="let int of profile.interests">
+                        {{ int }}
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </span>
+            </span>
+          </td>
+        </tr>
+      </table>
+      <div>
+        <h1>INSERT INFO HERE</h1>
+        <!-- TODO Add the relevant updates from the meetings here -->
+      </div>
+    </div>
+  </aside>
+  <aside *ngIf="meeting != undefined">
+    <app-org-meeting-page (done)="doneWithMeeting($event)" [meeting]="meeting" [event]="event"></app-org-meeting-page>
+  </aside>
 </section>
