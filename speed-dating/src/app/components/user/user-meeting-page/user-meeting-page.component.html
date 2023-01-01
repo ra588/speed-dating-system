@@ -1,1 +1,19 @@
-<p>user-meeting-page works!</p>
+<section class="onbottom">
+  <aside [ngClass]="meeting != undefined? ['shade']: ''" class="formatting">
+    <div class="flex">
+      <p>Current stage: {{ event?.currentStage }}</p>
+      <input type="button" (click)="connect()" value="connect" />
+      <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+    </div>
+    <div class="flex"></div>
+    <div>
+      <aside>
+        <app-display-tables
+          *ngIf="event?.tables != undefined"
+          [tables]="event?.tables"
+          (tableIndex)="clickedIndex($event)"
+        ></app-display-tables>
+      </aside>
+    </div>
+  </aside>
+</section>
