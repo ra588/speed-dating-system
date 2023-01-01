@@ -61,6 +61,10 @@ export class OrgMeetingPageComponent implements OnInit {
     });
   }
 
+  /**
+   * Used to get all meetings from the API
+   * @return an Array of {@link Meeting}
+   */
   private getAllMeetings(): Array<Meeting> {
     let retVal: Array<Meeting> = [];
     this.event?.meetings.forEach((meeting) =>
@@ -69,8 +73,8 @@ export class OrgMeetingPageComponent implements OnInit {
           retVal.push(meet);
         },
         error: (err) => {
-          console.log("Error while getting a meeting", err);
-        }
+          console.log('Error while getting a meeting', err);
+        },
       })
     );
     return retVal;
