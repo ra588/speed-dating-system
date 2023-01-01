@@ -9,18 +9,22 @@ import { Event } from 'src/app/Interfaces/Event';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 import { Meeting } from 'src/app/Interfaces/Meeting';
+import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
   selector: 'app-user-meeting-page',
   templateUrl: './user-meeting-page.component.html',
-  styleUrls: ['./user-meeting-page.component.css']
+  styleUrls: ['./user-meeting-page.component.css'],
 })
 export class UserMeetingPageComponent implements OnInit {
-
   @Input() eventID: string = '';
   private socket: Socket | undefined;
   event: Event | undefined;
   started: boolean = false;
+  @Input() userID: string = '';
+  user: Profile | undefined;
+
+  index: Number = -1;
 
   message: Message = {
     name: 'placeholder',
@@ -63,17 +67,33 @@ export class UserMeetingPageComponent implements OnInit {
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
-    private router: Router,
     private location: Location
   ) {}
 
   ngOnInit(): void {
     // TODO add check for correct user
     if (this.eventID == '') {
-      console.log(this.currentRoute.snapshot);
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
     }
+    if(this.userID == '') {
+      this.userID = this.currentRoute.snapshot.paramMap.get('userID')!!;
+    }
     this.getEvent();
+    if (this.userID != '') {
+      this.conn.getProfile(this.userID).subscribe({
+        next: (data: Profile) => {
+          this.user = data;
+        },
+        error: (err) => console.log(err),
+      });
+    }
+    this.index = this.getIndex();
+  }
+
+  getIndex(): Number {
+    if(this.event && this.user)
+      return this.event!!.meetings.find(a => a.user1 === this.user || a.user2 === this.user)!!.table!!;
+    return -1;
   }
 
   /**
@@ -116,15 +136,15 @@ export class UserMeetingPageComponent implements OnInit {
    * @param event is the index-number of the clicked table
    */
   clickedIndex(event: Number): void {
-    const meeting = this.event?.meetings.find((a) => a.table == event);
-    if (meeting) {
-      this.conn.getMeeting(meeting?._id).subscribe({
-        next: (data: Meeting) => {
-          this.meeting = data;
-        },
-        error: (err) => console.log(err),
-      });
-    } else console.log(meeting);
+    // const meeting = this.event?.meetings.find((a) => a.table == event);
+    // if (meeting) {
+    //   this.conn.getMeeting(meeting?._id).subscribe({
+    //     next: (data: Meeting) => {
+    //       this.meeting = data;
+    //     },
+    //     error: (err) => console.log(err),
+    //   });
+    // } else console.log(meeting);
   }
 
   /**

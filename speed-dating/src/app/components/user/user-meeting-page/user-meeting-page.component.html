@@ -5,7 +5,9 @@
       <input type="button" (click)="connect()" value="connect" />
       <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
     </div>
-    <div class="flex"></div>
+    <div>
+      <h1>HELLO</h1>
+    </div>
     <div>
       <aside>
         <app-display-tables
@@ -14,6 +16,9 @@
           (tableIndex)="clickedIndex($event)"
         ></app-display-tables>
       </aside>
+    </div>
+    <div>
+      <h1>HELLO</h1>
     </div>
   </aside>
 </section>
