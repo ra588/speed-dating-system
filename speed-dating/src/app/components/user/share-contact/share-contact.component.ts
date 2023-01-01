@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Meeting } from 'src/app/Interfaces/Meeting';
@@ -16,16 +17,29 @@ export class ShareContactComponent {
   meeting: Array<Meeting> = [];
   results: Array<DateResult> = [];
 
-  constructor(private api: Connection) { }
+  constructor(private api: Connection,
+    private route: ActivatedRoute) { }
   
   ngOnInit(): void {
     // change profile to current
     // change event id to current id
-    this.api
-      .loginProfile('anton', { password: '123' })
-      .subscribe((res) => (this.currentProfile = res));
-    this.api.getEvent("639448cc504b35e613e02655").subscribe(res => this.getProfiles(res.meetings))
-
+    const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
+    if (p !== undefined) {
+      this.api
+        .loginProfile(p[0], { password: p[1] })
+        .subscribe((res) => {
+          this.currentProfile = res;
+      });
+      this.api.getEvent(p[2])
+        .subscribe(res => this.getProfiles(res.meetings))
+    } else {
+      console.log("error, no profile found, running default profile")
+      this.api
+        .loginProfile('anton', { password: '123' })
+        .subscribe((res) => (this.currentProfile = res));
+      this.api.getEvent("639448cc504b35e613e02655")
+        .subscribe(res => this.getProfiles(res.meetings))
+    }
   }
 
   /**

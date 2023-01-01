@@ -36,26 +36,24 @@ export class RateMeetingComponent {
     const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
     if (p !== undefined) {
       this.api
-      .loginProfile(p[0], { password: p[1] })
-      .subscribe((res) => {
-        this.currentProfile = res;
+        .loginProfile(p[0], { password: p[1] })
+        .subscribe((res) => {
+          this.currentProfile = res;
       });
       this.api
-      .loginProfile(p[2], { password: p[3] })
-      .subscribe((res) => {
-        this.matchProfile = res;
+        .loginProfile(p[2], { password: p[3] })
+        .subscribe((res) => {
+          this.matchProfile = res;
       });
     } else {
       console.log("error, no profile found, running default profile")
       this.api
-      .loginProfile('anton', { password: '123' })
-      .subscribe((res) => (this.currentProfile = res));
-    this.api
-      .loginProfile('petricia', { password: '123' })
-      .subscribe((res) => (this.matchProfile = res));
+        .loginProfile('anton', { password: '123' })
+       .subscribe((res) => (this.currentProfile = res));
+      this.api
+        .loginProfile('petricia', { password: '123' })
+        .subscribe((res) => (this.matchProfile = res));
     }
-  
-
   }
   
   /**
