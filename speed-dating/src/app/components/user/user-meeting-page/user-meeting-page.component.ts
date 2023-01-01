@@ -21,10 +21,10 @@ export class UserMeetingPageComponent implements OnInit {
   private socket: Socket | undefined;
   event: Event | undefined;
   started: boolean = false;
-  @Input() userID: string = '';
+  @Input() userName: string = '';
   user: Profile | undefined;
 
-  index: Number = -1;
+  index: number = -1;
 
   message: Message = {
     name: 'placeholder',
@@ -75,24 +75,21 @@ export class UserMeetingPageComponent implements OnInit {
     if (this.eventID == '') {
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
     }
-    if(this.userID == '') {
-      this.userID = this.currentRoute.snapshot.paramMap.get('userID')!!;
+    if (this.userName == '') {
+      this.userName = this.currentRoute.snapshot.paramMap.get('userName')!!;
     }
     this.getEvent();
-    if (this.userID != '') {
-      this.conn.getProfile(this.userID).subscribe({
-        next: (data: Profile) => {
-          this.user = data;
-        },
-        error: (err) => console.log(err),
-      });
-    }
-    this.index = this.getIndex();
   }
 
-  getIndex(): Number {
-    if(this.event && this.user)
-      return this.event!!.meetings.find(a => a.user1 === this.user || a.user2 === this.user)!!.table!!;
+  getIndex(event: Event | undefined): number {
+    if (event && this.user) {
+      return event.meetings
+        .find(
+          (a) =>
+            a.user1._id === this.user?._id || a.user2._id === this.user?._id
+        )!!
+        .table!!.valueOf();
+    }
     return -1;
   }
 
@@ -101,9 +98,22 @@ export class UserMeetingPageComponent implements OnInit {
    */
   private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
-      next: (data) => {
-        if (data.currentStage == undefined) data.currentStage = 0;
-        this.event = data;
+      next: (event) => {
+        if (event.currentStage == undefined) event.currentStage = 0;
+        this.event = event;
+        this.conn.getProfile(this.userName).subscribe({
+          next: (data: Profile) => {
+            if (
+              this.event?.participants.findIndex(
+                (a) => a._id === this.user?._id
+              ) == -1
+            ) {
+            }
+            this.user = data;
+            this.index = this.getIndex(this.event);
+          },
+          error: (err) => console.log(err),
+        });
       },
       error: (err) => {
         console.log(err);
