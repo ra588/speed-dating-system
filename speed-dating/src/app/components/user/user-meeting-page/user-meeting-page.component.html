@@ -1,14 +1,6 @@
 <div class="view">
   <section class="onbottom">
     <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
-      <div class="flex">
-        <p>Current stage: {{ event?.currentStage }}</p>
-        <input type="button" (click)="connect()" value="connect" />
-        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
-      </div>
-      <div>
-        <p>Current Table: {{ index }}</p>
-      </div>
       <div>
         <aside>
           <app-display-tables
@@ -19,8 +11,13 @@
           ></app-display-tables>
         </aside>
       </div>
+      <div class="flex">
+        <p>Current stage: {{ event?.currentStage }}</p>
+        <input type="button" (click)="connect()" value="connect" />
+        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+      </div>
       <div>
-        <h1>HELLO</h1>
+        <p>Current Table: {{ index }}</p>
       </div>
     </aside>
   </section>
