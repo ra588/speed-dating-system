@@ -111,12 +111,12 @@ export class UserMeetingPageComponent implements OnInit {
 
   private getProfile(event: Event): void {
     this.conn.getProfile(this.userName).subscribe({
-      next: (data: Profile) => {
-        if (
-          event.participants.findIndex((a) => a._id === this.user?._id) == -1
-        ) {
-        }
-        this.user = data;
+      next: (userData: Profile) => {
+        // sentinel to ensure that if a user is not a participant of the vent
+        // they cannot see the event as well
+        if (event.participants.findIndex((a) => a._id === userData._id) == -1)
+          this.back();
+        this.user = userData;
         this.index = this.getIndex(event);
       },
       error: (err) => console.log(err),
