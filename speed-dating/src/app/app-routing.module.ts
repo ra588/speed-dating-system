@@ -20,7 +20,7 @@ const routes: Routes = [
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
 
 
-  { path: 'meetingInfo', component: MeetingInfoComponent },
+  { path: 'meetingInfo/:profileID', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'myProfile/:profileID', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
