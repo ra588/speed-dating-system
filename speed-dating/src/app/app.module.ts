@@ -1,8 +1,13 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http'
+import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ImageCropperModule } from 'ngx-image-cropper';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDialogModule } from '@angular/material/dialog';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -22,9 +27,12 @@ import { LoginFormComponent } from './app/login-form/login-form.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
 import { ProfileImageComponent } from './components/user/profile-image/profile-image.component';
+import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
+import { ShowMatchesComponent } from './components/user/show-matches/show-matches.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
-import { MyProfileComponent } from './components/my-profile.component';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -48,7 +56,10 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     ProfileImageComponent,
     RateMeetingComponent,
     MyProfileComponent,
-    OrgMeetingPageComponent
+    OrgMeetingPageComponent,
+    ImageUploadComponent,
+    ShareContactComponent,
+    ShowMatchesComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],
@@ -57,7 +68,14 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
-    ReactiveFormsModule
-  ]
+    ReactiveFormsModule,
+    ImageCropperModule,
+    NoopAnimationsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
 })
-export class AppModule { }
+export class AppModule {}

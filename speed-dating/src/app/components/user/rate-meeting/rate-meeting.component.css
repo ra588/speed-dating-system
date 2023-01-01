@@ -1,9 +1,6 @@
         
 .view {
-    height: 100vh;
-    position: relative;
     max-width: 300px;
-    margin: auto;
 }
 
 body {
@@ -29,11 +26,6 @@ body {
 
 .saveRating {
     margin-top: 20px;
-}
-
-button {
-    padding: 5px;
-    border-radius: 10px;
 }
 
 label {

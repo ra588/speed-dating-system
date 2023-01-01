@@ -6,6 +6,6 @@ export interface Meeting {
   user1: Profile,
   user2: Profile,
   table: Number,
-  user1Result: DateResult,
-  user2Result: DateResult
+  user1Results: DateResult,
+  user2Results: DateResult
 }

@@ -4,9 +4,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
+import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -14,6 +16,8 @@ const routes: Routes = [
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
+  { path: 'myProfile', component: MyProfileComponent },
+  { path: 'shareContact', component: ShareContactComponent },
 
   { path: 'tableTemplate', component: TableTemplateComponent },
 ];
