@@ -1,4 +1,12 @@
 
+@media screen and (max-width: 450px) {
+    div {
+        margin: auto;
+        width: 100vw;
+    }
+}
+
+
 .intrests {
     display: flex;
     justify-content: space-evenly;

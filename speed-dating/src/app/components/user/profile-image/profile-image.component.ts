@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
@@ -7,10 +7,20 @@ import { Profile } from 'src/app/Interfaces/Profile';
   styleUrls: ['./profile-image.component.css']
 })
 export class ProfileImageComponent {
-  @Input() profile: Profile | null = null; 
+  @Input() profile: Profile | null = null;
+  @Input() edit: boolean = false; 
+  @Output() ifCrop = new EventEmitter<boolean>();
 
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  /**
+   * sends boolean to parent ifCrop in image-upload is active
+   * @param event croping
+   */
+  updateParent(event: boolean) {
+    this.ifCrop.emit(event);
   }
 }
