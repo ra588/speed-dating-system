@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 
@@ -18,15 +19,28 @@ export class MyProfileComponent implements OnInit {
   // all available intrests
   allIntrests: Array<string> = ['hiking', "movies", "sports", "travel", "food", "gaming", "animals", "liquor", "training"];
 
-  constructor(private connection: Connection) {}
+  constructor(
+    private connection: Connection,
+    private route: ActivatedRoute,) {}
 
   ngOnInit(): void {
-    this.connection
+    const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
+    if (p !== undefined) {
+      this.connection
+      .loginProfile(p[0], { password: p[1] })
+      .subscribe((res) => {
+        this.profile = res;
+        this.intrests = res.interests;
+      });
+    } else {
+      console.log("error, no profile found, running default profile")
+      this.connection
       .loginProfile('carl', { password: '123' })
       .subscribe((res) => {
         this.profile = res;
         this.intrests = res.interests;
       });
+    }
   }
 
   /**

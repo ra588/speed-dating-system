@@ -14,11 +14,16 @@ const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
-  { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
-  { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
+  { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
+  { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
 
+
+  { path: 'meetingInfo', component: MeetingInfoComponent },
+  { path: 'rateMeeting', component: RateMeetingComponent },
+  { path: 'myProfile/:profileID', component: MyProfileComponent },
+  { path: 'shareContact', component: ShareContactComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
 ];
 
