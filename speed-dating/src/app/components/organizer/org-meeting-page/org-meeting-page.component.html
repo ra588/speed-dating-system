@@ -4,7 +4,7 @@
     class="profiles"
     #option1
     [ngClass]="chosenElem1==option1? 'clicked': ''"
-    (click)="chosenElem1 = option1"
+    (click)="chosenElem1 = option1; choice1 = true;"
   >
     <img
       src="{{ meeting?.user1?.picture }}"
@@ -53,6 +53,7 @@
             (click)="
               temp2 = table.user1;
               meetingNumber = table._id;
+              choice2 = true;
               chosenElem2 = user1
             "
           >
