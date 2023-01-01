@@ -1,25 +1,27 @@
-<section class="onbottom">
-  <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
-    <div class="flex">
-      <p>Current stage: {{ event?.currentStage }}</p>
-      <input type="button" (click)="connect()" value="connect" />
-      <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
-    </div>
-    <div>
-      <h1>{{ index }}</h1>
-    </div>
-    <div>
-      <aside>
-        <app-display-tables
-          *ngIf="event?.tables != undefined"
-          [tables]="event?.tables"
-          [chosenIndex]="index"
-          (tableIndex)="clickedIndex($event)"
-        ></app-display-tables>
-      </aside>
-    </div>
-    <div>
-      <h1>HELLO</h1>
-    </div>
-  </aside>
-</section>
+<div class="view">
+  <section class="onbottom">
+    <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
+      <div class="flex">
+        <p>Current stage: {{ event?.currentStage }}</p>
+        <input type="button" (click)="connect()" value="connect" />
+        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+      </div>
+      <div>
+        <p>Current Table: {{ index }}</p>
+      </div>
+      <div>
+        <aside>
+          <app-display-tables
+            *ngIf="event?.tables != undefined"
+            [tables]="event?.tables"
+            [chosenIndex]="index"
+            (tableIndex)="clickedIndex($event)"
+          ></app-display-tables>
+        </aside>
+      </div>
+      <div>
+        <h1>HELLO</h1>
+      </div>
+    </aside>
+  </section>
+</div>
