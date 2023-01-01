@@ -24,7 +24,7 @@ export class UserMeetingPageComponent implements OnInit {
   @Input() userName: string = '';
   user: Profile | undefined;
 
-  index: number = -1;
+  public meeting: Meeting | undefined;
 
   message: Message = {
     name: 'placeholder',
@@ -81,16 +81,15 @@ export class UserMeetingPageComponent implements OnInit {
     this.getEvent();
   }
 
-  getIndex(event: Event | undefined): number {
+  getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
       return event.meetings
         .find(
           (a) =>
             a.user1._id === this.user?._id || a.user2._id === this.user?._id
-        )!!
-        .table!!.valueOf();
+        )!!;
     }
-    return -1;
+    return undefined;
   }
 
   /**
@@ -101,7 +100,10 @@ export class UserMeetingPageComponent implements OnInit {
       next: (event) => {
         if (event.currentStage == undefined) event.currentStage = 0;
         this.event = event;
-        this.getProfile(this.event);
+        if(!this.user)
+          this.getProfile(this.event);
+        else 
+          this.meeting = this.getMeeting(event);
       },
       error: (err) => {
         console.log(err);
@@ -117,7 +119,7 @@ export class UserMeetingPageComponent implements OnInit {
         if (event.participants.findIndex((a) => a._id === userData._id) == -1)
           this.back();
         this.user = userData;
-        this.index = this.getIndex(event);
+        this.meeting = this.getMeeting(event);
       },
       error: (err) => console.log(err),
     });
@@ -139,8 +141,6 @@ export class UserMeetingPageComponent implements OnInit {
   getTables(tables: Tables): void {
     this.event!!.tables = tables;
   }
-
-  public meeting: Meeting | undefined;
 
   /**
    * Used to recieve which index was clicked

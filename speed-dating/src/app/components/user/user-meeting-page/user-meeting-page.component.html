@@ -1,12 +1,15 @@
 <div class="view">
   <section class="onbottom">
-    <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
+    <aside class="formatting">
+      <div>
+        <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
+      </div>
       <div>
         <aside>
           <app-display-tables
-            *ngIf="event?.tables != undefined"
+            *ngIf="event?.tables != undefined && meeting"
             [tables]="event?.tables"
-            [chosenIndex]="index"
+            [chosenIndex]="meeting.table.valueOf()"
             (tableIndex)="clickedIndex($event)"
           ></app-display-tables>
         </aside>
@@ -15,9 +18,6 @@
         <p>Current stage: {{ event?.currentStage }}</p>
         <input type="button" (click)="connect()" value="connect" />
         <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
-      </div>
-      <div>
-        <p>Current Table: {{ index }}</p>
       </div>
     </aside>
   </section>
