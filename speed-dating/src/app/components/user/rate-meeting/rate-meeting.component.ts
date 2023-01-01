@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
 import { DateResult } from 'src/app/Interfaces/DateResult';
@@ -9,7 +10,8 @@ import { DateResult } from 'src/app/Interfaces/DateResult';
   styleUrls: ['./rate-meeting.component.css']
 })
 export class RateMeetingComponent {
-  constructor(private api: Connection) { }
+  constructor(private api: Connection,
+    private route: ActivatedRoute) { }
 
   //dateResult
   dateResult: DateResult | null = null;
@@ -31,12 +33,28 @@ export class RateMeetingComponent {
     // temporariy profiles that should be replaced with the
     // current user and thier match.
 
-    this.api
+    const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
+    if (p !== undefined) {
+      this.api
+      .loginProfile(p[0], { password: p[1] })
+      .subscribe((res) => {
+        this.currentProfile = res;
+      });
+      this.api
+      .loginProfile(p[2], { password: p[3] })
+      .subscribe((res) => {
+        this.matchProfile = res;
+      });
+    } else {
+      console.log("error, no profile found, running default profile")
+      this.api
       .loginProfile('anton', { password: '123' })
       .subscribe((res) => (this.currentProfile = res));
     this.api
       .loginProfile('petricia', { password: '123' })
       .subscribe((res) => (this.matchProfile = res));
+    }
+  
 
   }
   

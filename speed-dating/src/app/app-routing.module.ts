@@ -21,7 +21,7 @@ const routes: Routes = [
 
 
   { path: 'meetingInfo/:profileID', component: MeetingInfoComponent },
-  { path: 'rateMeeting', component: RateMeetingComponent },
+  { path: 'rateMeeting/:profileID', component: RateMeetingComponent },
   { path: 'myProfile/:profileID', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
