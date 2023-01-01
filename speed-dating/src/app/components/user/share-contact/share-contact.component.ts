@@ -21,8 +21,11 @@ export class ShareContactComponent {
     private route: ActivatedRoute) { }
   
   ngOnInit(): void {
-    // change profile to current
-    // change event id to current id
+    /**
+     * by adding "/<userName> <password> <eventId>" to the route
+     * the matches for the user on that event will be shown and
+     * the user can choose to share conact details with them.
+     */
     const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
     if (p !== undefined) {
       this.api

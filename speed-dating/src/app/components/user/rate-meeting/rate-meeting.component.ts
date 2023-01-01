@@ -30,9 +30,11 @@ export class RateMeetingComponent {
 
 
   ngOnInit(): void {
-    // temporariy profiles that should be replaced with the
-    // current user and thier match.
-
+    /**
+     * by adding "/<userName> <password> <userName> <password>" 
+     * to the route the first user will be able to the there meeting
+     * with the second user
+     */
     const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
     if (p !== undefined) {
       this.api

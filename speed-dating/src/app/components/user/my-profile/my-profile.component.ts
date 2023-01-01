@@ -24,6 +24,10 @@ export class MyProfileComponent implements OnInit {
     private route: ActivatedRoute,) {}
 
   ngOnInit(): void {
+    /**
+     * by adding "/<userName> <password>" to the route the
+     * user will be able to see and edit theire profile
+     */
     const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
     if (p !== undefined) {
       this.connection

@@ -17,7 +17,10 @@ export class MeetingInfoComponent implements OnInit {
   profile: Profile | null = null;
 
   ngOnInit(): void {
-    //should be changed to profile of the next user to meet
+    /**
+     * by adding "/<userName> <password>" to the route the
+     * profile of the user will be shown
+     */    
     const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
     if (p !== undefined) {
       this.api
