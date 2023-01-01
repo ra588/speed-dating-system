@@ -101,23 +101,25 @@ export class UserMeetingPageComponent implements OnInit {
       next: (event) => {
         if (event.currentStage == undefined) event.currentStage = 0;
         this.event = event;
-        this.conn.getProfile(this.userName).subscribe({
-          next: (data: Profile) => {
-            if (
-              this.event?.participants.findIndex(
-                (a) => a._id === this.user?._id
-              ) == -1
-            ) {
-            }
-            this.user = data;
-            this.index = this.getIndex(this.event);
-          },
-          error: (err) => console.log(err),
-        });
+        this.getProfile(this.event);
       },
       error: (err) => {
         console.log(err);
       },
+    });
+  }
+
+  private getProfile(event: Event): void {
+    this.conn.getProfile(this.userName).subscribe({
+      next: (data: Profile) => {
+        if (
+          event.participants.findIndex((a) => a._id === this.user?._id) == -1
+        ) {
+        }
+        this.user = data;
+        this.index = this.getIndex(event);
+      },
+      error: (err) => console.log(err),
     });
   }
 
