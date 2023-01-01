@@ -6,6 +6,13 @@
     }
 }
 
+@media screen and (min-width: 450px) {
+    div {
+        margin: auto;
+        width: 450px;
+    }
+}
+
 
 .intrests {
     display: flex;
