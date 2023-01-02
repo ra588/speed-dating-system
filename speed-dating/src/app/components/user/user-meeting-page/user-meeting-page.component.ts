@@ -122,6 +122,7 @@ export class UserMeetingPageComponent implements OnInit {
           this.meeting?.user1._id == userData._id
             ? this.meeting?.user2
             : this.meeting?.user1;
+        this.message.name = userData._id!!;
       },
       error: (err) => console.log(err),
     });
@@ -164,10 +165,16 @@ export class UserMeetingPageComponent implements OnInit {
     // this.socket?.endMeeting(baseMessage);
   }
 
+  /**
+   * Used to request a new Table
+   */
   requestNewTable(): void {
     this.socket?.changeTable(this.message);
   }
 
+  /**
+   * Used to request a new meeting
+   */
   requestNewMeeting(): void {
     this.socket?.changeMeeting(this.message);
   }
