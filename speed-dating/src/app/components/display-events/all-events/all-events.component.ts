@@ -29,8 +29,9 @@ export class AllEventsComponent implements OnInit {
     this.connection.getEvents().subscribe(
       (events: Array<Event>) => {
         this.events = events;
-        console.log(this.events);
+        this.events.sort(this.compareDates);
       });
+
   }
 
   getEventColor(event: Event): { [key: string]: boolean } {
@@ -44,5 +45,11 @@ export class AllEventsComponent implements OnInit {
     this.connection.deletEvent(eventId).subscribe(res => {
       this.events = this.events.filter(event => event._id !== eventId);  // delete the event locally direcetly so the page does not need to be reloaded
     });
+  }
+
+  compareDates(event1: any, event2: any) {
+    const date1 = new Date(event1.date).getTime();
+    const date2 = new Date(event2.date).getTime();
+    return date1 - date2;
   }
 }
