@@ -5,6 +5,8 @@ import eventSchema from "../modules/Event.js";
 const START = 1;
 const NEXT = 2;
 const END = 3;
+const NEW_TABLE = 4;
+const NEW_MEETING = 5;
 
 /**
  * SocketHandler that handles listening to a socket
@@ -17,6 +19,7 @@ class SocketHandler {
   #server;
   #stream;
   #event;
+  #orgSocket;
 
   /**
    * Constructor for the SocketHandler
@@ -68,6 +71,9 @@ class SocketHandler {
     new Observable((em) => {
       socket.on("message", (msg) => {
         var new_msg = JSON.parse(msg);
+        if(!this.#orgSocket && new_msg.name == this.#event.organizer._id) {
+          this.#orgSocket = socket;
+        }
         switch (new_msg.code) {
           case START:
             em.next(new_msg);
@@ -93,6 +99,10 @@ class SocketHandler {
               em.next(new_msg);
               this.close();
             });
+            break;
+          case NEW_TABLE:
+          case NEW_MEETING:
+            this.#orgSocket.send(JSON.stringify(new_msg));
             break;
           default:
             em.next(new_msg);

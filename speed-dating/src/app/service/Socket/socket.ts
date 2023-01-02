@@ -84,6 +84,24 @@ export class Socket {
   }
 
   /**
+   * Used by a user to change table
+   * @param token - any other information to send
+   */
+  public changeTable(token: Message) {
+    token.code = Codes.NEW_TABLE;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used by a user to change meeting
+   * @param token - any other information to send
+   */
+  public changeMeeting(token: Message) {
+    token.code = Codes.NEW_MEETING;
+    this.internalSendMessage(token);
+  }
+
+  /**
    * Used to close the socket
    */
   public close(): void {
