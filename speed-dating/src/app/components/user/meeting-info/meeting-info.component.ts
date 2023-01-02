@@ -18,22 +18,21 @@ export class MeetingInfoComponent implements OnInit {
 
   ngOnInit(): void {
     /**
-     * by adding "/<userName>/<password>" to the route the
+     * by adding "/<userName>" to the route the
      * profile of the user will be shown
      */    
     const param = this.route.snapshot.paramMap;
     const userName = param.get("userName");
-    const password = param.get("password");
-    if (userName !== null && password !== null) {
+    if (userName !== null) {
       this.api
-      .loginProfile(userName, { password: password })
+      .getProfile(userName)
       .subscribe((res) => {
         this.profile = res;
       });
     } else {
       console.log("error, no profile found, running default profile")
       this.api
-      .loginProfile('petricia', { password: '123' })
+      .getProfile('petricia')
       .subscribe((res) => {
         this.profile = res;
       });

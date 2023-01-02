@@ -31,33 +31,31 @@ export class RateMeetingComponent {
 
   ngOnInit(): void {
     /**
-     * by adding "/<userName>/<password>/<userName>/<password>" 
-     * to the route the first user will be able to the there meeting
-     * with the second user
+     * by adding "/<userName>/<userName>" to the route 
+     * where the first user will be able to rate the second user
      */
     const param = this.route.snapshot.paramMap;
     const userName1 = param.get("userName1");
-    const password1 = param.get("password1");
     const userName2 = param.get("userName2");
-    const password2 = param.get("password2");
-    if (userName1 !== null && password1 !== null && userName2 !== null && password2 !== null) {
+    if (userName1 !== null && userName2 !== null) {
       this.api
-        .loginProfile(userName1, { password: password1 })
+        .getProfile(userName1)
         .subscribe((res) => {
           this.currentProfile = res;
-      });
-      this.api
-        .loginProfile(userName2, { password: password2 })
+        });
+        this.api
+        .getProfile(userName2)
         .subscribe((res) => {
+          console.log(res)
           this.matchProfile = res;
       });
     } else {
       console.log("error, no profile found, running default profile")
       this.api
-        .loginProfile('anton', { password: '123' })
+        .getProfile('anton')
        .subscribe((res) => (this.currentProfile = res));
       this.api
-        .loginProfile('petricia', { password: '123' })
+        .getProfile('petricia')
         .subscribe((res) => (this.matchProfile = res));
     }
   }

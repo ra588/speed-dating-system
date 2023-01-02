@@ -25,15 +25,14 @@ export class MyProfileComponent implements OnInit {
 
   ngOnInit(): void {
     /**
-     * by adding "/<userName>/<password>" to the route the
+     * by adding "/<userName>" to the route the
      * user will be able to see and edit theire profile
      */
     const param = this.route.snapshot.paramMap;
     const userName = param.get("userName");
-    const password = param.get("password");
-    if (userName !== null && password !== null) {
+    if (userName !== null) {
       this.connection
-      .loginProfile(userName, { password: password })
+      .getProfile(userName)
       .subscribe((res) => {
         this.profile = res;
         this.intrests = res.interests;
@@ -41,7 +40,7 @@ export class MyProfileComponent implements OnInit {
     } else {
       console.log("error, no profile found, running default profile")
       this.connection
-      .loginProfile('carl', { password: '123' })
+      .getProfile('carl')
       .subscribe((res) => {
         this.profile = res;
         this.intrests = res.interests;
