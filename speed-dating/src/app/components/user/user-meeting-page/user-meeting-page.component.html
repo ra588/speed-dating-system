@@ -1,5 +1,5 @@
 <div class="view">
-  <section class="onbottom">
+  <section [ngClass]="clicked? 'shade': ''" class="onbottom">
     <aside class="formatting">
       <div>
         <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
@@ -21,4 +21,11 @@
       </div>
     </aside>
   </section>
+  <aside *ngIf="clicked" class="intop">
+    <div>
+      <app-profile-image [profile]="otherUser!!"></app-profile-image>
+      <p>{{ otherUser?.description }}</p>
+    </div>
+    <input type="button" (click)="clicked = false" value="close"/>
+  </aside>
 </div>

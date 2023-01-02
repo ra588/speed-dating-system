@@ -34,3 +34,14 @@
 .wrap {
   overflow-wrap: true;
 }
+
+.intop {
+  z-index: 10;
+  position: absolute;
+  display: grid;
+  top: 2vh;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffff0088;
+}

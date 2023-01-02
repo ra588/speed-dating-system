@@ -1,40 +1,64 @@
 <div class="view">
-    <body>
-        <div class="content" *ngIf="profile !== null">
-            <p *ngIf="edit"></p>
-            <div *ngIf="!edit">
-                <button class="edit" (click)="editButton()" >EDIT</button>
-            </div>
-            <div class="image">
-                <app-profile-image class="img" [profile]="profile" [edit]="edit" (ifCrop)="updateParent($event)"></app-profile-image>
-                <div *ngIf="edit">
-                    <label> Enter name:
-                        <input type="text"  [(ngModel)]="profile.name">
-                    </label>
-                    <label> Change password:
-                        <input type="password"  [(ngModel)]="profile.password">
-                    </label>
-                </div>
-            </div>
-            <div *ngIf="!ifCrop" class="intrests">
-                <label *ngIf="edit" class="select">Select a maximum of 3 intrests: 
-                    <select name="intres" id="intres" #intres (change)="onSelected(intres.value)">
-                        <option default>Select your intrest</option>
-                        <option *ngFor="let i of allIntrests" value="{{i}}">{{i}}</option>
-                    </select>
-                </label>
-                <app-interests (click)="chosenIntrests($event)" [profile]="profile"></app-interests>
-            </div>
-            <div *ngIf="!ifCrop" class="description">
-                <p>Personal description</p>
-                <textarea [readOnly]="!edit" name="description" placeholder="Write a short description about your shelf..." rows="5" [(ngModel)]="profile.description"></textarea>
-            </div>
-            <div *ngIf="edit && !ifCrop">
-                <button class="save" (click)="saveProfile()">SAVE</button>
-            </div>
-            <div *ngIf="ifCrop"></div>
-            <div *ngIf="ifCrop"></div>
-            <div *ngIf="ifCrop"></div>
+  <body>
+    <div class="content" *ngIf="profile !== null">
+      <p *ngIf="edit"></p>
+      <div *ngIf="!edit">
+        <button class="edit" (click)="editButton()">EDIT</button>
+      </div>
+      <div class="image">
+        <app-profile-image
+          class="img"
+          [profile]="profile"
+          [edit]="edit"
+          (ifCrop)="updateParent($event)"
+        ></app-profile-image>
+        <div *ngIf="edit">
+          <label>
+            Enter name:
+            <input type="text" [(ngModel)]="profile.name" />
+          </label>
+          <label>
+            Change password:
+            <input type="password" [(ngModel)]="profile.password" />
+          </label>
         </div>
-    </body>
+      </div>
+      <div *ngIf="!ifCrop" class="intrests">
+        <label *ngIf="edit" class="select"
+          >Select a maximum of 3 intrests:
+          <select
+            name="intres"
+            id="intres"
+            #intres
+            (change)="onSelected(intres.value)"
+          >
+            <option default>Select your intrest</option>
+            <option *ngFor="let i of allIntrests" value="{{ i }}">
+              {{ i }}
+            </option>
+          </select>
+        </label>
+        <app-interests
+          (click)="chosenIntrests($event)"
+          [profile]="profile"
+        ></app-interests>
+      </div>
+      <div *ngIf="!ifCrop" class="description">
+        <p>Personal description</p>
+        <textarea
+          [readOnly]="!edit"
+          name="description"
+          placeholder="Write a short description about your shelf..."
+          rows="5"
+          [(ngModel)]="profile.description"
+        ></textarea>
+      </div>
+      <div *ngIf="edit && !ifCrop">
+        <button class="save" (click)="saveProfile()">SAVE</button>
+      </div>
+      <div *ngIf="ifCrop"></div>
+      <div *ngIf="ifCrop"></div>
+      <div *ngIf="ifCrop"></div>
+    </div>
+  </body>
 </div>

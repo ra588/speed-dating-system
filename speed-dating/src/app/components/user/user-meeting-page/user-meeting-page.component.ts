@@ -23,8 +23,10 @@ export class UserMeetingPageComponent implements OnInit {
   started: boolean = false;
   @Input() userName: string = '';
   user: Profile | undefined;
+  clicked: boolean = false;
 
   public meeting: Meeting | undefined;
+  public otherUser: Profile | undefined;
 
   message: Message = {
     name: 'placeholder',
@@ -61,14 +63,14 @@ export class UserMeetingPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => {},
+    complete: () => { },
   };
 
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
     private location: Location
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -83,11 +85,9 @@ export class UserMeetingPageComponent implements OnInit {
 
   getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
-      return event.meetings
-        .find(
-          (a) =>
-            a.user1._id === this.user?._id || a.user2._id === this.user?._id
-        )!!;
+      return event.meetings.find(
+        (a) => a.user1._id === this.user?._id || a.user2._id === this.user?._id
+      )!!;
     }
     return undefined;
   }
@@ -100,10 +100,8 @@ export class UserMeetingPageComponent implements OnInit {
       next: (event) => {
         if (event.currentStage == undefined) event.currentStage = 0;
         this.event = event;
-        if(!this.user)
-          this.getProfile(this.event);
-        else 
-          this.meeting = this.getMeeting(event);
+        if (!this.user) this.getProfile(this.event);
+        else this.meeting = this.getMeeting(event);
       },
       error: (err) => {
         console.log(err);
@@ -120,6 +118,10 @@ export class UserMeetingPageComponent implements OnInit {
           this.back();
         this.user = userData;
         this.meeting = this.getMeeting(event);
+        this.otherUser =
+          this.meeting?.user1._id == userData._id
+            ? this.meeting?.user2
+            : this.meeting?.user1;
       },
       error: (err) => console.log(err),
     });
@@ -148,15 +150,10 @@ export class UserMeetingPageComponent implements OnInit {
    * @param event is the index-number of the clicked table
    */
   clickedIndex(event: Number): void {
-    // const meeting = this.event?.meetings.find((a) => a.table == event);
-    // if (meeting) {
-    //   this.conn.getMeeting(meeting?._id).subscribe({
-    //     next: (data: Meeting) => {
-    //       this.meeting = data;
-    //     },
-    //     error: (err) => console.log(err),
-    //   });
-    // } else console.log(meeting);
+    const meeting = this.event?.meetings.find((a) => a.table == event);
+    if (meeting && meeting._id == this.meeting?._id) {
+      this.clicked = true;
+    } else console.log(meeting);
   }
 
   /**
