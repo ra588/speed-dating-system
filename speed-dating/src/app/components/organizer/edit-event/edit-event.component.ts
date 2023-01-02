@@ -15,6 +15,7 @@ export class EditEventComponent implements OnInit {
   event: Event | undefined;
   allParticipants: Array<Profile> = [];
   formattedDate: string = "";
+  newParticipants: Array<Profile> = [];
 
   constructor(private route: ActivatedRoute, private connection: Connection, private datePipe: DatePipe) { }
 
@@ -23,19 +24,23 @@ export class EditEventComponent implements OnInit {
     if (eventID !== null) {
       this.connection.getEvent(eventID).subscribe(event => {
         this.event = event;
+        this.connection.getProfiles().subscribe(allParticipants => {
+          this.allParticipants = allParticipants.filter(p => !this.event!.participants.includes(p));
+        });
       })
     }
-
-    this.connection.getProfiles().subscribe(allParticipants => {
-      this.allParticipants = allParticipants;
-    })
   }
 
   get eventDate() {
     return new DatePipe('en-US').transform(this.event!.date, 'yyyy-MM-dd');
   }
 
+  removeParticipant(participant: Profile) {
+    this.event!.participants = this.event!.participants.filter(p => p !== participant);
+  }
+
   updateEvent(event: Event) {
+    event.participants = event.participants.concat(this.newParticipants);
     // update event
   }
 }
