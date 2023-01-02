@@ -18,7 +18,7 @@ import { Profile } from 'src/app/Interfaces/Profile';
 })
 export class UserMeetingPageComponent implements OnInit {
   @Input() eventID: string = '';
-  private socket: Socket | undefined;
+  socket: Socket | undefined;
   event: Event | undefined;
   started: boolean = false;
   @Input() userName: string = '';
@@ -162,6 +162,14 @@ export class UserMeetingPageComponent implements OnInit {
    */
   close(): void {
     // this.socket?.endMeeting(baseMessage);
+  }
+
+  requestNewTable(): void {
+    this.socket?.changeTable(this.message);
+  }
+
+  requestNewMeeting(): void {
+    this.socket?.changeMeeting(this.message);
   }
 
   /**
