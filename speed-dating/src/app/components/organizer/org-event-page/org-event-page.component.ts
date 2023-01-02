@@ -62,6 +62,10 @@ export class OrgEventPageComponent implements OnInit {
           this.socket = undefined;
           this.started = false;
           break;
+        case Codes.NEW_TABLE:
+        case Codes.NEW_MEETING:
+          alert(data);
+          break;
         default:
           break;
       }
