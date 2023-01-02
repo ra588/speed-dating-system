@@ -22,18 +22,21 @@ export class ShareContactComponent {
   
   ngOnInit(): void {
     /**
-     * by adding "/<userName> <password> <eventId>" to the route
+     * by adding "/<userName>/<password>/<eventId>" to the route
      * the matches for the user on that event will be shown and
-     * the user can choose to share conact details with them.
+     * the user can choose to share contact details with them.
      */
-    const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
-    if (p !== undefined) {
+    const param = this.route.snapshot.paramMap;
+    const userName = param.get("userName");
+    const password = param.get("password");
+    const eventID = param.get("eventID");
+    if (userName !== null && password !== null && eventID !== null) {
       this.api
-        .loginProfile(p[0], { password: p[1] })
+        .loginProfile(userName, { password: password })
         .subscribe((res) => {
           this.currentProfile = res;
       });
-      this.api.getEvent(p[2])
+      this.api.getEvent(eventID)
         .subscribe(res => this.getProfiles(res.meetings))
     } else {
       console.log("error, no profile found, running default profile")
@@ -76,6 +79,6 @@ export class ShareContactComponent {
     this.results.forEach(element => {
       this.api.putDateResult(element._id, element).subscribe()
     });
-    alert("Detailes saved!")
+    alert("Details saved!")
   }
 }

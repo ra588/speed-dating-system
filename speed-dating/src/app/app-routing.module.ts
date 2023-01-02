@@ -20,10 +20,10 @@ const routes: Routes = [
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
 
 
-  { path: 'meetingInfo/:profileID', component: MeetingInfoComponent },
-  { path: 'rateMeeting/:profileID', component: RateMeetingComponent },
-  { path: 'myProfile/:profileID', component: MyProfileComponent },
-  { path: 'shareContact/:profileID', component: ShareContactComponent },
+  { path: 'meetingInfo/:userName/:password', component: MeetingInfoComponent },
+  { path: 'rateMeeting/:userName1/:password1/:userName2/:password2', component: RateMeetingComponent },
+  { path: 'myProfile/:userName/:password', component: MyProfileComponent },
+  { path: 'shareContact/:userName/:password/:eventID', component: ShareContactComponent },
   
   { path: 'tableTemplate', component: TableTemplateComponent },
 ];

@@ -31,19 +31,23 @@ export class RateMeetingComponent {
 
   ngOnInit(): void {
     /**
-     * by adding "/<userName> <password> <userName> <password>" 
+     * by adding "/<userName>/<password>/<userName>/<password>" 
      * to the route the first user will be able to the there meeting
      * with the second user
      */
-    const p = this.route.snapshot.paramMap.get('profileID')?.split(' ');
-    if (p !== undefined) {
+    const param = this.route.snapshot.paramMap;
+    const userName1 = param.get("userName1");
+    const password1 = param.get("password1");
+    const userName2 = param.get("userName2");
+    const password2 = param.get("password2");
+    if (userName1 !== null && password1 !== null && userName2 !== null && password2 !== null) {
       this.api
-        .loginProfile(p[0], { password: p[1] })
+        .loginProfile(userName1, { password: password1 })
         .subscribe((res) => {
           this.currentProfile = res;
       });
       this.api
-        .loginProfile(p[2], { password: p[3] })
+        .loginProfile(userName2, { password: password2 })
         .subscribe((res) => {
           this.matchProfile = res;
       });
