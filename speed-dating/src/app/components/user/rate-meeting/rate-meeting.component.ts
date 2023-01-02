@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
 import { DateResult } from 'src/app/Interfaces/DateResult';
@@ -9,7 +10,8 @@ import { DateResult } from 'src/app/Interfaces/DateResult';
   styleUrls: ['./rate-meeting.component.css']
 })
 export class RateMeetingComponent {
-  constructor(private api: Connection) { }
+  constructor(private api: Connection,
+    private route: ActivatedRoute) { }
 
   //dateResult
   dateResult: DateResult | null = null;
@@ -28,16 +30,34 @@ export class RateMeetingComponent {
 
 
   ngOnInit(): void {
-    // temporariy profiles that should be replaced with the
-    // current user and thier match.
-
-    this.api
-      .loginProfile('anton', { password: '123' })
-      .subscribe((res) => (this.currentProfile = res));
-    this.api
-      .loginProfile('petricia', { password: '123' })
-      .subscribe((res) => (this.matchProfile = res));
-
+    /**
+     * by adding "/<userName>/<userName>" to the route 
+     * where the first user will be able to rate the second user
+     */
+    const param = this.route.snapshot.paramMap;
+    const userName1 = param.get("userName1");
+    const userName2 = param.get("userName2");
+    if (userName1 !== null && userName2 !== null) {
+      this.api
+        .getProfile(userName1)
+        .subscribe((res) => {
+          this.currentProfile = res;
+        });
+        this.api
+        .getProfile(userName2)
+        .subscribe((res) => {
+          console.log(res)
+          this.matchProfile = res;
+      });
+    } else {
+      console.log("error, no profile found, running default profile")
+      this.api
+        .getProfile('anton')
+       .subscribe((res) => (this.currentProfile = res));
+      this.api
+        .getProfile('petricia')
+        .subscribe((res) => (this.matchProfile = res));
+    }
   }
   
   /**
