@@ -30,7 +30,12 @@ export class Socket {
         this.messageObservable.next(gotten_message);
       })
       .onClose((_i, _) => {
-        const userAgent = navigator.userAgent.toLowerCase();
+        this.messageObservable.next({
+          name: '',
+          message: '',
+          stage: 0,
+          code: Codes.END,
+        });
       })
       .withBackoff(new ConstantBackoff(1000))
       .build();
