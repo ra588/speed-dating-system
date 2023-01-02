@@ -64,7 +64,7 @@ export class OrgEventPageComponent implements OnInit {
           break;
         case Codes.NEW_TABLE:
         case Codes.NEW_MEETING:
-          alert(data);
+          alert(`${data.name}: ${data.code}`);
           break;
         default:
           break;
@@ -122,6 +122,7 @@ export class OrgEventPageComponent implements OnInit {
       .subscribe({
         next: (_socket) => {
           if (this.connect()) {
+            this.message.name = this.organizer!!._id!!;
             this.socket!!.startMeeting(this.message);
             this.started = true;
             this.socket?.changeMeetingStage(this.message);
