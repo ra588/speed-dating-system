@@ -69,8 +69,11 @@
         </tr>
       </table>
       <div>
-        <h1>INSERT INFO HERE</h1>
-        <!-- TODO Add the relevant updates from the meetings here -->
+        <h3>Anything that  shows up here</h3>
+        <p>Click to remove</p>
+        <ol class="border">
+          <li *ngFor="let str of happenings; index as i" value="" (click)="remove(i)">{{str}}</li>
+        </ol>
       </div>
     </div>
   </aside>

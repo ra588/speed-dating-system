@@ -43,6 +43,8 @@ export class OrgEventPageComponent implements OnInit {
     code: Codes.NONE,
   };
 
+  happenings: Array<string> = [];
+
   // Observer that handles getting the messages
   obs: Observer<Message> = {
     /**
@@ -63,8 +65,12 @@ export class OrgEventPageComponent implements OnInit {
           this.started = false;
           break;
         case Codes.NEW_TABLE:
+          var name = this.event?.participants.find((a) => a._id == data.name);
+          this.happenings.push(`${name?.name}:  Wants new Table`)
+          break;
         case Codes.NEW_MEETING:
-          alert(`${data.name}: ${data.code}`);
+          var name = this.event?.participants.find((a) => a._id == data.name);
+          this.happenings.push(`${name?.name}:  Wants new Meeting`)
           break;
         default:
           break;
@@ -75,7 +81,7 @@ export class OrgEventPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => {},
+    complete: () => { },
   };
 
   constructor(
@@ -83,7 +89,7 @@ export class OrgEventPageComponent implements OnInit {
     private currentRoute: ActivatedRoute,
     private router: Router,
     private location: Location
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -117,7 +123,8 @@ export class OrgEventPageComponent implements OnInit {
   start(): void {
     this.conn
       .getSpecSocket(
-        this.event!!._id.toString(), this.event!!.socket.toString()
+        this.event!!._id.toString(),
+        this.event!!.socket.toString()
       )
       .subscribe({
         next: (_socket) => {
@@ -203,6 +210,10 @@ export class OrgEventPageComponent implements OnInit {
    */
   back(): void {
     this.location.back();
+  }
+
+  remove(index: number): void {
+    this.happenings.splice(index, 1);
   }
 
   /**
