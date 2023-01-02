@@ -134,17 +134,6 @@ class SocketHandler {
  *        close the socket with .terminate() and it will close the internal socket as well
  */
 export function getSocket(port, event) {
-  // const worker = new SocketHandler(port);
-  // const __filename = fileURLToPath(import.meta.url);
   const socket = new SocketHandler(port, event);
-  // const worker = new Worker(__filename, socket.connect());
-  // worker.on("exit", (code) => {
-  //   console.log("Exit with", code)
-  //   if (code === 0) socket.close();
-  // });
-  // worker.on('error', (err) => {
-  //   console.log(err);
-  //   if (code === 0) socket.close();
-  // });
   return socket;
 }
