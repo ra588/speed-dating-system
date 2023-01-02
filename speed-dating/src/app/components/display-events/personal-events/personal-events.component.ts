@@ -24,14 +24,8 @@ export class PersonalEventsComponent implements OnInit {
 
     this.connection.getProfile(this.credentials).subscribe((profile: Profile) => {
       this.profile = profile;
-
-      if (this.profile._id !== undefined) {
-        this.connection.getPersonalEvents(this.profile._id).subscribe(
-          (personalEvents: Array<Event>) => {
-            this.personalEvents = personalEvents;
-          });
-      }
+      this.personalEvents = profile.events;
+      console.log(profile.events);
     });
   }
-
 }

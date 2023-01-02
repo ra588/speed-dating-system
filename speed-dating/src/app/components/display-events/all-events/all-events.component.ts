@@ -29,6 +29,7 @@ export class AllEventsComponent implements OnInit {
     this.connection.getEvents().subscribe(
       (events: Array<Event>) => {
         this.events = events;
+        console.log(this.events);
       });
   }
 
