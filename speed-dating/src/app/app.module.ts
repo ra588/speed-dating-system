@@ -28,6 +28,7 @@ import { DisplayEventsComponent } from './components/display-events/display-even
 import { ChunkPipe } from './pipes/chunk.pipe';
 import { AllEventsComponent } from './components/display-events/all-events/all-events.component';
 import { PersonalEventsComponent } from './components/display-events/personal-events/personal-events.component';
+import { EditEventComponent } from './components/organizer/edit-event/edit-event.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +56,8 @@ import { PersonalEventsComponent } from './components/display-events/personal-ev
     DisplayEventsComponent,
     ChunkPipe,
     AllEventsComponent,
-    PersonalEventsComponent
+    PersonalEventsComponent,
+    EditEventComponent
   ],
   providers: [],
   bootstrap: [AppComponent],

@@ -8,6 +8,7 @@ import { TableTemplateComponent } from './Tables/table-template/table-template.c
 import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
+import {EditEventComponent} from "./components/organizer/edit-event/edit-event.component";
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -17,7 +18,8 @@ const routes: Routes = [
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'all-events/:profile', component: AllEventsComponent },
   { path: 'personal-events/:profile', component: PersonalEventsComponent },
-  { path: 'tableTemplate', component: TableTemplateComponent }
+  { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: 'edit-event/:eventID', component: EditEventComponent }
 ];
 
 @NgModule({

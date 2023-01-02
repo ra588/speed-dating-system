@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Connection} from "../../../service/_connections/connection";
 import {Profile} from "../../../Interfaces/Profile";
 import {Event} from "../../../Interfaces/Event";
@@ -14,7 +14,7 @@ export class PersonalEventsComponent implements OnInit {
   personalEvents: Array<Event> = [];
   profile?: Profile;
 
-  constructor(private route: ActivatedRoute, private connection: Connection) { }
+  constructor(private route: ActivatedRoute, private connection: Connection, private router: Router) { }
 
   ngOnInit(): void {
     const credentials = this.route.snapshot.paramMap.get('profile')!;
@@ -27,5 +27,26 @@ export class PersonalEventsComponent implements OnInit {
       this.personalEvents = profile.events;
       console.log(profile.events);
     });
+  }
+
+  deleteEvent(event: Event) {
+    if (this.profile !== null && event.organizer === this.profile) {
+      this.connection.deletEvent(event._id).subscribe(res => {
+        this.personalEvents = this.personalEvents.filter(e => e !== event);  // delete the event locally direcetly so the page does not need to be reloaded
+      });
+    } else {
+      window.alert("You do not have permissionn to delete the event.")
+    }
+  }
+
+  withdrawFromEvent(event: Event) {
+    event.participants = event.participants.filter(p => p !== this.profile);
+    this.connection.putEvent(event._id, event).subscribe(res => {
+      this.personalEvents = this.personalEvents.filter(e => e !== event);  // remove locally from my events
+    })
+  }
+
+  editEvent(event: Event) {
+    this.router.navigate(['/edit-event', event._id]);
   }
 }

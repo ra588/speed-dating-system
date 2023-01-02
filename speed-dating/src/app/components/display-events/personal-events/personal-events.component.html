@@ -6,6 +6,8 @@
     <td>Map</td>
     <td>Date</td>
     <td>Participants</td>
+    <td></td>
+    <td></td>
   </tr>
   </thead>
   <tbody>
@@ -18,6 +20,9 @@
       <ng-container *ngFor="let participant of event.participants; index as i">{{ participant.userName }}<ng-container *ngIf="i < event.participants.length - 1">, </ng-container>
       </ng-container>
     </td>
+    <td *ngIf="profile?.organizer"><a class="event-action" (click)="deleteEvent(event)">Delete</a></td>
+    <td *ngIf="!profile?.organizer"><a class="event-action" (click)="withdrawFromEvent(event)">Withdraw</a></td>
+    <td><a class="event-action" (click)="editEvent(event)">Edit</a></td>
   </tr>
   </tbody>
 </table>

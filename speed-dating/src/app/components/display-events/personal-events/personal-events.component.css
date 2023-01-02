@@ -21,3 +21,8 @@ th {
 .green {
   background-color: green;
 }
+
+.event-action:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
