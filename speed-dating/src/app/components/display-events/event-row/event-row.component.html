@@ -1,6 +1,9 @@
 <tr [ngClass]="{'odd-row': (index! % 2 !== 0), 'even-row': (index! % 2 === 0)}" [ngStyle]="{'height': getRowHeight()}">
-  <p>Meeting: {{ index! + 1 }}</p>
-  <td>{{ event!.location }}</td>
-  <td>{{ event!.map }}</td>
-  <td>{{ event!.date | date:'yyyy-MM-dd' }}</td>
+  <p class="meeting-header">Meeting: {{ index! + 1 }}</p>
+  <div>
+    <td class="meeting-data">{{ event!.location }}</td>
+    <td class="meeting-data">{{ event!.map }}</td>
+    <td class="meeting-data">{{ event!.date | date:'yyyy-MM-dd' }}</td>
+  </div>
 </tr>
+

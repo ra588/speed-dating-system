@@ -1,9 +1,16 @@
 tr {
   display: block;
   border: 1px solid black;
-  width: 70%;
+  width: 60%;
   margin: 0 auto;
   text-align: center;
+  font-size: 14px;
+}
+
+div {
+  display: flex;
+  justify-content: center;
+
 }
 
 p {
@@ -12,6 +19,7 @@ p {
 
 td {
   padding: 8px;
+  border: 1px solid red;
 }
 
 tr:hover {
