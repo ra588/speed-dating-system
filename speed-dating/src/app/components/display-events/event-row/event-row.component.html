@@ -20,7 +20,7 @@
     </ng-template>
     <ng-template #editEventButton>
       <!-- Display the "Edit Event" button here -->
-      <button>Edit Event</button>
+      <button (click)="editEvent(event!._id)">Edit Event</button>
     </ng-template>
     <div *ngIf="event && profile && event.organizer._id !== profile._id" [ngTemplateOutlet]="joinEventButton" class="button-container"></div>
     <div *ngIf="event && profile && event.organizer._id === profile._id" [ngTemplateOutlet]="editEventButton" class="button-container"></div>

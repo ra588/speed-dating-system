@@ -1,7 +1,7 @@
 import {Component, HostBinding, HostListener, Input, OnInit} from '@angular/core';
 import {Event} from "../../../Interfaces/Event"
 import {Profile} from "../../../Interfaces/Profile";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Connection} from "../../../service/_connections/connection";
 
 @Component({
@@ -15,7 +15,7 @@ export class EventRowComponent implements OnInit {
   @Input() userName: string = "";
   profile?: Profile;
 
-  constructor(private connection: Connection) { }
+  constructor(private connection: Connection, private router: Router) { }
 
   @HostBinding('class.expanded') isExpanded = false;
 
@@ -32,7 +32,7 @@ export class EventRowComponent implements OnInit {
   }
 
   getRowHeight() {
-    return this.isExpanded ? '200px' : '60px';
+    return this.isExpanded ? '200px' : '70px';
   }
 
   getColumnClass(): string {
@@ -45,5 +45,9 @@ export class EventRowComponent implements OnInit {
     } else {
       return 'four-columns';
     }
+  }
+
+  editEvent(eventID: string) {
+    this.router.navigate(['/orgEventPage', eventID]);
   }
 }
