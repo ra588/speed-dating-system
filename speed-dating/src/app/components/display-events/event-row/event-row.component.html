@@ -2,8 +2,10 @@
   <p class="meeting-header">Meeting: {{ index! + 1 }}</p>
   <div>
     <td class="meeting-data">{{ event!.location }}</td>
-    <td class="meeting-data">{{ event!.map }}</td>
+    <td class="separator">|</td>
     <td class="meeting-data">{{ event!.date | date:'yyyy-MM-dd' }}</td>
+    <td class="separator">|</td>
+    <td class="meeting-data">{{ event!.date | date:'HH:mm' }}</td>
   </div>
 </tr>
 

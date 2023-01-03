@@ -34,3 +34,7 @@ tr:hover {
   background-color: #ddd;
 }
 
+.separator {
+  padding-left: 1px;
+  padding-right: 1px;
+}
