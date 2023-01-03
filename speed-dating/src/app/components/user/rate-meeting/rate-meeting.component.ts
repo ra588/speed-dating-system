@@ -75,7 +75,6 @@ export class RateMeetingComponent {
         this.disintrests.splice(index, 1);
       }
     }
-    console.log(this.disintrests);
   }
 
   // boolean if the user disliked any of the intrests
@@ -118,5 +117,18 @@ export class RateMeetingComponent {
       this.api.putDateResult(this.dateResult._id, this.dateResult).subscribe(res => this.dateResult = res)
       alert("Updated date description")
     }
+  }
+
+  /**
+   * empty restore fields
+   */
+  cancel() {
+    const dislike = document.getElementById("dislike") as HTMLInputElement
+    const contact = document.getElementById("contact") as HTMLInputElement
+    dislike.checked = false;
+    contact.checked = false;
+    this.dislike = false;
+    this.disintrests = [];
+    this.description = "";
   }
 }
