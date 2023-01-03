@@ -6,7 +6,7 @@
       <button *ngIf="!started" class="save" (click)="start()" value="START">
         START
       </button>
-      <button class="save" (click)="connect()">CONNECT</button>
+      <button class="save" *ngIf="!started" (click)="connect()">CONNECT</button>
       <button *ngIf="started" class="cancel" (click)="close()">CLOSE</button>
     </div>
     <div class="flex">

@@ -7,16 +7,19 @@
 }
 
 html {
-  display: table;
-  margin: auto;
+  margin-left: 10%;
+  margin-right: 10%;
 }
 
 body {
-  display: table-cell;
   vertical-align: middle;
   background-color: #c5d5cb;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   color: black;
+}
+
+section {
+   width: 100%;
 }
 
 .border {
@@ -44,12 +47,39 @@ button:hover {
   background-color: #929292;
 }
 
+.editable {
+  border: 2px solid #929292;
+}
+
 .save {
   background-color: #4caf50;
 }
 
 .cancel {
   background-color: crimson;
+}
+
+.intop {
+  background-color: #c5d5cb90;
+}
+
+li {
+  border-radius: 10px;
+  box-shadow: black 1px 1px 2px;
+  margin: 10px;
+}
+
+.hideSurround {
+  border-radius: none;
+  box-shadow: none;
+}
+
+li > p {
+  margin: 10px;
+}
+
+.center {
+  text-align: center;
 }
 
 @media screen and (max-width: 450px) {
