@@ -30,7 +30,6 @@ index.listen(port, function () {
 import Profile from "./routes/Profile.js";
 import Event from "./routes/Event.js";
 import Meeting from "./routes/Meeting.js";
-import DateResults from "./routes/Date-results.js";
 import ImageUpload from "./routes/images.js";
 import Socket from "./routes/socket.js";
 
@@ -38,6 +37,5 @@ import Socket from "./routes/socket.js";
 index.use('/api/profile', Profile);
 index.use('/api/event', Event);
 index.use('/api/meeting', Meeting);
-index.use('/api/dateResult', DateResults);
 index.use('/api/socket', Socket);
 index.use('/api/imageUpload', ImageUpload);

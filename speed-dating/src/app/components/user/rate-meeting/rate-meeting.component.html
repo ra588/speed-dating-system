@@ -14,7 +14,7 @@
             </div>
             <div class="description">
                 <p>Describe date</p>
-                <textarea name="description" placeholder="describe your impressions of the date...">{{description}}</textarea>
+                <textarea name="description" placeholder="describe your impressions of the date..." [(ngModel)]="description"></textarea>
             </div>
             <div class="saveRating">
                 <button (click)="saveRating()">SAVE</button>
