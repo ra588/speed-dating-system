@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TableListComponent } from './Tables/table-list/table-list.component';
@@ -19,6 +20,7 @@ import { MeetingInfoComponent } from './components/user/meeting-info/meeting-inf
 import { ProfileInfoComponent } from './components/user/profile-info/profile-info.component';
 import { InterestsComponent } from './components/user/interests/interests.component';
 import { MeetingTableComponent } from './components/user/meeting-table/meeting-table.component';
+import { EventComponent } from './components/organizer/event/event.component';
 import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
@@ -36,8 +38,8 @@ import { EditEventComponent } from './components/organizer/edit-event/edit-event
 import { EventRowComponent } from './components/display-events/event-row/event-row.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import {OrgMeetingPageComponent} from "./components/organizer/org-meeting-page/org-meeting-page.component";
-
+import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
+import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 
 @NgModule({
   declarations: [
@@ -51,6 +53,7 @@ import {OrgMeetingPageComponent} from "./components/organizer/org-meeting-page/o
     ProfileInfoComponent,
     InterestsComponent,
     MeetingTableComponent,
+    EventComponent,
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
@@ -67,7 +70,10 @@ import {OrgMeetingPageComponent} from "./components/organizer/org-meeting-page/o
     AllEventsComponent,
     EditEventComponent,
     OrgMeetingPageComponent,
-    EventRowComponent
+    ImageUploadComponent,
+    ShareContactComponent,
+    ShowMatchesComponent,
+    UserMeetingPageComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],
@@ -84,7 +90,6 @@ import {OrgMeetingPageComponent} from "./components/organizer/org-meeting-page/o
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
-    CommonModule
-  ]
+  ],
 })
-export class AppModule { }
+export class AppModule {}

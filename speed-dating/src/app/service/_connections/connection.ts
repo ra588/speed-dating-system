@@ -5,7 +5,6 @@ import { AppConstants } from '../../constants';
 // Interfaces
 import { Profile } from '../../Interfaces/Profile';
 import { Meeting } from '../../Interfaces/Meeting';
-import { DateResult } from '../../Interfaces/DateResult';
 import { Event } from '../../Interfaces/Event';
 import { SocketInterface } from '../Socket/interface';
 
@@ -166,50 +165,6 @@ export class Connection {
     return this.http.delete<Meeting>(API_URL + `meeting/${id}`);
   }
 
-  /**
-   * Used to get a singel dateResult
-   * @param user - the user to get
-   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
-   */
-  getDateResult(user: string): Observable<DateResult> {
-    return this.http.get<DateResult>(API_URL + `dateResult/${user}`, { responseType: 'json' });
-  }
-
-  /**
-   * used to get all dateResults
-   * @return an {@link Observable} to the DateResult-response containing an array of {@link DateResult}
-   */
-  getDateResults(): Observable<Array<DateResult>> {
-    return this.http.get<Array<DateResult>>(API_URL + 'dateResult/', { responseType: 'json' });
-  }
-
-  /**
-   * used to add a new DateResult
-   * @param newInfo - is a {@link DateResult}
-   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
-   */
-  postDateResult(newInfo: DateResult): Observable<DateResult> {
-    return this.http.post<DateResult>(API_URL + 'dateResult/', { body: newInfo });
-  }
-
-  /**
-   * Used to update an existing user
-   * @param id - is the id of the DateResult to change
-   * @param updateDateResult - an {@link DateResult}
-   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
-   */
-  putDateResult(id: string, updateDateResult: DateResult): Observable<DateResult> {
-    return this.http.put<DateResult>(API_URL + `dateResult/${id}`, { body: updateDateResult });
-  }
-
-  /**
-   * Used to delete a dateResult
-   * @param id - is the id of the DateResult to delete
-   * @return an {@link Observable} to the DateResult-response, contains {@link DateResult}
-   */
-  deletDateResult(id: string): Observable<DateResult> {
-    return this.http.delete<DateResult>(API_URL + `dateResult/${id}`);
-  }
 
   /**
    * Get a socket-number

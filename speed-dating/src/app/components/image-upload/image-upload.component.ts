@@ -116,6 +116,11 @@ export class ImageUploadComponent implements OnInit {
       this.onFileSelected(imageFile);
   }
 
+  cancel() {
+    this.cropImage = false;
+    this.updateParent();
+  }
+
   /**
    * converst 64bit image string to blob 
    * @param dataURI 64bit image

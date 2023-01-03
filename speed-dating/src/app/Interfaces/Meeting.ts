@@ -1,4 +1,3 @@
-import { DateResult } from "./DateResult";
 import { Profile } from "./Profile";
 
 export interface Meeting {
@@ -6,6 +5,14 @@ export interface Meeting {
   user1: Profile,
   user2: Profile,
   table: Number,
-  user1Results: DateResult,
-  user2Results: DateResult
+  user1Results: {
+    shareDetails: boolean,
+    disInterests: Array<string>,
+    description: string
+  },
+  user2Results: {
+    shareDetails: boolean,
+    disInterests: Array<string>,
+    description: string
+  }
 }

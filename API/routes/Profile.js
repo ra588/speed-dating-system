@@ -11,7 +11,11 @@ const router = Router();
 router.route("").get((req, res) => {
   profileSchema
     .find()
-    .populate("events")
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
@@ -22,25 +26,22 @@ router.route("").get((req, res) => {
 
 // Fetches profile with specified id
 router.route("/:id").get((req, res) => {
-    profileSchema
-        .findOne({ userName: req.params.id })
-        .populate({
-            path: 'events',
-            model: 'Event',
-            populate: {
-                path: 'participants',
-                model: 'Profile'
-            }
-        })
-        .exec(function (err, profile) {
-            if (err) {
-                return res.status(404).json(err);
-            }
-            if(!profile) {
-                return res.status(401).json({ error: "Wrong username" });
-            }
-            return res.status(200).json(profile);
-        });
+  profileSchema
+    .findOne({ userName: req.params.id })
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
+    .exec(function (err, profile) {
+      if (err) {
+        return res.status(404).json(err);
+      }
+      if(!profile) {
+        return res.status(401).json({ error: "Wrong username" });
+      }
+      return res.status(200).json(profile);
+    });
 })
 // Logins the profile with the specified ID
 .post((req, res) => {
@@ -50,7 +51,11 @@ router.route("/:id").get((req, res) => {
 
   profileSchema
     .findOne({ userName: req.params.id })
-    .populate("events")
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
