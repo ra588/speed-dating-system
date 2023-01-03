@@ -17,6 +17,6 @@ export class EventRowComponent {
   }
 
   getRowHeight() {
-    return this.isExpanded ? '200px' : '30px';
+    return this.isExpanded ? '200px' : '60px';
   }
 }

@@ -1,5 +1,13 @@
 tr {
   display: block;
+  border: 1px solid black;
+  width: 70%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+p {
+  padding: 4px;
 }
 
 td {
