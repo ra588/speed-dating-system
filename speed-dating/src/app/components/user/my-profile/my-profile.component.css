@@ -28,17 +28,6 @@ body {
     margin-bottom: 5px;
 }
 
-.edit {
-    background-color: #929292;
-}
-
-.save {
-    background-color: #4CAF50;
-}
-
-.cancel {
-    background-color: crimson;
-}
 
 .buttons {
     display: flex;

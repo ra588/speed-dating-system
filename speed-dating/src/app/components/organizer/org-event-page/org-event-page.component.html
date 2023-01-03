@@ -1,25 +1,22 @@
 <section class="onbottom">
-  <aside [ngClass]="meeting != undefined? ['shade']: ''" class="formatting">
+  <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
     <div class="flex">
       <p>Current stage: {{ event?.currentStage }}</p>
-      <input
-        *ngIf="started"
-        type="button"
-        (click)="nextStage()"
-        value="CHANGE STAGE"
-      />
-      <input *ngIf="!started" type="button" (click)="start()" value="START" />
-      <input type="button" (click)="connect()" value="connect" />
-      <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+      <button *ngIf="started" (click)="nextStage()">CHANGE STAGE</button>
+      <button *ngIf="!started" class="save" (click)="start()" value="START">
+        START
+      </button>
+      <button class="save" (click)="connect()">CONNECT</button>
+      <button *ngIf="started" class="cancel" (click)="close()">CLOSE</button>
     </div>
     <div class="flex">
       <aside *ngIf="!edit">
-        <input type="button" (click)="editEvent()" value="EDIT" />
+        <button (click)="editEvent()">EDIT</button>
       </aside>
       <aside *ngIf="edit">
-        <input type="button" (click)="saveEvent()" value="SAVE" />
+        <button class="save" (click)="saveEvent()">SAVE</button>
       </aside>
-      <input type="button" value="BACK" (click)="back()" />
+      <button (click)="back()">BACK</button>
     </div>
     <div>
       <aside *ngIf="!edit">
@@ -69,15 +66,25 @@
         </tr>
       </table>
       <div>
-        <h3>Anything that  shows up here</h3>
+        <h3>Anything that shows up here</h3>
         <p>Click to remove</p>
         <ol class="border">
-          <li *ngFor="let str of happenings; index as i" value="" (click)="remove(i)">{{str}}</li>
+          <li
+            *ngFor="let str of happenings; index as i"
+            value=""
+            (click)="remove(i)"
+          >
+            {{ str }}
+          </li>
         </ol>
       </div>
     </div>
   </aside>
   <aside *ngIf="meeting != undefined">
-    <app-org-meeting-page (done)="doneWithMeeting($event)" [meeting]="meeting" [event]="event"></app-org-meeting-page>
+    <app-org-meeting-page
+      (done)="doneWithMeeting($event)"
+      [meeting]="meeting"
+      [event]="event"
+    ></app-org-meeting-page>
   </aside>
 </section>

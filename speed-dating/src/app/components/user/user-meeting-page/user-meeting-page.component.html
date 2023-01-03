@@ -16,10 +16,10 @@
       </div>
       <div class="flex">
         <p>Current stage: {{ event?.currentStage }}</p>
-        <input type="button" (click)="connect()" value="connect" />
-        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+        <button class="save" (click)="connect()">connect</button>
+        <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
         <div *ngIf="socket !== undefined">
-        <input type="button" (click)="requestNewTable()" value="Request new Table"/>
+        <button (click)="requestNewTable()">Request new Table</button>
         </div>
       </div>
     </aside>
@@ -29,6 +29,6 @@
       <app-profile-image [profile]="otherUser!!"></app-profile-image>
       <p>{{ otherUser?.description }}</p>
     </div>
-    <input type="button" (click)="clicked = false" value="close"/>
+    <button (click)="clicked = false" value="close"></button>
   </aside>
 </div>

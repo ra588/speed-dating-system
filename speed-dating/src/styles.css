@@ -1,38 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html, body { height: 100%; }
+html {
+  display: table;
+  margin: auto;
+}
 
 body {
-    margin: 0 auto;
-    background-color: #c5d5cb;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
+  display: table-cell;
+  vertical-align: middle;
+  background-color: #c5d5cb;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: black;
 }
 
-button {
-    padding: 5px;
-    border-radius: 10px;
+.border {
+  border: 2px solid gray;
+  box-shadow: black 3px 3px 5px;
 }
-@media screen and (max-width: 450px){
-    .view {
-        height: 100%;
-        position: relative;
-        max-width: 100%;
-        margin: auto;
-    }
-    
+
+/* Set a style for all buttons */
+button {
+  background-color: #929292;
+  color: white;
+  display: block;
+  padding: 8px 12px;
+  margin: 8px auto;
+  border: none;
+  cursor: pointer;
+}
+
+/* Add a hover effect for buttons */
+button:hover {
+  opacity: 0.8;
+}
+
+.edit {
+  background-color: #929292;
+}
+
+.save {
+  background-color: #4caf50;
+}
+
+.cancel {
+  background-color: crimson;
+}
+
+@media screen and (max-width: 450px) {
+  .view {
+    height: 100%;
+    position: relative;
+    max-width: 100%;
+    margin: auto;
+  }
 }
 
 @media screen and (min-width: 450px) {
-    .view {
-        height: 100%;
-        position: relative;
-        max-width: 450px;
-        margin: auto;
-    }
+  .view {
+    height: 100%;
+    position: relative;
+    max-width: 450px;
+    margin: auto;
+  }
 }

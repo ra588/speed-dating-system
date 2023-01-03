@@ -20,7 +20,7 @@
     </aside>
   </div>
   <div>
-    <input type="button" (click)="back(false)" value="BACK" />
+    <button (click)="back(false)">BACK</button>
   </div>
   <div
     class="profiles"
@@ -45,13 +45,13 @@
     <p
       #meetingTable
       [ngClass]="chosenElem1 == meetingTable ? 'clicked' : ''"
-      (click)="reloadMeetings(); chosenElem1 = meetingTable; table = true;"
+      (click)="reloadMeetings(); chosenElem1 = meetingTable; table = true"
     >
       Current Table: {{ meeting?.table }}
       <br />
       Click to change
     </p>
-    <input type="button" (click)="changeTable()" value="change table" />
+    <button (click)="changeTable()">change table</button>
     <ol *ngIf="hidden">
       <ng-container *ngFor="let table of meetingList">
         <li *ngIf="table.table != meeting!!.table">
@@ -93,7 +93,7 @@
         </li>
       </ng-container>
       <li>
-        <input type="button" (click)="save()" value="Save Selection" />
+        <button (click)="save()">Save Selection</button>
       </li>
     </ol>
   </div>
