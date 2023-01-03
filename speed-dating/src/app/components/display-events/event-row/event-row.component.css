@@ -14,7 +14,6 @@ p {
 
 td {
   padding: 8px;
-  border: 1px solid red;
 }
 
 tr:hover {
@@ -63,5 +62,13 @@ ul {
 
 .button-container {
   margin-top: 10px;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.event-header {
+  padding-top: 8px;
 }
 
