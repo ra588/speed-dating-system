@@ -26,8 +26,6 @@ export class EventRowComponent implements OnInit {
   ngOnInit(): void {
     this.connection.getProfile(this.userName).subscribe((profile: Profile) => {
       this.profile = profile;
-      console.log(this.profile)
-      console.log(this.event)
     });
   }
 
@@ -47,7 +45,21 @@ export class EventRowComponent implements OnInit {
     }
   }
 
-  editEvent(eventID: string) {
+  onEditEventClick(eventID: string) {
     this.router.navigate(['/orgEventPage', eventID]);
+  }
+
+  onJoinEventClick() {
+    for (const profile of this.event!.participants) {
+      if (this.profile!._id === profile!._id) {
+        return window.alert("You have already joined this event.")
+      }
+    }
+
+    this.event!.participants.push(this.profile!);
+
+    this.connection.putEvent(this.event!._id, this.event!).subscribe(event => {
+      console.log("Updated event");
+    })
   }
 }
