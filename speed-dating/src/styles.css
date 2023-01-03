@@ -26,7 +26,7 @@ button {
         max-width: 100%;
         margin: auto;
     }
-    
+
 }
 
 @media screen and (min-width: 450px) {
@@ -36,4 +36,8 @@ button {
         max-width: 450px;
         margin: auto;
     }
+}
+
+.center {
+  text-align: center;
 }
