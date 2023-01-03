@@ -1,18 +1,21 @@
 <tr [ngClass]="{'odd-row': (index! % 2 !== 0), 'even-row': (index! % 2 === 0)}" [ngStyle]="{'height': getRowHeight()}">
-  <p class="meeting-header">Meeting: {{ index! + 1 }}</p>
-  <td>{{ event!.location }}</td>
-  <td class="separator">|</td>
-  <td>{{ event!.date | date:'yyyy-MM-dd' }}</td>
-  <td class="separator">|</td>
-  <td>{{ event!.date | date:'HH:mm' }}</td>
+  <p class="event-header">Meeting: {{ index! + 1 }}</p>
+  <div class="event-standard-info">
+    <td>{{ event!.location }}</td>
+    <td class="separator">|</td>
+    <td>{{ event!.date | date:'yyyy-MM-dd' }}</td>
+    <td class="separator">|</td>
+    <td>{{ event!.date | date:'HH:mm' }}</td>
+  </div>
   <ng-template #expandedContent>
-    <ul>
+    <p class="participants-header">Participants:</p>
+    <ul [ngClass]="getColumnClass()">
       <li *ngFor="let participant of event!.participants">
         {{ participant.userName }}
       </li>
     </ul>
   </ng-template>
-  <td *ngIf="isExpanded" [ngTemplateOutlet]="expandedContent"></td>
+  <div *ngIf="isExpanded" [ngTemplateOutlet]="expandedContent" colspan="6"></div>
 </tr>
 
 

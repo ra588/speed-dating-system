@@ -7,14 +7,9 @@ tr {
   font-size: 14px;
 }
 
-div {
-  display: flex;
-  justify-content: center;
-
-}
-
 p {
   padding: 4px;
+  font-weight: bold;
 }
 
 td {
@@ -38,3 +33,31 @@ tr:hover {
   padding-left: 1px;
   padding-right: 1px;
 }
+
+.event-standard-info {
+  display: flex;
+  justify-content: center;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0 auto;
+}
+
+.one-column {
+  column-count: 1;
+}
+
+.two-columns {
+  column-count: 2;
+  width: 40%;
+}
+
+.three-columns {
+  column-count: 3;
+}
+
+.four-columns {
+  column-count: 4;
+}
+

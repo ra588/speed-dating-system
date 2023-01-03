@@ -9,6 +9,7 @@ import {Event} from "../../../Interfaces/Event"
 export class EventRowComponent {
   @Input() index: number | undefined;
   @Input() event: Event | undefined;
+  @Input() profileID: string = "";
 
   @HostBinding('class.expanded') isExpanded = false;
 
@@ -18,5 +19,17 @@ export class EventRowComponent {
 
   getRowHeight() {
     return this.isExpanded ? '200px' : '60px';
+  }
+
+  getColumnClass(): string {
+    if (this.event!.participants.length <= 5) {
+      return 'one-column';
+    } else if (this.event!.participants.length <= 10) {
+      return 'two-columns';
+    } else if (this.event!.participants.length <= 15) {
+      return 'three-columns';
+    } else {
+      return 'four-columns';
+    }
   }
 }
