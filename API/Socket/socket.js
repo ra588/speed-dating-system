@@ -46,6 +46,7 @@ class SocketHandler {
    */
   connect() {
     this.#server.on("connection", (socket) => {
+      if(!this.#orgSocket) this.#orgSocket = socket;
       // console.log(socket);
       // this.#stream.push(socket);
       new Observable((e) => e.next(socket)).subscribe(this.#connections);
@@ -71,9 +72,6 @@ class SocketHandler {
     new Observable((em) => {
       socket.on("message", (msg) => {
         var new_msg = JSON.parse(msg);
-        if(!this.#orgSocket && new_msg.name == this.#event.organizer._id) {
-          this.#orgSocket = socket;
-        }
         switch (new_msg.code) {
           case START:
             em.next(new_msg);

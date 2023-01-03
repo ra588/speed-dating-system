@@ -33,6 +33,7 @@ import { RateMeetingComponent } from './components/user/rate-meeting/rate-meetin
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +61,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
     ImageUploadComponent,
     ShareContactComponent,
     ShowMatchesComponent,
+    UserMeetingPageComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],

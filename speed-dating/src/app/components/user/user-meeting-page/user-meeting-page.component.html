@@ -1,0 +1,34 @@
+<div class="view">
+  <section [ngClass]="clicked? 'shade': ''" class="onbottom">
+    <aside class="formatting">
+      <div>
+        <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
+      </div>
+      <div>
+        <aside>
+          <app-display-tables
+            *ngIf="event?.tables != undefined && meeting"
+            [tables]="event?.tables"
+            [chosenIndex]="meeting.table.valueOf()"
+            (tableIndex)="clickedIndex($event)"
+          ></app-display-tables>
+        </aside>
+      </div>
+      <div class="flex">
+        <p>Current stage: {{ event?.currentStage }}</p>
+        <input type="button" (click)="connect()" value="connect" />
+        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+        <div *ngIf="socket !== undefined">
+        <input type="button" (click)="requestNewTable()" value="Request new Table"/>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <aside *ngIf="clicked" class="intop">
+    <div>
+      <app-profile-image [profile]="otherUser!!"></app-profile-image>
+      <p>{{ otherUser?.description }}</p>
+    </div>
+    <input type="button" (click)="clicked = false" value="close"/>
+  </aside>
+</div>
