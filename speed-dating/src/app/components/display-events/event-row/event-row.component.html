@@ -1,11 +1,11 @@
 <tr [ngClass]="{'odd-row': (index! % 2 !== 0), 'even-row': (index! % 2 === 0)}" [ngStyle]="{'height': getRowHeight()}">
   <p class="meeting-header">Meeting: {{ index! + 1 }}</p>
   <div>
-    <td class="meeting-data">{{ event!.location }}</td>
+    <td>{{ event!.location }}</td>
     <td class="separator">|</td>
-    <td class="meeting-data">{{ event!.date | date:'yyyy-MM-dd' }}</td>
+    <td>{{ event!.date | date:'yyyy-MM-dd' }}</td>
     <td class="separator">|</td>
-    <td class="meeting-data">{{ event!.date | date:'HH:mm' }}</td>
+    <td>{{ event!.date | date:'HH:mm' }}</td>
   </div>
 </tr>
 
