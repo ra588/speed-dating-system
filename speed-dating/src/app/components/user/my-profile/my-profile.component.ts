@@ -28,24 +28,7 @@ export class MyProfileComponent implements OnInit {
      * by adding "/<userName>" to the route the
      * user will be able to see and edit theire profile
      */
-    const param = this.route.snapshot.paramMap;
-    const userName = param.get("userName");
-    if (userName !== null) {
-      this.connection
-      .getProfile(userName)
-      .subscribe((res) => {
-        this.profile = res;
-        this.intrests = res.interests;
-      });
-    } else {
-      console.log("error, no profile found, running default profile")
-      this.connection
-      .getProfile('carl')
-      .subscribe((res) => {
-        this.profile = res;
-        this.intrests = res.interests;
-      });
-    }
+    this.getProfile();
   }
 
   /**
@@ -78,8 +61,17 @@ export class MyProfileComponent implements OnInit {
     if (this.intrests.length < 3 && index === -1) {
       this.intrests.push(intres)
     } else {
-      // alrt that intres is allready added
-      console.log(intres)
+      alert("You already got this intres")
+    }
+  }
+
+  /**
+   * change sex
+   * @param sex sex
+   */
+  changeSex(sex: string) {
+    if (this.profile !== null) {
+      this.profile.sex = sex;
     }
   }
 
@@ -99,6 +91,42 @@ export class MyProfileComponent implements OnInit {
     if (this.profile && this.profile._id) {
       this.connection.putProfile(this.profile._id, this.profile).subscribe()
     }
+    alert("Profile saved")
   }
 
+  /**
+   * restore profile
+   */
+  cancel() {
+    this.edit = false;
+    this.getProfile();
+  }
+
+  /**
+   * fetches profile from database
+   */
+  getProfile() {
+    /**
+     * by adding "/<userName>" to the route the
+     * user will be able to see and edit theire profile
+     */
+    const param = this.route.snapshot.paramMap;
+    const userName = param.get("userName");
+    if (userName !== null) {
+      this.connection
+      .getProfile(userName)
+      .subscribe((res) => {
+        this.profile = res;
+        this.intrests = res.interests;
+      });
+    } else {
+      console.log("error, no profile found, running default profile")
+      this.connection
+      .getProfile('carl')
+      .subscribe((res) => {
+        this.profile = res;
+        this.intrests = res.interests;
+      });
+    }
+  }
 }

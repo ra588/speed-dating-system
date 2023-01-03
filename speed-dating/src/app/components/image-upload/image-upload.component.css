@@ -28,9 +28,15 @@ input {
   
 button {
     margin: auto;
-    background-color: #4CAF50;
     color: white;
-    
+}
+
+.save {
+    background-color: #4CAF50;
+}
+
+.cancel {
+    background-color: crimson;
 }
 
 .image-upload-container {

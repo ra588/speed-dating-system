@@ -118,4 +118,17 @@ export class RateMeetingComponent {
       }
     })
   }
+
+  /**
+   * empty restore fields
+   */
+  cancel() {
+    const dislike = document.getElementById("dislike") as HTMLInputElement
+    const contact = document.getElementById("contact") as HTMLInputElement
+    dislike.checked = false;
+    contact.checked = false;
+    this.dislike = false;
+    this.disintrests = [];
+    this.description = "";
+  }
 }

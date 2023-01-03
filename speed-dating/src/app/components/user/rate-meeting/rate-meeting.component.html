@@ -16,8 +16,9 @@
                 <p>Describe date</p>
                 <textarea name="description" placeholder="describe your impressions of the date..." [(ngModel)]="description"></textarea>
             </div>
-            <div class="saveRating">
-                <button (click)="saveRating()">SAVE</button>
+            <div class="buttons">
+                <button mat-button class="save" (click)="saveRating()">SAVE</button>
+                <button mat-button class="cancel" (click)="cancel()">CANCEL</button>
             </div>
         </div>
     </body>
