@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ImageCropperModule } from 'ngx-image-cropper';
@@ -9,7 +8,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TableListComponent } from './Tables/table-list/table-list.component';
@@ -20,7 +18,6 @@ import { MeetingInfoComponent } from './components/user/meeting-info/meeting-inf
 import { ProfileInfoComponent } from './components/user/profile-info/profile-info.component';
 import { InterestsComponent } from './components/user/interests/interests.component';
 import { MeetingTableComponent } from './components/user/meeting-table/meeting-table.component';
-import { EventComponent } from './components/organizer/event/event.component';
 import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
@@ -34,7 +31,6 @@ import { RateMeetingComponent } from './components/user/rate-meeting/rate-meetin
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { ChunkPipe } from './pipes/chunk.pipe';
 import { AllEventsComponent } from './components/display-events/all-events/all-events.component';
-import { EditEventComponent } from './components/organizer/edit-event/edit-event.component';
 import { EventRowComponent } from './components/display-events/event-row/event-row.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -49,11 +45,11 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     ImageUploadComponent,
     LoginComponent,
     RegisterComponent,
+    EventRowComponent,
     MeetingInfoComponent,
     ProfileInfoComponent,
     InterestsComponent,
     MeetingTableComponent,
-    EventComponent,
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
@@ -68,7 +64,6 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     DisplayEventsComponent,
     ChunkPipe,
     AllEventsComponent,
-    EditEventComponent,
     OrgMeetingPageComponent,
     ImageUploadComponent,
     ShareContactComponent,
