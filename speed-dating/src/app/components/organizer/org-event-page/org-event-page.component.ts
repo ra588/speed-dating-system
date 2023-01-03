@@ -251,7 +251,7 @@ export class OrgEventPageComponent implements OnInit {
     this.meeting = undefined;
     if (!changed) return;
     if (this.socket) {
-      this.socket.sendMessage(baseMessage);
+      this.socket.updateInformation(this.message);
     } else {
       this.getEvent();
     }

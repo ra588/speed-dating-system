@@ -106,6 +106,11 @@ export class Socket {
     this.internalSendMessage(token);
   }
 
+  public updateInformation(token: Message) {
+    token.code = Codes.NONE;
+    this.internalSendMessage(token);
+  }
+
   /**
    * Used to close the socket
    */
