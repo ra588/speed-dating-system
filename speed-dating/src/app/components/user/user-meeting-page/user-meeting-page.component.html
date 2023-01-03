@@ -1,5 +1,5 @@
 <div class="view">
-  <section [ngClass]="clicked? 'shade': ''" class="onbottom">
+  <section [ngClass]="clicked ? 'shade' : ''" class="onbottom">
     <aside class="formatting">
       <div>
         <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
@@ -19,16 +19,21 @@
         <button class="save" (click)="connect()">connect</button>
         <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
         <div *ngIf="socket !== undefined">
-        <button (click)="requestNewTable()">Request new Table</button>
+          <button (click)="requestNewTable()">Request new Table</button>
         </div>
       </div>
     </aside>
   </section>
-  <aside *ngIf="clicked" class="intop">
-    <div>
-      <app-profile-image [profile]="otherUser!!"></app-profile-image>
-      <p>{{ otherUser?.description }}</p>
-    </div>
-    <button (click)="clicked = false" value="close"></button>
+  <aside *ngIf="clicked" class="intop border">
+    <table>
+      <tr>
+        <img src="{{otherUser?.picture}}" alt="{{otherUser?.name}}"/>
+        <h3>Description</h3>
+        <p>{{ otherUser?.description }}</p>
+      </tr>
+      <tr>
+        <button (click)="clicked = false" class="edit">CLOSE</button>
+      </tr>
+    </table>
   </aside>
 </div>
