@@ -14,8 +14,19 @@
         {{ participant.userName }}
       </li>
     </ul>
+    <ng-template #joinEventButton>
+      <!-- Display the "Join Event" button here -->
+      <button>Join Event</button>
+    </ng-template>
+    <ng-template #editEventButton>
+      <!-- Display the "Edit Event" button here -->
+      <button>Edit Event</button>
+    </ng-template>
+    <div *ngIf="event && profile && event.organizer !== profile._id" [ngTemplateOutlet]="joinEventButton" class="button-container"></div>
+    <div *ngIf="event && profile && event.organizer === profile._id" [ngTemplateOutlet]="editEventButton" class="button-container"></div>
   </ng-template>
   <div *ngIf="isExpanded" [ngTemplateOutlet]="expandedContent" colspan="6"></div>
 </tr>
+
 
 

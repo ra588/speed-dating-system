@@ -1,5 +1,5 @@
 <table>
   <tbody>
-    <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [ngClass]="getEventColor(event)"></app-event-row>
+    <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [userName]="profile!.userName" [ngClass]="getEventColor(event)"></app-event-row>
   </tbody>
 </table>
