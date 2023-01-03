@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
-import { Event } from 'src/app/Interfaces/Event';
 import { Meeting } from 'src/app/Interfaces/Meeting';
 
 @Component({
