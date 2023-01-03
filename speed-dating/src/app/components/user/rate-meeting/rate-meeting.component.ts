@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
-import { DateResult } from 'src/app/Interfaces/DateResult';
+import { Event } from 'src/app/Interfaces/Event';
+import { Meeting } from 'src/app/Interfaces/Meeting';
 
 @Component({
   selector: 'app-rate-meeting',
@@ -13,12 +14,13 @@ export class RateMeetingComponent {
   constructor(private api: Connection,
     private route: ActivatedRoute) { }
 
-  //dateResult
-  dateResult: DateResult | null = null;
-
   //profiles
   currentProfile: Profile | null = null;
   matchProfile: Profile | null = null;
+
+  //meetings
+  meetings: Array<Meeting> = [];
+  currentMeeting: Meeting | null = null;
 
   //show interests
   dislike: boolean = false;
@@ -37,26 +39,24 @@ export class RateMeetingComponent {
     const param = this.route.snapshot.paramMap;
     const userName1 = param.get("userName1");
     const userName2 = param.get("userName2");
-    if (userName1 !== null && userName2 !== null) {
-      this.api
-        .getProfile(userName1)
-        .subscribe((res) => {
-          this.currentProfile = res;
-        });
-        this.api
-        .getProfile(userName2)
-        .subscribe((res) => {
-          console.log(res)
-          this.matchProfile = res;
-      });
+    const eventID = param.get("eventID");
+    if (userName1 !== null && userName2 !== null && eventID !== null) {
+      this.api.getProfile(userName1)
+        .subscribe((res) => {this.currentProfile = res;});
+      this.api.getProfile(userName2)
+        .subscribe((res) => {this.matchProfile = res;});
+      this.api.getEvent(eventID)
+        .subscribe(res => this.meetings = res.meetings)
     } else {
       console.log("error, no profile found, running default profile")
       this.api
         .getProfile('anton')
        .subscribe((res) => (this.currentProfile = res));
       this.api
-        .getProfile('petricia')
+        .getProfile('amelia')
         .subscribe((res) => (this.matchProfile = res));
+      this.api.getEvent("639448cc504b35e613e02655")
+        .subscribe(res => this.meetings = res.meetings)
     }
   }
   
@@ -75,7 +75,6 @@ export class RateMeetingComponent {
         this.disintrests.splice(index, 1);
       }
     }
-    console.log(this.disintrests);
   }
 
   // boolean if the user disliked any of the intrests
@@ -89,34 +88,35 @@ export class RateMeetingComponent {
   }
 
   /**
-   * Stores the rated results
-   * updates current result if it allready exsits
-   * Stores the returned result in "this.dateResult" with _id
-   * for the result
+   * Saves the rating for the meeting
    */
-  saveRating() {
+  saveRating()  {
+    this.getCurrentMeeting()
+    
     if (this.currentProfile === null) {
       console.log("error: profile dont exists")
-    } else if (this.dateResult === null) {
-      this.dateResult = {
-        _id: "",
-        user: this.currentProfile,
-        disinterests: this.disintrests,
-        shareDetails: this.shareContact,
-        description: this.description
-      }
-      this.api.postDateResult(this.dateResult).subscribe(res => this.dateResult = res)
-      alert("Saved date description")
+    } else if (this.currentMeeting !== null){
+      this.currentMeeting.user1Results.shareDetails = this.shareContact;
+      this.currentMeeting.user1Results.disInterests = this.disintrests;
+      this.currentMeeting.user1Results.description = this.description;
+      this.api.putMeeting(this.currentMeeting._id, this.currentMeeting).subscribe()
     } else {
-      this.dateResult = {
-        _id: this.dateResult._id,
-        user: this.currentProfile,
-        disinterests: this.disintrests,
-        shareDetails: this.shareContact,
-        description: this.description
-      }
-      this.api.putDateResult(this.dateResult._id, this.dateResult).subscribe(res => this.dateResult = res)
-      alert("Updated date description")
+      alert("No meeting exists between participants")
     }
+    alert("Information saved")
+  }
+
+  /**
+   * gets the meeting for the current users
+   */
+  getCurrentMeeting() {
+    this.meetings.forEach(m => {
+      if (this.currentProfile?._id === m.user1._id && 
+        this.matchProfile?._id === m.user2._id || 
+        this.matchProfile?._id === m.user1._id &&
+        this.currentProfile?._id === m.user2._id) {
+          this.currentMeeting = m
+      }
+    })
   }
 }

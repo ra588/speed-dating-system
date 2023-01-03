@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Meeting } from 'src/app/Interfaces/Meeting';
-import { DateResult } from 'src/app/Interfaces/DateResult';
 
 @Component({
   selector: 'app-show-matches',
@@ -11,7 +10,7 @@ import { DateResult } from 'src/app/Interfaces/DateResult';
 export class ShowMatchesComponent {
   @Input() profile: Profile | null = null;
   @Input() meeting: Meeting | null = null;
-  shareDetails: boolean = false;
+  shareDetails: Boolean = false;
   
 
   constructor() { }
