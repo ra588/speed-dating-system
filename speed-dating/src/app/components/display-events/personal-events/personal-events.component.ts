@@ -32,7 +32,7 @@ export class PersonalEventsComponent implements OnInit {
   deleteEvent(event: Event) {
     if (this.profile !== null && event.organizer === this.profile) {
       this.connection.deletEvent(event._id).subscribe(res => {
-        this.personalEvents = this.personalEvents.filter(e => e !== event);  // delete the event locally direcetly so the page does not need to be reloaded
+        this.personalEvents = this.personalEvents.filter(e => e !== event);  // delete the event locally directly so the page does not need to be reloaded
       });
     } else {
       window.alert("You do not have permissionn to delete the event.")
@@ -47,6 +47,6 @@ export class PersonalEventsComponent implements OnInit {
   }
 
   editEvent(event: Event) {
-    this.router.navigate(['/edit-event', event._id]);
+    this.router.navigate(['/orgEventPage', event._id]);
   }
 }

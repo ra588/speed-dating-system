@@ -1,0 +1,12 @@
+<tr>
+  <td>{{ index! + 1 }}</td>
+  <td>{{ event!.location }}</td>
+  <td>{{ event!.map }}</td>
+  <td>{{ event!.date | date:'yyyy-MM-dd' }}</td>
+  <td>
+    <ng-container *ngFor="let participant of event!.participants; index as i">
+      {{ participant.userName }}
+      <ng-container *ngIf="i < event!.participants.length - 1">, </ng-container>
+    </ng-container>
+  </td>
+</tr>

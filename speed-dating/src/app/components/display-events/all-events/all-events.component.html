@@ -9,15 +9,6 @@
   </tr>
   </thead>
   <tbody>
-  <tr *ngFor="let event of events; index as i" [ngClass]="getEventColor(event)">
-    <td>{{ i + 1 }}</td>
-    <td>{{ event.location }}</td>
-    <td>{{ event.map }}</td>
-    <td>{{ event.date | date:'yyyy-MM-dd' }}</td>
-    <td>
-      <ng-container *ngFor="let participant of event.participants; index as i">{{ participant.userName }}<ng-container *ngIf="i < event.participants.length - 1">, </ng-container>
-      </ng-container>
-    </td>
-  </tr>
+    <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [ngStyle]="{'height': getRowHeight()}" [ngClass]="getEventColor(event)"></app-event-row>
   </tbody>
 </table>
