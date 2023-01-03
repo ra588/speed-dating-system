@@ -1,14 +1,5 @@
 <table>
-  <thead>
-  <tr>
-    <td></td>
-    <td>Location</td>
-    <td>Map</td>
-    <td>Date</td>
-    <td>Participants</td>
-  </tr>
-  </thead>
   <tbody>
-    <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [ngStyle]="{'height': getRowHeight()}" [ngClass]="getEventColor(event)"></app-event-row>
+    <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [ngClass]="getEventColor(event)"></app-event-row>
   </tbody>
 </table>

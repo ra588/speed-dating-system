@@ -46,8 +46,4 @@ export class AllEventsComponent implements OnInit {
     const date2 = new Date(event2.date).getTime();
     return date1 - date2;
   }
-
-  getRowHeight() {
-      return this.isExpanded ? '50px' : '30px';
-  }
 }

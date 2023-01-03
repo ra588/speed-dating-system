@@ -15,4 +15,8 @@ export class EventRowComponent {
   @HostListener('click') onClick() {
     this.isExpanded = !this.isExpanded;
   }
+
+  getRowHeight() {
+    return this.isExpanded ? '200px' : '30px';
+  }
 }

@@ -1,4 +1,4 @@
-<tr>
+<tr [ngClass]="{'odd-row': (index! % 2 !== 0), 'even-row': (index! % 2 === 0)}" [ngStyle]="{'height': getRowHeight()}">
   <td>{{ index! + 1 }}</td>
   <td>{{ event!.location }}</td>
   <td>{{ event!.map }}</td>

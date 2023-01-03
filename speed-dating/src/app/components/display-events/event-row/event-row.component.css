@@ -1,3 +1,20 @@
-.expanded {
-  height: 200px;
+tr {
+  display: block;
 }
+
+td {
+  padding: 8px;
+}
+
+tr:hover {
+  cursor: pointer;
+}
+
+.odd-row {
+  background-color: #eee;
+}
+
+.even-row {
+  background-color: #ddd;
+}
+
