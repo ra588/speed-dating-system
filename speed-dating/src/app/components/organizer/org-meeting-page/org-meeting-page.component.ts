@@ -27,7 +27,7 @@ export class OrgMeetingPageComponent implements OnInit {
 
   meetingList: Array<Meeting> | undefined;
 
-  constructor(private conn: Connection, private currentRoute: ActivatedRoute) {}
+  constructor(private conn: Connection, private currentRoute: ActivatedRoute) { }
 
   /**
    * Fetches the meeting
@@ -91,7 +91,13 @@ export class OrgMeetingPageComponent implements OnInit {
   public temp2: Profile | undefined;
   public meetingNumber: string | undefined;
 
-  private reloadMeetings(): void {
+  public tableIndex: Number = -1;
+  public table: boolean = false;
+
+  /**
+    * Used to reload any meeting-switch-related variables
+    */
+  reloadMeetings(): void {
     this.choice1 = true;
     this.choice2 = true;
     this.temp2 = undefined;
@@ -107,28 +113,54 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   /**
+   * Used to reset the table-information to default
+   */
+  resetTable(): void {
+    this.table = false;
+    this.tableIndex = -1;
+    this.chosenElem2 = undefined;
+  }
+
+  /**
    * Used to save and change the participants
    * First checks if the first put goes through, and then does the next one
    */
   save(): void {
-    if (!this.temp2 && !this.meetingNumber) {
-      console.log(this.temp2, this.meetingNumber);
+    if (this.tableIndex != -1 && this.table) {
+      console.log(this.table, this.tableIndex);
+      //     var otherMeet = this.event?.meetings.find(
+      //       (a) => a.table == this.tableIndex
+      //     );
+      //     if(!otherMeet) return;
+      //     var tempTable = otherMeet.table;
+      //     otherMeet.table = this.meeting!!.table;
+      //     console.log(tempTable);
+      //     // this.conn.putMeeting(otherMeet._id, otherMeet).subscribe({
+      //     //   next: (data) => {
+      //     //     this.meeting!!.table = tempTable;
+      //     //     this.conn
+      //     //       .putMeeting(this.meeting!!._id, this.meeting!!)
+      //     //       .subscribe({});
+      //     //   },
+      //     // });
     }
-
-    this.choices(this.choice1, this.choice2).subscribe({
-      next: () => {
-        this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
-          next: () => {
-            this.changeTable();
-            this.back(true);
-          },
-          error: (err) => {
-            console.log('Could not put the meeting itself', err);
-          },
-        });
-      },
-      error: (err) => console.log('Could not put the choices', err),
-    });
+    if (this.temp2 && this.meetingNumber && !this.table) {
+      console.log(this.temp2, this.meetingNumber);
+      //     this.choices(this.choice1, this.choice2).subscribe({
+      //       next: () => {
+      //         this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
+      //           next: () => {
+      //             this.changeTable();
+      //             this.back(true);
+      //           },
+      //           error: (err) => {
+      //             console.log('Could not put the meeting itself', err);
+      //           },
+      //         });
+      //       },
+      //       error: (err) => console.log('Could not put the choices', err),
+      //     });
+    }
   }
 
   /**

@@ -3,8 +3,8 @@
   <div
     class="profiles"
     #option1
-    [ngClass]="chosenElem1==option1? 'clicked': ''"
-    (click)="chosenElem1 = option1; choice1 = true;"
+    [ngClass]="chosenElem1 == option1 ? 'clicked' : ''"
+    (click)="resetTable(); chosenElem1 = option1; choice1 = true"
   >
     <img
       src="{{ meeting?.user1?.picture }}"
@@ -25,8 +25,8 @@
   <div
     class="profiles"
     #option2
-    [ngClass]="chosenElem1==option2? 'clicked': ''"
-    (click)="choice1 = false; chosenElem1 = option2"
+    [ngClass]="chosenElem1 == option2 ? 'clicked' : ''"
+    (click)="resetTable(); choice1 = false; chosenElem1 = option2"
   >
     <img
       src="{{ meeting?.user2?.picture }}"
@@ -42,15 +42,33 @@
     </aside>
   </div>
   <div>
-    <p>Current Table: {{ meeting?.table }}</p>
+    <p
+      #meetingTable
+      [ngClass]="chosenElem1 == meetingTable ? 'clicked' : ''"
+      (click)="reloadMeetings(); chosenElem1 = meetingTable; table = true;"
+    >
+      Current Table: {{ meeting?.table }}
+      <br />
+      Click to change
+    </p>
     <input type="button" (click)="changeTable()" value="change table" />
     <ol *ngIf="hidden">
       <ng-container *ngFor="let table of meetingList">
         <li *ngIf="table.table != meeting!!.table">
           <p
-            #user1
-            [ngClass]="chosenElem2 == user1? 'clicked': ''"
+            #table1
+            [ngClass]="chosenElem2 == table1 ? 'clicked' : ''"
             (click)="
+              reloadMeetings(); chosenElem2 = table1; tableIndex = table.table
+            "
+          >
+            Table: {{ table.table }}
+          </p>
+          <p
+            #user1
+            [ngClass]="chosenElem2 == user1 ? 'clicked' : ''"
+            (click)="
+              resetTable();
               temp2 = table.user1;
               meetingNumber = table._id;
               choice2 = true;
@@ -61,8 +79,9 @@
           </p>
           <p
             #user2
-            [ngClass]="chosenElem2 == user2? 'clicked': ''"
+            [ngClass]="chosenElem2 == user2 ? 'clicked' : ''"
             (click)="
+              resetTable();
               temp2 = table.user2;
               meetingNumber = table._id;
               choice2 = false;
@@ -74,7 +93,7 @@
         </li>
       </ng-container>
       <li>
-        <input (click)="save()" value="Save Selection" />
+        <input type="button" (click)="save()" value="Save Selection" />
       </li>
     </ol>
   </div>

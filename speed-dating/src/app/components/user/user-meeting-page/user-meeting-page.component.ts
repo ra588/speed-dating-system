@@ -183,13 +183,6 @@ export class UserMeetingPageComponent implements OnInit {
   }
 
   /**
-   * Used to request a new meeting
-   */
-  requestNewMeeting(): void {
-    this.socket?.changeMeeting(this.message);
-  }
-
-  /**
    * Used to navigate back from the page
    */
   back(): void {
