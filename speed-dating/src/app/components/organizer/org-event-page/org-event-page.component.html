@@ -34,16 +34,17 @@
       </aside>
     </div>
     <div *ngIf="!edit">
-      <table class="border">
+      <table class="border sizer">
         <tr>
-          <th>name</th>
-          <th>information</th>
+          <th class="sizer">name</th>
+          <th class="sizer">information</th>
         </tr>
-        <tr *ngFor="let profile of profiles">
-          <td>{{ profile.name }}</td>
-          <td>
-            <span class="spanner border" (click)="showHide(elem)">
-              <span #elem class="hidden">
+        <tr *ngFor="let profile of profiles" (click)="showHide(elem)" class="carder">
+          <td class="center">{{ profile.name }}</td>
+          <td class="center">
+            <span class="spanner">
+              <p [ngClass]="elem.id == clickedElem.id? 'hidden': ''">Click to show</p>
+              <span #elem [ngClass]="elem.id == clickedElem.id? '': 'hidden'" id="{{profile.userName}}">
                 <ul>
                   <li>
                     Description:

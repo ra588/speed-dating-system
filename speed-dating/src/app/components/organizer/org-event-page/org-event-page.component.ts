@@ -66,11 +66,11 @@ export class OrgEventPageComponent implements OnInit {
           break;
         case Codes.NEW_TABLE:
           var name = this.event?.participants.find((a) => a._id == data.name);
-          this.happenings.push(`${name?.name}:  Wants new Table`)
+          this.happenings.push(`${name?.name}:  Wants new Table`);
           break;
         case Codes.NEW_MEETING:
           var name = this.event?.participants.find((a) => a._id == data.name);
-          this.happenings.push(`${name?.name}:  Wants new Meeting`)
+          this.happenings.push(`${name?.name}:  Wants new Meeting`);
           break;
         default:
           break;
@@ -168,13 +168,22 @@ export class OrgEventPageComponent implements OnInit {
     this.socket?.changeMeetingStage(message);
   }
 
+  public clickedElem: any = {id: "NONE"};
+
   /**
    * Used to hide and show an element that is clicked
    * @param elem is the element to hide or show
    */
   showHide(elem: any): void {
-    if (elem.classList.contains('hidden')) elem.classList = '';
-    else elem.classList += 'hidden';
+    if(this.clickedElem.id == "NONE") {
+      this.clickedElem = elem;
+    } else {
+      if(this.clickedElem.id == elem.id) {
+        this.clickedElem = {id: "NONE"};
+      } else {
+        this.clickedElem = elem;
+      }
+    }
   }
 
   /**

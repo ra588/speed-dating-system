@@ -2,16 +2,6 @@
   height: 30vh;
 }
 
-.intop {
-  z-index: 10;
-  position: absolute;
-  top: 2vh;
-  left: 0;
-  width: 100%;
-  height: 70vh;
-  display: grid;
-  grid: none / auto auto;
-}
 
 .grid {
   border: 25px solid #00000000
