@@ -32,7 +32,6 @@ import { RateMeetingComponent } from './components/user/rate-meeting/rate-meetin
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { ChunkPipe } from './pipes/chunk.pipe';
 import { AllEventsComponent } from './components/display-events/all-events/all-events.component';
-import { PersonalEventsComponent } from './components/display-events/personal-events/personal-events.component';
 import { EditEventComponent } from './components/organizer/edit-event/edit-event.component';
 import { EventRowComponent } from './components/display-events/event-row/event-row.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
@@ -66,7 +65,6 @@ import {OrgMeetingPageComponent} from "./components/organizer/org-meeting-page/o
     DisplayEventsComponent,
     ChunkPipe,
     AllEventsComponent,
-    PersonalEventsComponent,
     EditEventComponent,
     OrgMeetingPageComponent,
     EventRowComponent
