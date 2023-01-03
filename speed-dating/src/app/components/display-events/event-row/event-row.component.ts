@@ -56,6 +56,10 @@ export class EventRowComponent implements OnInit {
       }
     }
 
+    if (!window.confirm("Are you sure you want to join this event?")) {
+      return;  // aborts if the user cancels the quest
+    }
+
     this.event!.participants.push(this.profile!);
 
     this.connection.putEvent(this.event!._id, this.event!).subscribe(event => {
