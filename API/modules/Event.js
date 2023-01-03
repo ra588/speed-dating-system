@@ -18,6 +18,7 @@ var eventSchema = new Schema({
     width: Number,
     height: Number
   },
+  organizer: { type: _Schema.Types.ObjectId, ref: 'Profile' },
   currentStage: Number,
   map: String,
   socket: Number,
