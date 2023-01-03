@@ -17,20 +17,25 @@ export class Socket {
    * Constructor for the class
    * @param socket is the socket-number to use
    * @param listener is the listener that will listen to the incoming messages from the socket
-   * All messages come as {@link Message} objects
+   *        All messages come as {@link Message} objects
    */
   constructor(socket: Number, listener: Observer<Message>) {
     const address = AppConstants.localWS + `:${socket}`;
     this.client = new WebsocketBuilder(address)
-      .onOpen((_i: any) => {
+      .onOpen((_i) => {
         this.messageObservable.subscribe(listener);
       })
-      .onMessage((_i: any, msg: { data: { toString: () => string; }; }) => {
+      .onMessage((_i, msg) => {
         const gotten_message: Message = JSON.parse(msg.data.toString());
         this.messageObservable.next(gotten_message);
       })
-      .onClose((_i: any, _: any) => {
-        const userAgent = navigator.userAgent.toLowerCase();
+      .onClose((_i, _) => {
+        this.messageObservable.next({
+          name: '',
+          message: '',
+          stage: 0,
+          code: Codes.END,
+        });
       })
       .withBackoff(new ConstantBackoff(1000))
       .build();
@@ -80,6 +85,24 @@ export class Socket {
    */
   public endMeeting(token: Message) {
     token.code = Codes.END;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used by a user to change table
+   * @param token - any other information to send
+   */
+  public changeTable(token: Message) {
+    token.code = Codes.NEW_TABLE;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used by a user to change meeting
+   * @param token - any other information to send
+   */
+  public changeMeeting(token: Message) {
+    token.code = Codes.NEW_MEETING;
     this.internalSendMessage(token);
   }
 

@@ -1,6 +1,15 @@
 .formatting {
   display: grid;
-  grid: 75% 25% / 75% 25%;
+  grid: 90% 10% / 90% 10%;
+}
+
+.onbottom {
+  position: relative;
+  z-index: 1;
+}
+
+.shade {
+  filter: blur(5px)
 }
 
 .flex {

@@ -9,15 +9,24 @@ import { ShareContactComponent } from './components/user/share-contact/share-con
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { OrgEventPageComponent } from './components/organizer/org-event-page/org-event-page.component';
 import {EditEventComponent} from "./components/organizer/edit-event/edit-event.component";
+import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
-  { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
+  { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
+  { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
+  { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
   { path: 'all-events/:profile', component: AllEventsComponent },
   { path: 'personal-events/:profile', component: PersonalEventsComponent },
+  { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
+  { path: 'rateMeeting/:userName1/:userName2', component: RateMeetingComponent },
+  { path: 'myProfile/:userName', component: MyProfileComponent },
+  { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
+  
   { path: 'tableTemplate', component: TableTemplateComponent },
   { path: 'edit-event/:eventID', component: EditEventComponent }
 ];
@@ -26,4 +35,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

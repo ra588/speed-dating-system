@@ -1,12 +1,29 @@
-.profile {
-    height: 300px;
-    width: 300px;
+@media screen and (min-width: 300px) {
+    .profile {
+        height: 300px;
+        width: 300px;
+        margin: auto;
+    }
+    
+    .profileImage {
+        width: 300px;
+        height: 300px;
+        text-align: center;
+    }    
 }
 
-.profileImage {
-    width: 300px;
-    height: 300px;
-    text-align: center;
+@media screen and (max-width: 300px) {
+    .profile {
+        height: 90vw;
+        width: 90vw;
+        margin: auto;
+    }
+    
+    .profileImage {
+        width: 90vw;
+        height: 90vw;
+        text-align: center;
+    }
 }
 
 img {
@@ -15,11 +32,9 @@ img {
     border-radius: 50%;
 }
 
-p {
+p, input {
     margin-top: 5px;
     text-transform: capitalize;
     font-size: 20px;
-    font-weight: bold;
     text-align: center;
-    font-family: 'Open Sans', sans-serif;
 }
