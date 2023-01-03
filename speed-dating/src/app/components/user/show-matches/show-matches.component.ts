@@ -10,7 +10,7 @@ import { Meeting } from 'src/app/Interfaces/Meeting';
 export class ShowMatchesComponent {
   @Input() profile: Profile | null = null;
   @Input() meeting: Meeting | null = null;
-  shareDetails: Boolean = false;
+  shareDetails: boolean = false;
   
 
   constructor() { }
@@ -21,10 +21,10 @@ export class ShowMatchesComponent {
   ngOnInit(): void {
     if (this.profile !== null && this.meeting !== null) {
       if (this.meeting.user1._id === this.profile._id) {
-        this.shareDetails = this.meeting.user1Results.shareDetails;
+        this.shareDetails = this.meeting.user2Results.shareDetails;
       }
       if (this.meeting.user2._id === this.profile._id) {
-        this.shareDetails = this.meeting.user2Results.shareDetails;
+        this.shareDetails = this.meeting.user1Results.shareDetails;
       }
     }
   }
@@ -37,11 +37,10 @@ export class ShowMatchesComponent {
     if (this.profile !== null && this.meeting !== null) {
       let e = event.checked === true? true: false
       if (this.meeting.user1._id === this.profile._id) {
-        this.meeting.user1Results.shareDetails = e;
-
+        this.meeting.user2Results.shareDetails = e;
       }
       if (this.meeting.user2._id === this.profile._id) {
-        this.meeting.user2Results.shareDetails = e;
+        this.meeting.user1Results.shareDetails = e;
       }
     }
   }

@@ -11,7 +11,6 @@ import { Meeting } from 'src/app/Interfaces/Meeting';
 })
 export class ShareContactComponent {
 
-  currentProfile: Profile | null = null;
   profiles: Array<Profile> = [];
   meeting: Array<Meeting> = [];
 
@@ -29,16 +28,15 @@ export class ShareContactComponent {
     const eventID = param.get("eventID");
     if (userName !== null && eventID !== null) {
       this.api.getProfile(userName)
-        .subscribe(res => this.currentProfile = res);
-      this.api.getEvent(eventID)
-        .subscribe(res => this.getProfiles(res.meetings))
+        .subscribe(profile =>
+          this.api.getEvent(eventID)
+            .subscribe(event => this.getProfiles(event.meetings, profile)));
     } else {
       console.log("error, no profile found, running default profile")
-      this.api
-        .getProfile('anton')
-        .subscribe((res) => (this.currentProfile = res));
-      this.api.getEvent("639448cc504b35e613e02655")
-        .subscribe(res => this.getProfiles(res.meetings))
+      this.api.getProfile('anton')
+        .subscribe(profile => 
+          this.api.getEvent("639448cc504b35e613e02655")
+            .subscribe(event => this.getProfiles(event.meetings, profile)));
     }
   }
 
@@ -47,16 +45,16 @@ export class ShareContactComponent {
    * during current event
    * @param meetings meetings of current event
    */
-  getProfiles(meetings: Array<Meeting>) {
+  getProfiles(meetings: Array<Meeting>, profile: Profile) {
     for (let i = 0; i<meetings.length; i++) {
-      if (this.currentProfile === null) {
+      if (profile === null) {
         console.log({error: "could not find current profile"})
       } else {
-        if (meetings[i].user1._id === this.currentProfile._id) {
+        if (meetings[i].user1._id === profile._id) {
           this.profiles.push(meetings[i].user2)
           this.meeting.push(meetings[i])
         }
-        if (meetings[i].user2._id === this.currentProfile._id) {
+        if (meetings[i].user2._id === profile._id) {
           this.profiles.push(meetings[i].user1)
           this.meeting.push(meetings[i])
         }
@@ -68,11 +66,9 @@ export class ShareContactComponent {
    * saves results in the database
    */
   saveResults() {
-    /*
-    this.results.forEach(element => {
-      this.api.putDateResult(element._id, element).subscribe()
+    this.meeting.forEach(element => {
+      this.api.putMeeting(element._id, element).subscribe()
     });
     alert("Details saved!")
-    */
   }
 }
