@@ -13,7 +13,7 @@ body {
 .content div {
     flex: 1;
     width: 100%;
-    margin-bottom: 12vh;
+    margin-bottom: 6vh;
 }
 
 .content div:first-of-type {
@@ -26,6 +26,23 @@ body {
     flex: 1;
     width: 100%;
     margin-bottom: 5px;
+}
+
+.edit {
+    background-color: #929292;
+}
+
+.save {
+    background-color: #4CAF50;
+}
+
+.cancel {
+    background-color: crimson;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
 }
 
 .image {
@@ -64,3 +81,5 @@ p, input{
     font-size: 14px;
     text-align: center;
 }
+
+

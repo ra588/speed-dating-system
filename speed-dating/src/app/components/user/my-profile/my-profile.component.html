@@ -3,7 +3,7 @@
     <div class="content" *ngIf="profile !== null">
       <p *ngIf="edit"></p>
       <div *ngIf="!edit">
-        <button class="edit" (click)="editButton()">EDIT</button>
+        <button class="edit" mat-button (click)="editButton()">EDIT</button>
       </div>
       <div class="image">
         <app-profile-image
@@ -12,7 +12,7 @@
           [edit]="edit"
           (ifCrop)="updateParent($event)"
         ></app-profile-image>
-        <div *ngIf="edit">
+        <div *ngIf="edit && !ifCrop">
           <label>
             Enter name:
             <input type="text" [(ngModel)]="profile.name" />
@@ -43,6 +43,36 @@
           [profile]="profile"
         ></app-interests>
       </div>
+      <div *ngIf="!ifCrop">
+        <div class="info" *ngIf="!edit">
+          <p>PhoneNumber: {{ profile.phoneNumber }}</p>
+          <p>Sex: {{ profile.sex }}</p>
+        </div>
+        <div class="info" *ngIf="edit">
+          <label
+            >PhoneNumber: <input type="text" [(ngModel)]="profile.phoneNumber"
+          /></label>
+          <label
+            >Sex:
+            <select
+              *ngIf="profile.sex === 'man'"
+              #sex
+              (change)="changeSex(sex.value)"
+            >
+              <option default>{{ profile.sex }}</option>
+              <option value="woman">woman</option>
+            </select>
+            <select
+              *ngIf="profile.sex === 'woman'"
+              #sex
+              (change)="changeSex(sex.value)"
+            >
+              <option default>{{ profile.sex }}</option>
+              <option value="man">man</option>
+            </select>
+          </label>
+        </div>
+      </div>
       <div *ngIf="!ifCrop" class="description">
         <p>Personal description</p>
         <textarea
@@ -53,9 +83,13 @@
           [(ngModel)]="profile.description"
         ></textarea>
       </div>
-      <div *ngIf="edit && !ifCrop">
-        <button class="save" (click)="saveProfile()">SAVE</button>
+      <div *ngIf="edit && !ifCrop" class="buttons">
+        <button mat-button class="save" (click)="saveProfile()">SAVE</button>
+        <button mat-button class="cancel" (click)="cancel()">CANCEL</button>
       </div>
+      <!-- placeholder divs to keep the size of the page-->
+      <div *ngIf="ifCrop"></div>
+      <div *ngIf="ifCrop"></div>
       <div *ngIf="ifCrop"></div>
       <div *ngIf="ifCrop"></div>
       <div *ngIf="ifCrop"></div>

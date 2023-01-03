@@ -61,3 +61,15 @@ p {
     text-align: center;
 }
 
+.save {
+    background-color: #4CAF50;
+}
+
+.cancel {
+    background-color: crimson;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
+}
