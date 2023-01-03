@@ -136,10 +136,17 @@ export class OrgMeetingPageComponent implements OnInit {
       this.conn.putMeeting(otherMeet._id, otherMeet).subscribe({
         next: (data) => {
           this.meeting!!.table = tempTable;
-          this.conn
-            .putMeeting(this.meeting!!._id, this.meeting!!)
-            .subscribe({});
+          this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
+            next: () => {
+              this.changeTable();
+              this.back(true);
+            },
+            error: (err) => {
+              console.log('Could not put the meeting itself', err);
+            },
+          });
         },
+        error: (err) => console.log('Could not put the first table', err),
       });
     }
     if (this.temp2 && this.meetingNumber && !this.table) {
