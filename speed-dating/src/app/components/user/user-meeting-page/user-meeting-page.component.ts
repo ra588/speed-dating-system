@@ -83,6 +83,11 @@ export class UserMeetingPageComponent implements OnInit {
     this.getEvent();
   }
 
+  /**
+   * Used to get a single meeting from an event, based on if the user
+   * @param event - either an {@link Event} or potentially undefined
+   * @return a {@link Meeting} or undefined
+   */
   getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
       return event.meetings.find(
@@ -109,6 +114,10 @@ export class UserMeetingPageComponent implements OnInit {
     });
   }
 
+  /**
+   * Used to get a profile from the event, and sets the other user in the meeting
+   * @param event - is the {@link Event} that the meeting belongs to
+   */
   private getProfile(event: Event): void {
     this.conn.getProfile(this.userName).subscribe({
       next: (userData: Profile) => {
@@ -158,11 +167,12 @@ export class UserMeetingPageComponent implements OnInit {
   }
 
   /**
-   * Used to close the Socket
-   * Uses the {@link Socket}'s own endMeeting-method
+   * Used to close the Socket, and make the variable undefined
    */
   close(): void {
-    // this.socket?.endMeeting(baseMessage);
+    this.socket?.close();
+    this.started = false;
+    this.socket = undefined;
   }
 
   /**
