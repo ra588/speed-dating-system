@@ -8,7 +8,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
-import { OrgStartPageComponent } from "./components/organizer/org-start-page/org-start-page.component";
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TableListComponent } from './Tables/table-list/table-list.component';
@@ -30,10 +29,13 @@ import { ProfileImageComponent } from './components/user/profile-image/profile-i
 import { ShareContactComponent } from './components/user/share-contact/share-contact.component';
 import { ShowMatchesComponent } from './components/user/show-matches/show-matches.component';
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
-import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { DisplayEventsComponent } from './components/display-events/display-events.component';
+import { ChunkPipe } from './pipes/chunk.pipe';
+import { EventRowComponent } from './components/display-events/event-row/event-row.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
+import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 
 @NgModule({
   declarations: [
@@ -43,6 +45,7 @@ import { UserMeetingPageComponent } from './components/user/user-meeting-page/us
     ImageUploadComponent,
     LoginComponent,
     RegisterComponent,
+    EventRowComponent,
     MeetingInfoComponent,
     ProfileInfoComponent,
     InterestsComponent,
@@ -56,8 +59,12 @@ import { UserMeetingPageComponent } from './components/user/user-meeting-page/us
     TableTemplateComponent,
     OrgStartPageComponent,
     ProfileImageComponent,
+    ShareContactComponent,
+    ShowMatchesComponent,
     RateMeetingComponent,
     MyProfileComponent,
+    DisplayEventsComponent,
+    ChunkPipe,
     OrgMeetingPageComponent,
     ImageUploadComponent,
     ShareContactComponent,

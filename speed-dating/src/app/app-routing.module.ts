@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
@@ -10,9 +9,9 @@ import { OrgEventPageComponent } from './components/organizer/org-event-page/org
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
+import { DisplayEventsComponent } from './components/display-events/display-events.component';
 
 const routes: Routes = [
-  { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
@@ -20,18 +19,18 @@ const routes: Routes = [
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
-
-
   { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
   { path: 'rateMeeting/:userName1/:userName2', component: RateMeetingComponent },
   { path: 'myProfile/:userName', component: MyProfileComponent },
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
-  
   { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: 'allEvents/:profile', component: DisplayEventsComponent },
+
+  { path: '', component: LoginComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AppRoutingModule {}
