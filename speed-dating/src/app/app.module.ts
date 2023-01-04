@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
-
+import { OrgStartPageComponent } from "./components/organizer/org-start-page/org-start-page.component";
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TableListComponent } from './Tables/table-list/table-list.component';
@@ -54,6 +54,7 @@ import { UserMeetingPageComponent } from './components/user/user-meeting-page/us
     LoginFormComponent,
     OrgEventPageComponent,
     TableTemplateComponent,
+    OrgStartPageComponent,
     ProfileImageComponent,
     RateMeetingComponent,
     MyProfileComponent,
