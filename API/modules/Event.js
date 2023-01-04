@@ -7,17 +7,18 @@ const Schema = _Schema;
  * @author Sven Englsperger Raswill
  */
 var eventSchema = new Schema({
-  location: { type: _Schema.Types.ObjectId, ref: 'Tables' },
-  organizer: { type: _Schema.Types.ObjectId, ref: 'Profile' },
+  location: String,
   tables: {
     tableList: [{
       x: Number,
       y: Number,
+      index: Number
     }],
     size: Number,
     width: Number,
     height: Number
   },
+  organizer: { type: _Schema.Types.ObjectId, ref: 'Profile' },
   currentStage: Number,
   map: String,
   socket: Number,

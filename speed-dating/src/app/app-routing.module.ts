@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
@@ -20,13 +19,10 @@ const routes: Routes = [
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
-
-
   { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
   { path: 'rateMeeting/:userName1/:userName2', component: RateMeetingComponent },
   { path: 'myProfile/:userName', component: MyProfileComponent },
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
-
   { path: 'register', component: RegisterComponent },
   
   { path: 'tableTemplate', component: TableTemplateComponent },
@@ -35,6 +31,6 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AppRoutingModule {}

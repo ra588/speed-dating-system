@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
+import { Meeting } from "../../../Interfaces/Meeting";
 
 @Component({
   selector: 'app-meeting-table',
@@ -6,6 +7,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./meeting-table.component.css']
 })
 export class MeetingTableComponent implements OnInit {
+  @Input() meeting!: Meeting
+  @Input() isActive: Boolean = false;
 
   constructor() { }
 
