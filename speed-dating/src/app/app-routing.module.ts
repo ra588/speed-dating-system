@@ -10,6 +10,7 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
+import {CreateEventComponent} from "./components/organizer/create-event/create-event.component";
 
 const routes: Routes = [
   { path: 'meetingInfo', component: MeetingInfoComponent },
@@ -25,7 +26,7 @@ const routes: Routes = [
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
   { path: 'allEvents/:profile', component: DisplayEventsComponent },
-
+  { path: 'createEvent/:userName', component: CreateEventComponent },
   { path: '', component: LoginComponent },
 ];
 
