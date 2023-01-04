@@ -12,22 +12,30 @@ import { Profile } from "../../Interfaces/Profile";
   templateUrl: './display-events.component.html',
   styleUrls: ['./display-events.component.css']
 })
+
+/**
+ * Displays events to the user.
+ * @author Alexander Berglund
+ */
 export class DisplayEventsComponent implements OnInit {
   header: string = "Upcoming events";
   // @Input() credentials: string = "";
-  credentials: string = "charlotte";
+  currentUser: string = "charlotte";
   events: Array<Event> = [];
   profile?: Profile;
 
   constructor(private connection: Connection, private route: ActivatedRoute) { }
 
+  /**
+   * Gets the profile of the current user as well as all the events.
+   */
   ngOnInit(): void {
-    const credentials = this.route.snapshot.paramMap.get('profile');
-    if (credentials !== null) {
-      this.credentials = credentials;
+    const currentUser = this.route.snapshot.paramMap.get('profile');
+    if (currentUser !== null) {
+      this.currentUser = currentUser;
     }
 
-    this.connection.getProfile(this.credentials).subscribe((profile: Profile) => {
+    this.connection.getProfile(this.currentUser).subscribe((profile: Profile) => {
       this.profile = profile;
     });
 
@@ -38,13 +46,9 @@ export class DisplayEventsComponent implements OnInit {
       });
   }
 
-  getEventColor(event: Event): { [key: string]: boolean } {
-    return {
-      'green': event.participants.some(p => p.userName === this.profile?.userName),
-      'red': !event.participants.some(p => p.userName === this.profile?.userName),
-    };
-  }
-
+  /**
+   * Used to sort events based on dates. Events with the nearest date will be displayed first.
+   */
   compareDates(event1: any, event2: any) {
     const date1 = new Date(event1.date).getTime();
     const date2 = new Date(event2.date).getTime();

@@ -9,6 +9,11 @@ import {Connection} from "../../../service/_connections/connection";
   templateUrl: './event-row.component.html',
   styleUrls: ['./event-row.component.css']
 })
+
+/**
+ * Represents an event.
+ * @author Alexander Berglund
+ */
 export class EventRowComponent implements OnInit {
   @Input() index: number | undefined;
   @Input() event: Event | undefined;
@@ -23,17 +28,25 @@ export class EventRowComponent implements OnInit {
     this.isExpanded = !this.isExpanded;
   }
 
+  /**
+   * Gets the profile of the current user.
+   */
   ngOnInit(): void {
     this.connection.getProfile(this.userName).subscribe((profile: Profile) => {
       this.profile = profile;
-      console.log(this.profile);
     });
   }
 
+  /**
+   * Determines the height of the event card based on if it is expanded or not.
+   */
   getRowHeight() {
     return this.isExpanded ? '200px' : '70px';
   }
 
+  /**
+   * Used to determine the amount of columns in the <ul> displaying the participants of each event.
+   */
   getColumnClass(): string {
     if (this.event!.participants.length <= 5) {
       return 'one-column';
