@@ -9,15 +9,14 @@ import { Event } from "../../../Interfaces/Event"
 })
 export class CreateEventComponent implements OnInit {
 
-  createEventForm: FormGroup | undefined;
+  createEventForm: FormGroup = this.formBuilder.group({
+    location: ['', Validators.required],
+    date: ['', Validators.required]
+  });
 
   constructor(private formBuilder: FormBuilder) { }
 
   ngOnInit() {
-    this.createEventForm = this.formBuilder.group({
-      location: ['', Validators.required],
-      date: ['', Validators.required]
-    });
   }
 
   onSubmit() {

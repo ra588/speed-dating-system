@@ -10,7 +10,12 @@
       <input type="date" formControlName="date">
     </label>
     <br>
-    <button type="submit" [disabled]="createEventForm.invalid">Create Event</button>
+    <label>
+      Time:
+      <input type="time" formControlName="time">
+    </label>
+    <br>
+    <button type="submit" [disabled]="createEventForm!.invalid">Create Event</button>
   </form>
 </section>
 
