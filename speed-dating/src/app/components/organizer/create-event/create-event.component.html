@@ -1,0 +1,16 @@
+<section class="create-event-container">
+  <form [formGroup]="createEventForm" (ngSubmit)="onSubmit()">
+    <label>
+      Location:
+      <input type="text" formControlName="location">
+    </label>
+    <br>
+    <label>
+      Date:
+      <input type="date" formControlName="date">
+    </label>
+    <br>
+    <button type="submit" [disabled]="createEventForm.invalid">Create Event</button>
+  </form>
+</section>
+

@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { OrgStartPageComponent } from "./components/organizer/org-start-page/org-start-page.component";
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,7 +19,6 @@ import { MeetingInfoComponent } from './components/user/meeting-info/meeting-inf
 import { ProfileInfoComponent } from './components/user/profile-info/profile-info.component';
 import { InterestsComponent } from './components/user/interests/interests.component';
 import { MeetingTableComponent } from './components/user/meeting-table/meeting-table.component';
-import { EventComponent } from './components/organizer/event/event.component';
 import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 import { FlaggedComponent } from './components/organizer/flagged/flagged.component';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
@@ -36,6 +36,7 @@ import { MyProfileComponent } from './components/user/my-profile/my-profile.comp
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { CreateEventComponent } from './components/organizer/create-event/create-event.component';
 
 @NgModule({
   declarations: [
@@ -50,7 +51,6 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     ProfileInfoComponent,
     InterestsComponent,
     MeetingTableComponent,
-    EventComponent,
     ParticipantInfoComponent,
     FlaggedComponent,
     ImageUploadComponent,
@@ -70,6 +70,7 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     ShareContactComponent,
     ShowMatchesComponent,
     UserMeetingPageComponent,
+    CreateEventComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],
