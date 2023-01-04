@@ -12,7 +12,6 @@ import { MyProfileComponent } from './components/user/my-profile/my-profile.comp
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 
 const routes: Routes = [
-  { path: '', component: LoginComponent },
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
@@ -28,6 +27,7 @@ const routes: Routes = [
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
   
   { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: '', component: LoginComponent },
 ];
 
 @NgModule({

@@ -16,10 +16,18 @@ body {
   background-color: #c5d5cb;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   color: black;
+  text-align: center;
 }
 
-section {
-   width: 100%;
+input, label, select {
+    display: block;
+    margin: auto;
+}
+
+p, input{
+    text-transform: capitalize;
+    font-size: 14px;
+    text-align: center;
 }
 
 img {
@@ -43,7 +51,10 @@ button {
   margin: 8px auto;
   border: none;
   cursor: pointer;
+  border-radius: 5px;
+  justify-content: space-evenly;
 }
+
 
 /* Add a hover effect for buttons */
 button:hover {

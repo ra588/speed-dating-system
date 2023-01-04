@@ -1,8 +1,4 @@
 
-body {
-    text-align: center;
-}
-
 .content {
     overflow: hidden;
     display: flex;
@@ -51,11 +47,6 @@ textarea {
     
 }
 
-input, label, select {
-    display: block;
-    margin: auto;
-}
-
 .select {
     margin-bottom: 5px;
 }
@@ -64,11 +55,3 @@ select {
     text-transform: capitalize;
     font-size: 14px;
 }
-
-p, input{
-    text-transform: capitalize;
-    font-size: 14px;
-    text-align: center;
-}
-
-
