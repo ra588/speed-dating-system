@@ -1,5 +1,5 @@
 <tr [ngClass]="{'odd-row': (index! % 2 !== 0), 'even-row': (index! % 2 === 0)}" [ngStyle]="{'height': getRowHeight()}">
-  <p class="event-header">Meeting: {{ index! + 1 }}</p>
+  <p class="event-header">Event: {{ index! + 1 }}</p>
   <div class="event-standard-info">
     <td>{{ event!.location }}</td>
     <td class="separator">|</td>
