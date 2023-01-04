@@ -1,5 +1,5 @@
 import { Component, OnInit, } from '@angular/core';
-import { Connection } from 'src/app/_connections/connection';
+import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 
 
@@ -25,7 +25,6 @@ export class LoginFormComponent implements OnInit {
     private organizer: boolean = false;
 
   ngOnInit(): void {
-    // Set the auto-login timer
     
   }
 
