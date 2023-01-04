@@ -5,7 +5,7 @@
       <input type="text" [(ngModel)]="username" placeholder="Enter Username" name="uname" required>
       <input type="password" [(ngModel)]="password" placeholder="Enter Password" name="psw" required>
       <section class="button-container">
-        <button type="submit">Login</button>
+        <button type="button" (click)="loadFromDB()">Login</button>
         <button type="button">Register</button>
       </section>
     </section>
