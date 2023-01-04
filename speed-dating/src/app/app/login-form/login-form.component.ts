@@ -1,6 +1,5 @@
 import { Component, OnInit, } from '@angular/core';
-import { Connection } from 'src/app/service/_connections/connection';
-import { Profile } from 'src/app/Interfaces/Profile';
+
 
 
 @Component({
@@ -56,7 +55,6 @@ export class LoginFormComponent implements OnInit {
 
   loadFromDB()
   {
-    
 
   }
 }
