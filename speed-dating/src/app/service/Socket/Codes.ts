@@ -8,4 +8,6 @@ export enum Codes {
   START = 1,
   NEXT = 2,
   END = 3,
+  NEW_TABLE = 4,
+  NEW_MEETING = 5,
 }

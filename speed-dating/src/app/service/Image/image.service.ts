@@ -21,7 +21,7 @@ export class ImageService {
 
     formData.append('image', image);
 
-    const url = `${this.herokuUrl}/imageUpload`;
+    const url = `${this.herokuUrl}imageUpload`;
     return this.http.post<any>(url, formData);
   }
 }

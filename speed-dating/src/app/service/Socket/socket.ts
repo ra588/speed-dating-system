@@ -30,7 +30,12 @@ export class Socket {
         this.messageObservable.next(gotten_message);
       })
       .onClose((_i, _) => {
-        const userAgent = navigator.userAgent.toLowerCase();
+        this.messageObservable.next({
+          name: '',
+          message: '',
+          stage: 0,
+          code: Codes.END,
+        });
       })
       .withBackoff(new ConstantBackoff(1000))
       .build();
@@ -80,6 +85,29 @@ export class Socket {
    */
   public endMeeting(token: Message) {
     token.code = Codes.END;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used by a user to change table
+   * @param token - any other information to send
+   */
+  public changeTable(token: Message) {
+    token.code = Codes.NEW_TABLE;
+    this.internalSendMessage(token);
+  }
+
+  /**
+   * Used by a user to change meeting
+   * @param token - any other information to send
+   */
+  public changeMeeting(token: Message) {
+    token.code = Codes.NEW_MEETING;
+    this.internalSendMessage(token);
+  }
+
+  public updateInformation(token: Message) {
+    token.code = Codes.NONE;
     this.internalSendMessage(token);
   }
 

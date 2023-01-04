@@ -11,7 +11,11 @@ const router = Router();
 router.route("").get((req, res) => {
   profileSchema
     .find()
-    .populate("events")
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
@@ -24,7 +28,11 @@ router.route("").get((req, res) => {
 router.route("/:id").get((req, res) => {
   profileSchema
     .findOne({ userName: req.params.id })
-    .populate("events")
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
@@ -43,7 +51,11 @@ router.route("/:id").get((req, res) => {
 
   profileSchema
     .findOne({ userName: req.params.id })
-    .populate("events")
+    .populate({
+      path: 'events',
+      populate: {
+        path: 'meetings'
+      }})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);

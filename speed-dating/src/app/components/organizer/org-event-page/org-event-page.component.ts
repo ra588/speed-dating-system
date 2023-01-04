@@ -9,6 +9,7 @@ import { Connection } from 'src/app/service/_connections/connection';
 import { Tables } from 'src/app/Tables/Tables';
 import { Codes } from 'src/app/service/Socket/Codes';
 import { Location } from '@angular/common';
+import { Meeting } from 'src/app/Interfaces/Meeting';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -35,12 +36,14 @@ export class OrgEventPageComponent implements OnInit {
   edit: Boolean = false;
   started: boolean = false;
 
-  baseMessage: Message = {
+  message: Message = {
     name: 'placeholder',
     message: '',
     stage: 0,
     code: Codes.NONE,
   };
+
+  happenings: Array<string> = [];
 
   // Observer that handles getting the messages
   obs: Observer<Message> = {
@@ -61,11 +64,19 @@ export class OrgEventPageComponent implements OnInit {
           this.socket = undefined;
           this.started = false;
           break;
+        case Codes.NEW_TABLE:
+          var name = this.event?.participants.find((a) => a._id == data.name);
+          this.happenings.push(`${name?.name}:  Wants new Table`)
+          break;
+        case Codes.NEW_MEETING:
+          var name = this.event?.participants.find((a) => a._id == data.name);
+          this.happenings.push(`${name?.name}:  Wants new Meeting`)
+          break;
         default:
           break;
       }
       this.getEvent();
-      this.baseMessage.code = Codes.NONE;
+      this.message.code = Codes.NONE;
     },
     error: (err) => {
       console.log(err);
@@ -83,7 +94,7 @@ export class OrgEventPageComponent implements OnInit {
   ngOnInit(): void {
     // TODO add check for correct user
     if (this.eventID == '') {
-      console.log(this.currentRoute.snapshot)
+      console.log(this.currentRoute.snapshot);
       this.eventID = this.currentRoute.snapshot.paramMap.get('eventID')!!;
     }
     this.getEvent();
@@ -112,13 +123,16 @@ export class OrgEventPageComponent implements OnInit {
   start(): void {
     this.conn
       .getSpecSocket(
-        this.event!!._id.toString(), this.event!!.socket.toString()
+        this.event!!._id.toString(),
+        this.event!!.socket.toString()
       )
       .subscribe({
         next: (_socket) => {
           if (this.connect()) {
-            this.socket!!.startMeeting(this.baseMessage);
+            this.message.name = this.organizer!!._id!!;
+            this.socket!!.startMeeting(this.message);
             this.started = true;
+            this.socket?.changeMeetingStage(this.message);
           }
         },
         error: (err) => {
@@ -132,6 +146,7 @@ export class OrgEventPageComponent implements OnInit {
    */
   connect(): boolean {
     this.socket = new Socket(this.event!!.socket, this.obs);
+    this.started = true;
     return true;
   }
 
@@ -148,7 +163,7 @@ export class OrgEventPageComponent implements OnInit {
    * Uses the {@link Socket}'s own changeMeetingStage-method
    */
   nextStage(): void {
-    const message = this.baseMessage;
+    const message = this.message;
     message.name = this.organizer!!.name;
     this.socket?.changeMeetingStage(message);
   }
@@ -178,7 +193,7 @@ export class OrgEventPageComponent implements OnInit {
       next: (data: Event) => {
         if (data.currentStage == undefined) data.currentStage = 0;
         if (this.socket) {
-          const message = this.baseMessage;
+          const message = this.message;
           message.name = this.organizer!!.name;
           message.stage = data.currentStage;
           this.socket.sendMessage(message);
@@ -186,7 +201,7 @@ export class OrgEventPageComponent implements OnInit {
           this.getEvent();
         }
       },
-      error: (err) => console.log(err)
+      error: (err) => console.log(err),
     });
   }
 
@@ -197,6 +212,10 @@ export class OrgEventPageComponent implements OnInit {
     this.location.back();
   }
 
+  remove(index: number): void {
+    this.happenings.splice(index, 1);
+  }
+
   /**
    * Handles recieving an event with Tables
    * @param tables are the recieved {@link Tables}
@@ -205,6 +224,8 @@ export class OrgEventPageComponent implements OnInit {
     this.event!!.tables = tables;
   }
 
+  public meeting: Meeting | undefined;
+
   /**
    * Used to recieve which index was clicked
    * Can be used to further go to the meeting itself
@@ -212,9 +233,27 @@ export class OrgEventPageComponent implements OnInit {
    */
   clickedIndex(event: Number): void {
     const meeting = this.event?.meetings.find((a) => a.table == event);
-    if(meeting)
-      this.router.navigateByUrl(`meetingPage/${meeting?._id}`); // TODO add the correct URL and info
-    else
-      console.log(meeting)
+    if (meeting) {
+      this.conn.getMeeting(meeting?._id).subscribe({
+        next: (data: Meeting) => {
+          this.meeting = data;
+        },
+        error: (err) => console.log(err),
+      });
+    } else console.log(meeting);
+  }
+
+  /**
+   * Used to handle what happens when the meeting is doneWithMeeting
+   * @param changed - is true if the event should be reloaded, else false
+   */
+  doneWithMeeting(changed: Boolean) {
+    this.meeting = undefined;
+    if (!changed) return;
+    if (this.socket) {
+      this.socket.updateInformation(this.message);
+    } else {
+      this.getEvent();
+    }
   }
 }
