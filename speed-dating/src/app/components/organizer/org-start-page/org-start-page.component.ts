@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Profile} from "../../../Interfaces/Profile";
 import {Connection} from "../../../service/_connections/connection";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'app-org-start-page',
@@ -11,7 +12,7 @@ export class OrgStartPageComponent implements OnInit {
   currentUser: string = "anton";
   profile?: Profile;
 
-  constructor(private connection: Connection) {
+  constructor(private connection: Connection, private rotuer: Router) {
   }
 
   ngOnInit(): void {
@@ -21,6 +22,6 @@ export class OrgStartPageComponent implements OnInit {
   }
 
   onCreateEventClick() {
-    // create event
+    this.rotuer.navigate(['/createEvent', this.profile!.userName])
   }
 }
