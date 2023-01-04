@@ -1,0 +1,26 @@
+import {Component, OnInit} from '@angular/core';
+import {Profile} from "../../../Interfaces/Profile";
+import {Connection} from "../../../service/_connections/connection";
+
+@Component({
+  selector: 'app-org-start-page',
+  templateUrl: './org-start-page.component.html',
+  styleUrls: ['./org-start-page.component.css']
+})
+export class OrgStartPageComponent implements OnInit {
+  currentUser: string = "anton";
+  profile?: Profile;
+
+  constructor(private connection: Connection) {
+  }
+
+  ngOnInit(): void {
+    this.connection.getProfile(this.currentUser).subscribe((profile: Profile) => {
+      this.profile = profile;
+    });
+  }
+
+  onCreateEventClick() {
+    // create event
+  }
+}
