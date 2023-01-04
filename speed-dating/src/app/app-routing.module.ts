@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {AllEventsComponent} from "./components/display-events/all-events/all-events.component";
 import { MeetingInfoComponent } from './components/user/meeting-info/meeting-info.component';
 import { LoginComponent } from './components/login/login.component';
 import { TableTemplateComponent } from './Tables/table-template/table-template.component';
@@ -20,7 +19,6 @@ const routes: Routes = [
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
-  { path: 'all-events/:profile', component: AllEventsComponent },
   { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
   { path: 'rateMeeting/:userName1/:userName2', component: RateMeetingComponent },
   { path: 'myProfile/:userName', component: MyProfileComponent },

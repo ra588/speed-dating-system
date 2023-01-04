@@ -26,6 +26,7 @@ export class EventRowComponent implements OnInit {
   ngOnInit(): void {
     this.connection.getProfile(this.userName).subscribe((profile: Profile) => {
       this.profile = profile;
+      console.log(this.profile);
     });
   }
 
@@ -65,5 +66,14 @@ export class EventRowComponent implements OnInit {
     this.connection.putEvent(this.event!._id, this.event!).subscribe(event => {
       console.log("Updated event");
     })
+  }
+
+  profileExistsInEvent() {
+    for (const profile of this.event!.participants) {
+      if (this.profile!._id === profile!._id) {
+        return true;
+      }
+    }
+    return false;
   }
 }

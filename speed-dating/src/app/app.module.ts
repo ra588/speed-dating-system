@@ -30,7 +30,6 @@ import { ShowMatchesComponent } from './components/user/show-matches/show-matche
 import { RateMeetingComponent } from './components/user/rate-meeting/rate-meeting.component';
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { ChunkPipe } from './pipes/chunk.pipe';
-import { AllEventsComponent } from './components/display-events/all-events/all-events.component';
 import { EventRowComponent } from './components/display-events/event-row/event-row.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -63,7 +62,6 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     MyProfileComponent,
     DisplayEventsComponent,
     ChunkPipe,
-    AllEventsComponent,
     OrgMeetingPageComponent,
     ImageUploadComponent,
     ShareContactComponent,
