@@ -1,7 +1,9 @@
 <div class="view">
     <body>
         <div class="content">
-            <app-profile-image class="image" [profile]="matchProfile"></app-profile-image>
+            <div>
+                <app-profile-image class="image" [profile]="matchProfile"></app-profile-image>
+            </div>
             <div class="checkboxes">
                 <label><input type="checkbox" id="dislike" (change)="dislikes($event.srcElement)">Any intrests you disliked?</label>
                 <label><input type="checkbox" id="contact" (change)="share($event.srcElement)">Share contact details?</label>
@@ -12,10 +14,11 @@
             </div>
             <div class="description">
                 <p>Describe date</p>
-                <textarea name="description" placeholder="describe your impressions of the date...">{{description}}</textarea>
+                <textarea name="description" placeholder="describe your impressions of the date..." [(ngModel)]="description"></textarea>
             </div>
-            <div class="saveRating">
-                <button (click)="saveRating()">SAVE</button>
+            <div class="buttons">
+                <button mat-button class="save" (click)="saveRating()">SAVE</button>
+                <button mat-button class="cancel" (click)="cancel()">CANCEL</button>
             </div>
         </div>
     </body>

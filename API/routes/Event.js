@@ -10,33 +10,34 @@ const router = Router();
 // Fetches all events
 router.route("").get((req, res) => {
   eventSchema.find()
-  .populate('participants')
-  .populate({
-    path: 'meetings',
-    populate: {
-      path: 'user1'
-    }})
-  .populate({
-    path: 'meetings',
-    populate: {
-      path: 'user2'
-    }})
-  .populate({
-    path: 'meetings',
-    populate: {
-      path: 'user1Results'
-    }})
-  .populate({
-    path: 'meetings',
-    populate: {
-      path: 'user2Results'
-    }})
-  .exec(function(err, event) {
-    if (err) {
-      return res.status(404).send(err);
-    }
-    return res.status(200).json(event);
-  });
+      .populate('participants')
+      .populate({
+        path: 'meetings',
+        populate: {
+          path: 'user1'
+        }})
+      .populate({
+        path: 'meetings',
+        populate: {
+          path: 'user2'
+        }})
+      .populate({
+        path: 'meetings',
+        populate: {
+          path: 'user1Results'
+        }})
+      .populate({
+        path: 'meetings',
+        populate: {
+          path: 'user2Results'
+        }})
+      .populate('organizer')  // Add this line to populate the organizer property
+      .exec(function(err, event) {
+        if (err) {
+          return res.status(404).send(err);
+        }
+        return res.status(200).json(event);
+      });
 });
 
 // Fetches route with specified id
@@ -63,6 +64,7 @@ router.route("/:id").get((req, res) => {
       populate: {
         path: 'user2Results'
       }})
+      .populate('organizer')
     .exec(function(err, event) {
     if (err) {
       return res.status(404).send(err);
@@ -137,7 +139,7 @@ router.route("/:id").put(function(req, res) {
 // Deletes a existing event
 router.route("/:id").delete(function(req, res) {
   eventSchema.findByIdAndDelete(req.params.id, function(err, event) {
-    if (err || profile === null) {
+    if (err || event === null) {
       return res.status(405).send({ error: err });
     }
     return res.status(200).json({ message: event + " deleted" });

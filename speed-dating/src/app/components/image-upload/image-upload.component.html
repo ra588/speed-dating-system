@@ -1,10 +1,44 @@
-<input #imageInput type="file" accept="image/*" (change)="onFileSelected($event)">
+<div class="top"></div>
+<label class="image-upload-container btn btn-bwm">
+    <span *ngIf="!profile">Select Image</span>
+    <img *ngIf="profile && !cropImage" class="img-preview" [src]="profile.picture">
+    <img *ngIf="cropImage && croppedImage" class="croped" [src]="croppedImage">
+    <input #imageInput 
+    type="file" 
+    accept="image/*" 
+    (change)="fileChangeEvent($event)">
+</label>
+
+<mat-card *ngIf="cropImage" class="cropping">
+    <mat-card-content>
+        <div>
+            <image-cropper
+            [imageChangedEvent]="imageChangedEvent"
+            [maintainAspectRatio]="true"
+            [aspectRatio]="4/4"
+            [resizeToWidth]="300"
+            (imageCropped)="imageCropped($event)"
+            ></image-cropper>
+        </div>
+        <div>
+        </div>
+    </mat-card-content>
+    <mat-card-actions>
+        <button class="save" mat-button (click)="saveImage()">Save image</button>
+        <button class="cancel" mat-button (click)="cancel()">Cancel</button>
+    </mat-card-actions>
+</mat-card>
 
 <div *ngIf="image" class="img-preview-container">
-    <div class="img-preview" [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
+    
+    <div class="img-preview{{image.status === 'fail' ? '-error': ''}}" 
+        [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
     </div>
+    
+    <div *ngIf="image.pending" class="img-loading-overlay">
+        <div class="img-spinning-circle"></div>
+    </div>
+    
 </div>
 
-<div *ngIf="imgUrl" >
-    <div class="img-view" [ngStyle]="{'background-image': 'url(' + imgUrl + ')'}"></div>
-</div>
+

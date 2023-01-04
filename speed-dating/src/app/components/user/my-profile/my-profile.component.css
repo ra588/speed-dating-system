@@ -1,0 +1,85 @@
+
+body {
+    text-align: center;
+}
+
+.content {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.content div {
+    flex: 1;
+    width: 100%;
+    margin-bottom: 6vh;
+}
+
+.content div:first-of-type {
+    flex: 1;
+    width: 100%;
+    margin-bottom: 0px;
+}
+
+.content div:last-of-type {
+    flex: 1;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.edit {
+    background-color: #929292;
+}
+
+.save {
+    background-color: #4CAF50;
+}
+
+.cancel {
+    background-color: crimson;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.image {
+    height: 300px;
+    width: 300px;
+    margin: auto;
+}
+
+.edit {
+    margin-top: 5px;
+    float: right;
+    margin-right: 5px;
+}
+
+textarea {
+    width: 90%;
+    
+}
+
+input, label, select {
+    display: block;
+    margin: auto;
+}
+
+.select {
+    margin-bottom: 5px;
+}
+
+select {
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+p, input{
+    text-transform: capitalize;
+    font-size: 14px;
+    text-align: center;
+}
+
+
