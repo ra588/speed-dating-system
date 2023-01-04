@@ -19,8 +19,7 @@ import { Profile } from "../../Interfaces/Profile";
  */
 export class DisplayEventsComponent implements OnInit {
   header: string = "Upcoming events";
-  // @Input() credentials: string = "";
-  currentUser: string = "charlotte";
+  @Input() currentUser: string = "";
   events: Array<Event> = [];
   profile?: Profile;
 
