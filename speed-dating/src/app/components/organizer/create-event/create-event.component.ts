@@ -2,7 +2,7 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Event } from "../../../Interfaces/Event"
 import {Profile} from "../../../Interfaces/Profile";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Connection} from "../../../service/_connections/connection";
 import {Tables} from "../../../Tables/Tables";
 import {TableListComponent} from "../../../Tables/table-list/table-list.component";
@@ -33,11 +33,10 @@ export class CreateEventComponent implements OnInit {
     time: ['', Validators.required]
   });
 
-  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, private connection: Connection) { }
+  constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, private connection: Connection, private router: Router) { }
 
   ngOnInit() {
     const currentUser = this.route.snapshot.paramMap.get('userName');
-    console.log(currentUser)
 
     this.connection.getProfile(currentUser!).subscribe((profile: Profile) => {
       this.profile = profile;
@@ -45,7 +44,6 @@ export class CreateEventComponent implements OnInit {
   }
 
   onSubmit() {
-    // Create a new event object from the form values
     const formValues = this.createEventForm.value;
     const dateString = `${formValues.date}T${formValues!.time}:00`;
     const date = new Date(dateString);
@@ -65,5 +63,7 @@ export class CreateEventComponent implements OnInit {
     this.connection.postEvent(newEvent).subscribe(event => {
       console.log("Added event")
     });
+
+    this.router.navigate(['/orgStartPage', this.profile!.userName]);
   }
 }

@@ -1,6 +1,7 @@
+<h2>Create Event</h2>
 <section class="create-event-container">
   <section class="form-container">
-    <form [formGroup]="createEventForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="createEventForm">
       <label>
         Location:
         <input type="text" formControlName="location">
@@ -15,12 +16,14 @@
         Time:
         <input type="time" formControlName="time">
       </label>
-      <br>
-      <button type="submit">Create Event</button>
     </form>
   </section>
-  <section>
+  <section class="table-list-container">
     <app-table-list [tables]="startingTables"></app-table-list>
   </section>
 </section>
+<section class="submit-container.button">
+  <button (click)="onSubmit()" [disabled]="createEventForm.invalid">Create Event</button>
+</section>
+
 

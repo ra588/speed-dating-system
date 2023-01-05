@@ -13,6 +13,7 @@ import { RegisterComponent } from './components/user/register/register.component
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { EventPageComponent } from './components/user/event-page/event-page.component';
 import {CreateEventComponent} from "./components/organizer/create-event/create-event.component";
+import {OrgStartPageComponent} from "./components/organizer/org-start-page/org-start-page.component";
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
@@ -41,6 +42,7 @@ const routes: Routes = [
   { path: 'allEvents/:profile', component: DisplayEventsComponent },
   { path: 'createEvent/:userName', component: CreateEventComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: 'orgStartPage/:userName', component: OrgStartPageComponent },
 ];
 
 @NgModule({
