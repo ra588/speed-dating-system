@@ -70,38 +70,15 @@
         </tr>
         <tr
           *ngFor="let profile of profiles"
-          (click)="showHide(elem)"
           class="carder"
         >
           <td class="center">{{ profile.name }}</td>
+
           <td class="center">
-            <span class="spanner">
-              <p [ngClass]="elem.id == clickedElem.id ? 'hidden' : ''">
-                Click to show
-              </p>
-              <span
-                #elem
-                [ngClass]="elem.id == clickedElem.id ? '' : 'hidden'"
-                id="{{ profile.userName }}"
-              >
-                <ul>
-                  <li>
-                    Description:
-                    <p class="wrap">
-                      {{ profile.description }}
-                    </p>
-                  </li>
-                  <li>
-                    Interests:
-                    <ul>
-                      <li *ngFor="let int of profile.interests">
-                        {{ int }}
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </span>
-            </span>
+            Table:
+            <p class="wrap">
+              {{ getCurrentTable(profile._id!!) }}
+            </p>
           </td>
         </tr>
       </table>
@@ -116,7 +93,7 @@
       <div>
         <h3>Anything that shows up here</h3>
         <p>Click to remove</p>
-        <ol class="border">
+        <ol class="border hover">
           <li
             *ngFor="let str of happenings; index as i"
             value=""

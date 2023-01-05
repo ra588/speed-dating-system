@@ -21,15 +21,7 @@ router
     let socketNumber = Math.floor(Math.random() * 9000) + 1000;
     while (socketArray[socketNumber] === placeHolder)
       socketNumber = Math.floor(Math.random() * 9000) + 1000;
-    eventSchema.findOneAndUpdate(
-      { _id: req.params.eventID },
-      { socket: socketNumber },
-      (err, event) => {
-        if (err) return res.status(404).json(err);
-        socketArray[socketNumber] = placeHolder;
-        res.status(201).json({ socket: socketNumber });
-      }
-    );
+    return socketNumber;
   });
 router
   .route("/:eventID/:socket")

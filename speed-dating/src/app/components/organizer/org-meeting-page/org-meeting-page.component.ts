@@ -185,6 +185,7 @@ export class OrgMeetingPageComponent implements OnInit {
       this.meeting!!.user1 = this.temp2!!;
     } else {
       temp = this.meeting!!.user2;
+      if(temp?.sex == this.temp2?.sex) return undefined;
       this.meeting!!.user2 = this.temp2!!;
     }
     // handles the list-options

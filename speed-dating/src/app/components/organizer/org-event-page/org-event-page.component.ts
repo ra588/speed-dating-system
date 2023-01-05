@@ -256,6 +256,10 @@ export class OrgEventPageComponent implements OnInit {
     this.event!!.tables = tables;
   }
 
+  getCurrentTable(user: string): Number | undefined {
+    return this.event?.meetings?.find((a) => (a.user1._id == user || a.user2._id == user) && a.meetingNumber == this.event?.currentStage)?.table
+  }
+
   public meeting: Meeting | undefined;
 
   /**
