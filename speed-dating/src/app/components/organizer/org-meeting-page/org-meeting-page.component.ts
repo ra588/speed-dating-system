@@ -148,8 +148,8 @@ export class OrgMeetingPageComponent implements OnInit {
         error: (err) => console.log('Could not put the first table', err),
       });
     }
-    if (this.temp2 && this.meetingNumber && !this.table) {
-      this.choices(this.choice1, this.choice2).subscribe({
+    else if (this.temp2 && this.meetingNumber && !this.table) {
+      this.choices(this.choice1, this.choice2)?.subscribe({
         next: () => {
           this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
             next: () => {
@@ -173,7 +173,7 @@ export class OrgMeetingPageComponent implements OnInit {
    * @param choice2 - is true if user1 from the other meeting is to be switch,
    *                else user2
    */
-  private choices(choice1: boolean, choice2: boolean): Observable<Meeting> {
+  private choices(choice1: boolean, choice2: boolean): Observable<Meeting> | undefined {
     let tempMeeting = this.meetingList?.find(
       (a) => a._id == this.meetingNumber
     );
@@ -181,9 +181,11 @@ export class OrgMeetingPageComponent implements OnInit {
     // Handles the active-meeting users
     if (choice1) {
       temp = this.meeting!!.user1;
+      if(temp?.sex == this.temp2?.sex) return undefined;
       this.meeting!!.user1 = this.temp2!!;
     } else {
       temp = this.meeting!!.user2;
+      if(temp?.sex == this.temp2?.sex) return undefined;
       this.meeting!!.user2 = this.temp2!!;
     }
     // handles the list-options

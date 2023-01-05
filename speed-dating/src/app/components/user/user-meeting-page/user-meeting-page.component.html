@@ -45,7 +45,7 @@
   <aside *ngIf="clicked" class="intop">
     <div>
       <app-meeting-info [profile]="otherUser!!"></app-meeting-info>
+      <button (click)="clicked = false">close</button>
     </div>
-    <input type="button" (click)="clicked = false" value="close" />
   </aside>
 </div>
