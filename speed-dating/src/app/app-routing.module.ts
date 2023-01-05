@@ -10,10 +10,12 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
+import { EventPageComponent } from './components/user/event-page/event-page.component';
 
 const routes: Routes = [
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'rateMeeting', component: RateMeetingComponent },
+  { path: 'eventPage', component: EventPageComponent},
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },

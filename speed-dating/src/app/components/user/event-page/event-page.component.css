@@ -1,0 +1,13 @@
+.content {
+    margin-top: 10px;
+}
+
+.buttons {
+    text-align: right;
+    margin-right: 10px;
+}
+
+.left {
+    float: left;
+    margin-left: 10px;
+}
