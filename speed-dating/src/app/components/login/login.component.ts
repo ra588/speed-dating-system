@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Connection } from 'src/app/service/_connections/connection';
+import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
   selector: 'app-login',
@@ -7,9 +9,43 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LoginComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+    private connection: Connection
+  ) { }
+
+  profile: Profile | null = null;
+  info: string = "";
+
+    username: string = "";
+    password: string = "";
+
+    private organizer: boolean = false;
 
   ngOnInit(): void {
+    
   }
 
+  loadFromDB()
+  {
+    // Perform the login using the username and password
+    this.connection
+      .loginProfile(this.username, {password :this.password})
+      .subscribe((res) => {
+        this.profile = res;
+
+        // If the login is successful, redirect to the right site
+        if(res.organizer)
+        {
+          window.location.href = 'https://www.google.com/';
+        }
+        else
+        {
+          window.location.href = 'https://www.bing.com/';
+        }
+      }, (error) => {
+        //Writing alert and showing what was wrong
+        alert(error.error.error);
+      });
+      
+  }
 }
