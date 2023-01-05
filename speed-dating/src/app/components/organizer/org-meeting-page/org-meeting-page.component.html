@@ -57,7 +57,7 @@
     <button (click)="changeTable()">change table</button>
     <ul *ngIf="hidden" class="list_style_none">
       <ng-container *ngFor="let table of meetingList">
-        <li *ngIf="table.table != meeting!!.table" class="border">
+        <li *ngIf="table.table != meeting!!.table && event?.currentStage == table.meetingNumber" class="border">
           <p
             #table1
             [ngClass]="chosenElem2 == table1 ? 'save' : ''"
