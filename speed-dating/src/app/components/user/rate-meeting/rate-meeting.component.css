@@ -18,7 +18,6 @@ body {
 .content div:first-of-type {
     flex: 1;
     width: 100%;
-    margin-top: 35px;
 }
 
 .content .checkboxes {
@@ -53,6 +52,7 @@ textarea {
     display: block;
     margin-left: auto;
     margin-right: auto;
+    resize: none;
 }
 
 p {
@@ -73,3 +73,13 @@ p {
     display: flex;
     justify-content: space-evenly;
 }
+
+a, a button{
+    color: #c5d5cb;
+    width: 50%;
+}
+
+a{
+    float: left;
+}
+

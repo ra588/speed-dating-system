@@ -43,7 +43,7 @@
 
 textarea {
     width: 90%;
-    
+    resize: none;
 }
 
 .select {
