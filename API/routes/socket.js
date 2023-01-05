@@ -41,12 +41,15 @@ router
         return res.status(404).send({ err: "Need socketnumber" });
       try {
         const socket = getSocket(event.socket, event._id);
-        socketArray[req.params.socket] = socket;
-        socketArray[req.params.socket].connect();
-        console.log(socketArray)
+        if (socket) {
+          socketArray[req.params.socket] = socket;
+          socketArray[req.params.socket].connect();
+        } else {
+          socketArray[req.params.socket];
+        }
       } catch (e) {
         console.log(e);
-        return res.status(404).json({ err: "That socket is already active" })
+        return res.status(404).json({ err: "That socket is already active" });
       }
       res.status(200).json({ socket: req.params.socket });
     });
@@ -54,7 +57,7 @@ router
   // Delete a socket
   .delete((req, res) => {
     console.log(socketArray);
-    if(!socketArray[req.params.socket])
+    if (!socketArray[req.params.socket])
       return res.status(404).send({ err: "No such socket" });
     // socketArray[req.params.socket].terminate();
     socketArray[req.params.socket].close();

@@ -10,4 +10,6 @@ export enum Codes {
   END = 3,
   NEW_TABLE = 4,
   NEW_MEETING = 5,
+  BEFORE_NEXT = 6,
+  HAS_RATED = 7,
 }
