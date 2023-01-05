@@ -22,7 +22,6 @@ export class OrgStartPageComponent implements OnInit {
   }
 
   onCreateEventClick() {
-    console.log("Hej")
     this.rotuer.navigate(['/createEvent', this.profile!.userName])
   }
 }

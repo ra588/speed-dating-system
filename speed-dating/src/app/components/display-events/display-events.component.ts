@@ -2,7 +2,7 @@ import {Component, Input, OnInit} from '@angular/core';
 import { Connection } from "../../service/_connections/connection";
 import { Event } from "../../Interfaces/Event";
 import {ActivatedRoute, Router} from '@angular/router';
-import { DatePipe } from '@angular/common';
+
 import { Profile } from "../../Interfaces/Profile";
 
 
