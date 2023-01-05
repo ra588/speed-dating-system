@@ -3,11 +3,12 @@
     <div class="flex">
       <p>Current stage: {{ event?.currentStage }}</p>
       <input
-        *ngIf="started"
+        *ngIf="started && beforeNext"
         type="button"
-        (click)="nextStage()"
+        (click)="nextStage(); beforeNext = false;"
         value="CHANGE STAGE"
       />
+      <button *ngIf="started && !beforeNext" (click)="beforeNext = true">BEFORE NEXT</button>
       <input *ngIf="!started" type="button" (click)="start()" value="START" />
       <input type="button" (click)="connect()" value="connect" />
       <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />

@@ -7,6 +7,8 @@ const NEXT = 2;
 const END = 3;
 const NEW_TABLE = 4;
 const NEW_MEETING = 5;
+const BEFORE_NEXT = 6;
+const HAS_RATED = 7;
 
 /**
  * SocketHandler that handles listening to a socket
@@ -91,6 +93,12 @@ class SocketHandler {
                   em.next(new_msg);
                 });
             });
+            break;
+          case BEFORE_NEXT:
+            em.next(new_msg);
+            break;
+          case HAS_RATED:
+            this.#orgSocket.send(JSON.stringify(new_msg));
             break;
           case END:
             eventSchema.findOne({ _id: this.#event }).exec(() => {

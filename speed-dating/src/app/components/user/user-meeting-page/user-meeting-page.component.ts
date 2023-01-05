@@ -24,6 +24,7 @@ export class UserMeetingPageComponent implements OnInit {
   @Input() userName: string = '';
   user: Profile | undefined;
   clicked: boolean = false;
+  rate: boolean = false;
 
   public meeting: Meeting | undefined;
   public otherUser: Profile | undefined;
@@ -42,23 +43,29 @@ export class UserMeetingPageComponent implements OnInit {
      * @param data is a {@link Message}
      */
     next: (data: Message) => {
+      console.log(data)
       switch (data.code) {
         case Codes.START:
           this.started = true;
+          this.getEvent();
           break;
         case Codes.NEXT:
           if (data.stage > 0) this.started = true;
+          this.getEvent();
+          break;
+        case Codes.BEFORE_NEXT:
+          this.rate = true;
           break;
         case Codes.END:
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
           this.router.navigate([`/shareContact/`]);
+          this.getEvent();
           break;
         default:
           break;
       }
-      this.getEvent();
       this.message.code = Codes.NONE;
     },
     error: (err) => {
@@ -83,6 +90,18 @@ export class UserMeetingPageComponent implements OnInit {
       this.userName = this.currentRoute.snapshot.paramMap.get('userName')!!;
     }
     this.getEvent();
+  }
+
+  /**
+   * Used to check if they are done rating
+   */
+  doneRating(saved: boolean): void {
+    if (saved) {
+      this.rate = false;
+      this.socket?.sendHasRated(this.message);
+    } else {
+      alert('Something went wrong');
+    }
   }
 
   /**
@@ -178,5 +197,4 @@ export class UserMeetingPageComponent implements OnInit {
   back(): void {
     this.location.back();
   }
-
 }

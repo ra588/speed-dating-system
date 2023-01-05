@@ -111,6 +111,16 @@ export class Socket {
     this.internalSendMessage(token);
   }
 
+  public sendBeforeNext(token: Message) {
+    token.code = Codes.BEFORE_NEXT;
+    this.internalSendMessage(token);
+  }
+
+  public sendHasRated(token: Message) {
+    token.code = Codes.HAS_RATED;
+    this.internalSendMessage(token);
+  }
+
   /**
    * Used to close the socket
    */

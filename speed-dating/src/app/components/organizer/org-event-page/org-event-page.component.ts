@@ -35,6 +35,7 @@ export class OrgEventPageComponent implements OnInit {
   socket: Socket | undefined;
   edit: Boolean = false;
   started: boolean = false;
+  beforeNext: boolean = false;
 
   message: Message = {
     name: 'placeholder',
@@ -44,6 +45,7 @@ export class OrgEventPageComponent implements OnInit {
   };
 
   happenings: Array<string> = [];
+  hasRated: Array<string> = [];
 
   // Observer that handles getting the messages
   obs: Observer<Message> = {
@@ -55,14 +57,24 @@ export class OrgEventPageComponent implements OnInit {
       switch (data.code) {
         case Codes.START:
           this.started = true;
+          this.getEvent();
           break;
         case Codes.NEXT:
           if (data.stage > 0) this.started = true;
+          this.getEvent();
+          break;
+        case Codes.BEFORE_NEXT:
+          this.getEvent();
+          break;
+        case Codes.HAS_RATED:
+          var name = this.event?.participants.find(a => a._id == data.name);
+          this.hasRated.push(`${name?.name}: Has Rated`);
           break;
         case Codes.END:
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
+          this.getEvent();
           break;
         case Codes.NEW_TABLE:
           var name = this.event?.participants.find((a) => a._id == data.name);
@@ -73,9 +85,9 @@ export class OrgEventPageComponent implements OnInit {
           this.happenings.push(`${name?.name}:  Wants new Meeting`)
           break;
         default:
+          this.getEvent();
           break;
       }
-      this.getEvent();
       this.message.code = Codes.NONE;
     },
     error: (err) => {
@@ -166,6 +178,12 @@ export class OrgEventPageComponent implements OnInit {
     const message = this.message;
     message.name = this.organizer!!.name;
     this.socket?.changeMeetingStage(message);
+  }
+
+  beforeNextStage(): void {
+    const message = this.message;
+    message.name = this.organizer!!.name;
+    this.socket?.sendBeforeNext(message);
   }
 
   /**

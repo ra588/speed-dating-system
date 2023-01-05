@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Meeting } from 'src/app/Interfaces/Meeting';
@@ -16,9 +16,9 @@ export class RateMeetingComponent {
   @Input() currentProfile: Profile | null = null;
   @Input() matchProfile: Profile | null = null;
 
-  //meetings
-  meetings: Array<Meeting> = [];
   @Input() currentMeeting: Meeting | null = null;
+
+  @Output('saved') saved: EventEmitter<boolean> = new EventEmitter();
 
   //show interests
   dislike: boolean = false;
@@ -116,26 +116,11 @@ export class RateMeetingComponent {
       this.api
         .putMeeting(this.currentMeeting._id, this.currentMeeting)
         .subscribe();
+      this.saved.emit(true);
     } else {
       alert('No meeting exists between participants');
+      this.saved.emit(false);
     }
-    alert('Information saved');
-  }
-
-  /**
-   * gets the meeting for the current users
-   */
-  getCurrentMeeting() {
-    this.meetings.forEach((m) => {
-      if (
-        (this.currentProfile?._id === m.user1._id &&
-          this.matchProfile?._id === m.user2._id) ||
-        (this.matchProfile?._id === m.user1._id &&
-          this.currentProfile?._id === m.user2._id)
-      ) {
-        this.currentMeeting = m;
-      }
-    });
   }
 
   /**
