@@ -1,9 +1,11 @@
 <section class="onbottom">
   <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
     <div class="flex">
-      <p *ngIf="event!!.currentStage > 0">Current stage: {{ event?.currentStage }}</p>
+      <p *ngIf="event!!.currentStage > 0">
+        Current stage: {{ event?.currentStage }}
+      </p>
       <p *ngIf="event!!.currentStage <= 0">Event not Started</p>
-      <br>
+      <br />
       <button
         class="save"
         *ngIf="started && beforeNext"
@@ -13,20 +15,25 @@
       </button>
       <button
         class="save"
-        *ngIf="started && !beforeNext && event!!.currentStage <= 0;"
-        (click)="nextStage();"
+        *ngIf="started && !beforeNext && event!!.currentStage <= 0"
+        (click)="nextStage()"
       >
         START MEETINGS
       </button>
       <button
         class="edit"
-        *ngIf="started && !beforeNext && event!!.currentStage > 0;"
+        *ngIf="started && !beforeNext && event!!.currentStage > 0"
         (click)="beforeNextStage(); beforeNext = true"
       >
         BEFORE NEXT
       </button>
-      <button class="save" *ngIf="!started" (click)="start()">START</button>
-      <button class="save" (click)="connect()">connect</button>
+      <button class="save" *ngIf="!started && !last" (click)="start()">
+        START
+      </button>
+      <button class="cancel" *ngIf="started && last" (click)="close()">
+        DONE
+      </button>
+      <!-- <button *ngIf="!started" class="save" (click)="connect()">connect</button> -->
       <button class="cancel" *ngIf="started" type="button" (click)="close()">
         CLOSE
       </button>
@@ -101,10 +108,7 @@
       <div *ngIf="beforeNext">
         <h3>Has Rated their Match</h3>
         <ol class="border">
-          <li
-            *ngFor="let str of hasRated; index as i"
-            value=""
-          >
+          <li *ngFor="let str of hasRated; index as i" value="">
             {{ str }}
           </li>
         </ol>

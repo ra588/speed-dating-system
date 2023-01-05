@@ -37,6 +37,7 @@ export class OrgEventPageComponent implements OnInit {
   edit: Boolean = false;
   started: boolean = false;
   beforeNext: boolean = false;
+  last: boolean = false;
 
   message: Message = {
     name: 'placeholder',
@@ -63,6 +64,9 @@ export class OrgEventPageComponent implements OnInit {
         case Codes.NEXT:
           this.hasRated = [];
           if (data.stage > 0) this.started = true;
+          if (data.stage >= 3) { 
+            this.last = true;
+          }
           this.getEvent();
           break;
         case Codes.BEFORE_NEXT:
