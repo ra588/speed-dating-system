@@ -32,9 +32,11 @@ export class OrgEventPageComponent implements OnInit {
   profiles: Array<Profile> = [];
   organizer: Profile | undefined;
   event: Event | undefined;
+  currentMeeting: Meeting | undefined;
   socket: Socket | undefined;
   edit: Boolean = false;
   started: boolean = false;
+  beforeNext: boolean = false;
 
   message: Message = {
     name: 'placeholder',
@@ -44,6 +46,7 @@ export class OrgEventPageComponent implements OnInit {
   };
 
   happenings: Array<string> = [];
+  hasRated: Array<string> = [];
 
   // Observer that handles getting the messages
   obs: Observer<Message> = {
@@ -55,33 +58,44 @@ export class OrgEventPageComponent implements OnInit {
       switch (data.code) {
         case Codes.START:
           this.started = true;
+          this.getEvent();
           break;
         case Codes.NEXT:
+          this.hasRated = [];
           if (data.stage > 0) this.started = true;
+          this.getEvent();
+          break;
+        case Codes.BEFORE_NEXT:
+          this.getEvent();
+          break;
+        case Codes.HAS_RATED:
+          var name = this.event?.participants.find((a) => a._id == data.name);
+          this.hasRated.push(`${name?.name}: Has Rated`);
           break;
         case Codes.END:
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
+          this.getEvent();
           break;
         case Codes.NEW_TABLE:
           var name = this.event?.participants.find((a) => a._id == data.name);
-          this.happenings.push(`${name?.name}:  Wants new Table`)
+          this.happenings.push(`${name?.name}:  Wants new Table`);
           break;
         case Codes.NEW_MEETING:
           var name = this.event?.participants.find((a) => a._id == data.name);
-          this.happenings.push(`${name?.name}:  Wants new Meeting`)
+          this.happenings.push(`${name?.name}:  Wants new Meeting`);
           break;
         default:
+          this.getEvent();
           break;
       }
-      this.getEvent();
       this.message.code = Codes.NONE;
     },
     error: (err) => {
       console.log(err);
     },
-    complete: () => { },
+    complete: () => {},
   };
 
   constructor(
@@ -89,7 +103,7 @@ export class OrgEventPageComponent implements OnInit {
     private currentRoute: ActivatedRoute,
     private router: Router,
     private location: Location
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -105,11 +119,10 @@ export class OrgEventPageComponent implements OnInit {
    */
   private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
-      next: (data) => {
-        if (data.currentStage == undefined) data.currentStage = 0;
-        this.event = data;
-        this.profiles = data.participants;
-        if (this.organizer == undefined) this.organizer = data.organizer;
+      next: (event) => {
+        this.event = event;
+        this.profiles = event.participants;
+        if (this.organizer == undefined) this.organizer = event.organizer;
       },
       error: (err) => {
         console.log(err);
@@ -168,13 +181,28 @@ export class OrgEventPageComponent implements OnInit {
     this.socket?.changeMeetingStage(message);
   }
 
+  beforeNextStage(): void {
+    const message = this.message;
+    message.name = this.organizer!!.name;
+    this.socket?.sendBeforeNext(message);
+  }
+
+  public clickedElem: any = { id: 'NONE' };
+
   /**
    * Used to hide and show an element that is clicked
    * @param elem is the element to hide or show
    */
   showHide(elem: any): void {
-    if (elem.classList.contains('hidden')) elem.classList = '';
-    else elem.classList += 'hidden';
+    if (this.clickedElem.id == 'NONE') {
+      this.clickedElem = elem;
+    } else {
+      if (this.clickedElem.id == elem.id) {
+        this.clickedElem = { id: 'NONE' };
+      } else {
+        this.clickedElem = elem;
+      }
+    }
   }
 
   /**
@@ -232,7 +260,9 @@ export class OrgEventPageComponent implements OnInit {
    * @param event is the index-number of the clicked table
    */
   clickedIndex(event: Number): void {
-    const meeting = this.event?.meetings.find((a) => a.table == event);
+    const meeting = this.event?.meetings.find(
+      (a) => a.table == event && a.meetingNumber === this.event?.currentStage
+    );
     if (meeting) {
       this.conn.getMeeting(meeting?._id).subscribe({
         next: (data: Meeting) => {

@@ -118,7 +118,6 @@ export class OrgMeetingPageComponent implements OnInit {
   resetTable(): void {
     this.table = false;
     this.tableIndex = -1;
-    this.chosenElem2 = undefined;
   }
 
   /**

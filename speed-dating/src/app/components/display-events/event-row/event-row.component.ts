@@ -41,7 +41,7 @@ export class EventRowComponent implements OnInit {
    * Determines the height of the event card based on if it is expanded or not.
    */
   getRowHeight() {
-    return this.isExpanded ? '210px' : '70px';
+    return this.isExpanded ? '22vh' : '70px';
   }
 
   /**

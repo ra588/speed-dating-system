@@ -101,7 +101,6 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
     const newTable = this.isInside(newEvent);
     if (newTable == undefined) return;
     const index = this.tables?.tableList.findIndex((a) => a.x == newTable.x && a.y == newTable.y);
-    console.log(index)
     this.tableIndex.emit(index);
   }
 

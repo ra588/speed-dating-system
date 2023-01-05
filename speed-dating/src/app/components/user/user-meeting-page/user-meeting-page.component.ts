@@ -24,6 +24,7 @@ export class UserMeetingPageComponent implements OnInit {
   @Input() userName: string = '';
   user: Profile | undefined;
   clicked: boolean = false;
+  rate: boolean = false;
 
   public meeting: Meeting | undefined;
   public otherUser: Profile | undefined;
@@ -45,32 +46,40 @@ export class UserMeetingPageComponent implements OnInit {
       switch (data.code) {
         case Codes.START:
           this.started = true;
+          this.getEvent();
           break;
         case Codes.NEXT:
           if (data.stage > 0) this.started = true;
+          this.getEvent();
+          break;
+        case Codes.BEFORE_NEXT:
+          if (this.event?.currentStage!! > 0) this.rate = true;
           break;
         case Codes.END:
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
+          if(this.event?.currentStage!! > 0)
+            this.router.navigate([`/shareContact/`]);
+          this.getEvent();
           break;
         default:
           break;
       }
-      this.getEvent();
       this.message.code = Codes.NONE;
     },
     error: (err) => {
       console.log(err);
     },
-    complete: () => { },
+    complete: () => {},
   };
 
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
+    private router: Router,
     private location: Location
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -84,14 +93,28 @@ export class UserMeetingPageComponent implements OnInit {
   }
 
   /**
+   * Used to check if they are done rating
+   */
+  doneRating(saved: boolean): void {
+    if (saved) {
+      this.rate = false;
+      this.socket?.sendHasRated(this.message);
+    } else {
+      alert('Something went wrong');
+    }
+  }
+
+  /**
    * Used to get a single meeting from an event, based on if the user
    * @param event - either an {@link Event} or potentially undefined
    * @return a {@link Meeting} or undefined
    */
-  getMeeting(event: Event | undefined): Meeting | undefined {
+  private getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
       return event.meetings.find(
-        (a) => a.user1._id === this.user?._id || a.user2._id === this.user?._id
+        (a) =>
+          (a.user1._id === this.user?._id || a.user2._id === this.user?._id) &&
+          event.currentStage === a.meetingNumber
       )!!;
     }
     return undefined;
@@ -103,10 +126,12 @@ export class UserMeetingPageComponent implements OnInit {
   private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
       next: (event) => {
-        if (event.currentStage == undefined) event.currentStage = 0;
         this.event = event;
-        if (!this.user) this.getProfile(this.event);
-        else this.meeting = this.getMeeting(event);
+        if (!this.user) this.getProfile(event);
+        else {
+          this.meeting = this.getMeeting(event);
+          this.otherUser = this.meeting?.user2;
+        }
       },
       error: (err) => {
         console.log(err);
@@ -155,23 +180,11 @@ export class UserMeetingPageComponent implements OnInit {
   }
 
   /**
-   * Used to recieve which index was clicked
-   * Can be used to further go to the meeting itself
-   * @param event is the index-number of the clicked table
-   */
-  clickedIndex(event: Number): void {
-    const meeting = this.event?.meetings.find((a) => a.table == event);
-    if (meeting && meeting._id == this.meeting?._id) {
-      this.clicked = true;
-    } else console.log(meeting);
-  }
-
-  /**
    * Used to close the Socket, and make the variable undefined
    */
   close(): void {
-    this.socket?.close();
     this.started = false;
+    this.socket?.close();
     this.socket = undefined;
   }
 

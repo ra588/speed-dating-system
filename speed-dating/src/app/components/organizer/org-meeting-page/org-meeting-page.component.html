@@ -1,63 +1,66 @@
 <section class="intop">
-  <h1 *ngIf="message">{{ message }}</h1>
-  <div
-    class="profiles"
-    #option1
-    [ngClass]="chosenElem1 == option1 ? 'clicked' : ''"
-    (click)="resetTable(); chosenElem1 = option1; choice1 = true"
-  >
-    <img
-      src="{{ meeting?.user1?.picture }}"
-      alt="{{ meeting?.user1?.name }} image"
-      class="image"
-    />
-    <aside>
-      <p>Name: {{ meeting?.user1?.name }}</p>
-      <p>
-        Description:
-        {{ meeting?.user1?.description }}
-      </p>
-    </aside>
-  </div>
-  <div>
-    <input type="button" (click)="back(false)" value="BACK" />
-  </div>
-  <div
-    class="profiles"
-    #option2
-    [ngClass]="chosenElem1 == option2 ? 'clicked' : ''"
-    (click)="resetTable(); choice1 = false; chosenElem1 = option2"
-  >
-    <img
-      src="{{ meeting?.user2?.picture }}"
-      alt="{{ meeting?.user1?.name }} image"
-      class="image"
-    />
-    <aside>
-      <p>Name: {{ meeting?.user2?.name }}</p>
-      <p>
-        Description:
-        {{ meeting?.user2?.description }}
-      </p>
-    </aside>
-  </div>
-  <div>
+  <table class="profileAside">
+    <tr
+      class="profiles editable"
+      #option1
+      [ngClass]="chosenElem1 == option1 ? 'save' : ''"
+      (click)="resetTable(); chosenElem1 = option1; choice1 = true"
+    >
+      <img
+        src="{{ meeting?.user1?.picture }}"
+        alt="{{ meeting?.user1?.name }} image"
+        class="image"
+      />
+      <aside class="visualWeight">
+        <p>Name: {{ meeting?.user1?.name }}</p>
+        <p>
+          Description:
+          {{ meeting?.user1?.description }}
+        </p>
+      </aside>
+    </tr>
+    <tr
+      class="profiles editable"
+      #option2
+      [ngClass]="chosenElem1 == option2 ? 'save' : ''"
+      (click)="resetTable(); choice1 = false; chosenElem1 = option2"
+    >
+      <img
+        src="{{ meeting?.user2?.picture }}"
+        alt="{{ meeting?.user1?.name }} image"
+        class="image"
+      />
+      <aside class="visualWeight">
+        <p>Name: {{ meeting?.user2?.name }}</p>
+        <p>
+          Description:
+          {{ meeting?.user2?.description }}
+        </p>
+      </aside>
+    </tr>
+  </table>
+
+  <aside>
+    <div>
+      <button class="cancel" (click)="back(false)">BACK</button>
+    </div>
     <p
       #meetingTable
-      [ngClass]="chosenElem1 == meetingTable ? 'clicked' : ''"
-      (click)="reloadMeetings(); chosenElem1 = meetingTable; table = true;"
+      [ngClass]="chosenElem1 == meetingTable ? 'save' : ''"
+      class="editable visualWeight"
+      (click)="reloadMeetings(); chosenElem1 = meetingTable; table = true"
     >
       Current Table: {{ meeting?.table }}
       <br />
       Click to change
     </p>
-    <input type="button" (click)="changeTable()" value="change table" />
-    <ol *ngIf="hidden">
+    <button (click)="changeTable()">change table</button>
+    <ul *ngIf="hidden" class="list_style_none">
       <ng-container *ngFor="let table of meetingList">
-        <li *ngIf="table.table != meeting!!.table">
+        <li *ngIf="table.table != meeting!!.table" class="border">
           <p
             #table1
-            [ngClass]="chosenElem2 == table1 ? 'clicked' : ''"
+            [ngClass]="chosenElem2 == table1 ? 'save' : ''"
             (click)="
               reloadMeetings(); chosenElem2 = table1; tableIndex = table.table
             "
@@ -66,7 +69,8 @@
           </p>
           <p
             #user1
-            [ngClass]="chosenElem2 == user1 ? 'clicked' : ''"
+            [ngClass]="chosenElem2 == user1 ? 'save' : ''"
+            class="center editable"
             (click)="
               resetTable();
               temp2 = table.user1;
@@ -79,7 +83,8 @@
           </p>
           <p
             #user2
-            [ngClass]="chosenElem2 == user2 ? 'clicked' : ''"
+            [ngClass]="chosenElem2 == user2 ? 'save' : ''"
+            class="center editable"
             (click)="
               resetTable();
               temp2 = table.user2;
@@ -92,9 +97,9 @@
           </p>
         </li>
       </ng-container>
-      <li>
-        <input type="button" (click)="save()" value="Save Selection" />
+      <li class="hideSurround">
+        <button class="save" (click)="save()">Save Selection</button>
       </li>
-    </ol>
-  </div>
+    </ul>
+  </aside>
 </section>

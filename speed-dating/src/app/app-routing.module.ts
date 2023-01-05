@@ -9,21 +9,27 @@ import { OrgEventPageComponent } from './components/organizer/org-event-page/org
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
+import { RegisterComponent } from './components/user/register/register.component'
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import {CreateEventComponent} from "./components/organizer/create-event/create-event.component";
 
 const routes: Routes = [
   { path: 'meetingInfo', component: MeetingInfoComponent },
-  { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
-  { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
-  { path: 'rateMeeting/:userName1/:userName2', component: RateMeetingComponent },
+  { path: 'meetingInfo/:userName1/:userName2/:meetingID/:eventID', component: MeetingInfoComponent },
+
+  { path: 'rateMeeting', component: RateMeetingComponent },
+  { path: 'rateMeeting/:userName1/:userName2/:meetingID/:eventID', component: RateMeetingComponent },
+
   { path: 'myProfile/:userName', component: MyProfileComponent },
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
+  { path: 'shareContact/:userName1/:userName2/:meetingID/:eventID', component: ShareContactComponent },
+  { path: 'register', component: RegisterComponent },
+  
   { path: 'tableTemplate', component: TableTemplateComponent },
   { path: 'allEvents/:profile', component: DisplayEventsComponent },
   { path: 'createEvent/:userName', component: CreateEventComponent },
