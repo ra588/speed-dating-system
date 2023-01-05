@@ -1,5 +1,6 @@
 .resize {
-  min-width: 100%;
-  min-height: 100%;
-  padding: 10px;
+  max-width: 95vw;
+  max-height: 95vh;
+  margin-left: 1vw;
+  margin-right: 1vw;
 }

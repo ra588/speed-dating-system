@@ -15,16 +15,22 @@ import { EventPageComponent } from './components/user/event-page/event-page.comp
 
 const routes: Routes = [
   { path: 'meetingInfo', component: MeetingInfoComponent },
+<<<<<<< HEAD
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'eventPage', component: EventPageComponent},
   { path: 'eventPage/:userName', component: EventPageComponent},
+=======
+>>>>>>> c9c2b247bdb6736b77face0ac149ff91e80c69c5
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
   { path: 'meetingInfo/:userName1/:userName2/:meetingID/:eventID', component: MeetingInfoComponent },
+
+  { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'rateMeeting/:userName1/:userName2/:meetingID/:eventID', component: RateMeetingComponent },
+
   { path: 'myProfile/:userName', component: MyProfileComponent },
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
   { path: 'shareContact/:userName1/:userName2/:meetingID/:eventID', component: ShareContactComponent },
