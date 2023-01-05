@@ -56,7 +56,7 @@ Cards create by:
 | Sven Englsperger Raswill | 69            |
 
 | name                     | total completed cards |
-| :-:                        | :-:                     |
+| :-:                      | :-:                   |
 | Alexander Berglund       | 3                     |
 |                          | 1                     |
 | Rama Bito                | 3                     |
@@ -67,7 +67,7 @@ Cards create by:
 #### Sprint 1
 
 | name                     | sprint1 completed cards |
-| :-:                        | :-:                       |
+| :-:                      | :-:                     |
 | Alexander Berglund       | 2                       |
 | Rama Bito                | 2                       |
 | Emil Sivertsson          | 1                       |
@@ -77,7 +77,7 @@ Cards create by:
 #### Sprint 2
 
 | name                     | sprint2 completed cards |
-| :-:                        | :-:                       |
+| :-:                      | :-:                     |
 | Anton Byström            | 10                      |
 | Sven Englsperger Raswill | 17                      |
 
@@ -137,4 +137,12 @@ Sven:
 
 Rama:
 
+## Testing
 
+### Individual Testing
+
+During the duration of the sprints, each component has been tested by the developers, and
+second-tested again by both other developers, and by people around the developers.
+
+Each feature has been developed with the heuristics in mind, and have all been discussed in relation
+to how the feature might be used by a user.
