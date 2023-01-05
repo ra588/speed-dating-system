@@ -28,38 +28,31 @@ export class RateMeetingComponent {
   disintrests: Array<string> = [];
   description: string = '';
 
-  // used for routing to next component
-  userName1: string | null = null;
-  userName2: string | null = null;
-  meetingID: string | null = null;
-  eventID: string | null = null;
-
   ngOnInit(): void {
     /**
-     * by adding "/<userName>/<userName>" to the route
+     * by adding "/<userName>/<userName>/<meetingID>" to the route
      * where the first user will be able to rate the second user
      */
     if (this.currentProfile && this.matchProfile && this.currentMeeting) {
 
     } else {
       const param = this.route.snapshot.paramMap;
-      this.userName1 = param.get('userName1');
-      this.userName2 = param.get('userName2');
-      this.meetingID = param.get('meetingID');
-      this.eventID = param.get('eventID');
+      const userName1 = param.get('userName1');
+      const userName2 = param.get('userName2');
+      const meetingID = param.get('meetingID');
       if (
-        this.userName1 !== null &&
-        this.userName2 !== null &&
-        this.meetingID !== null
+        userName1 !== null &&
+        userName2 !== null &&
+        meetingID !== null
       ) {
-        this.api.getProfile(this.userName1).subscribe((res) => {
+        this.api.getProfile(userName1).subscribe((res) => {
           this.currentProfile = res;
         });
-        this.api.getProfile(this.userName2).subscribe((res) => {
+        this.api.getProfile(userName2).subscribe((res) => {
           this.matchProfile = res;
         });
         this.api
-          .getMeeting(this.meetingID)
+          .getMeeting(meetingID)
           .subscribe((res) => (this.currentMeeting = res));
       } else {
         console.log('error, no profile found, running default profile');

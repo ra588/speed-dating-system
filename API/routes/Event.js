@@ -21,16 +21,6 @@ router.route("").get((req, res) => {
         populate: {
           path: 'user2'
         }})
-      .populate({
-        path: 'meetings',
-        populate: {
-          path: 'user1Results'
-        }})
-      .populate({
-        path: 'meetings',
-        populate: {
-          path: 'user2Results'
-        }})
       .populate('organizer')  // Add this line to populate the organizer property
       .exec(function(err, event) {
         if (err) {
@@ -53,16 +43,6 @@ router.route("/:id").get((req, res) => {
       path: 'meetings',
       populate: {
         path: 'user2'
-      }})
-    .populate({
-      path: 'meetings',
-      populate: {
-        path: 'user1Results'
-      }})
-    .populate({
-      path: 'meetings',
-      populate: {
-        path: 'user2Results'
       }})
       .populate('organizer')
     .exec(function(err, event) {

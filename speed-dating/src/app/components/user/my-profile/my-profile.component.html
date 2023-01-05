@@ -8,18 +8,18 @@
       <div class="image">
         <app-profile-image
           class="img"
-          [profile]="profile"
+          [profile]="profile!"
           [edit]="edit"
           (ifCrop)="updateParent($event)"
         ></app-profile-image>
         <div *ngIf="edit && !ifCrop">
           <label>
             Enter name:
-            <input type="text" [(ngModel)]="profile.name" />
+            <input type="text" [(ngModel)]="profile!.name" />
           </label>
           <label>
             Change password:
-            <input type="password" [(ngModel)]="profile.password" />
+            <input type="password" [(ngModel)]="profile!.password" />
           </label>
         </div>
       </div>
@@ -40,34 +40,34 @@
         </label>
         <app-interests
           (click)="chosenIntrests($event)"
-          [profile]="profile"
+          [profile]="profile!"
         ></app-interests>
       </div>
       <div *ngIf="!ifCrop">
         <div class="info" *ngIf="!edit">
-          <p>PhoneNumber: {{ profile.phoneNumber }}</p>
-          <p>Sex: {{ profile.sex }}</p>
+          <p>PhoneNumber: {{ profile!.phoneNumber }}</p>
+          <p>Sex: {{ profile!.sex }}</p>
         </div>
         <div class="info" *ngIf="edit">
           <label
-            >PhoneNumber: <input type="text" [(ngModel)]="profile.phoneNumber"
+            >PhoneNumber: <input type="text" [(ngModel)]="profile!.phoneNumber"
           /></label>
           <label
             >Sex:
             <select
-              *ngIf="profile.sex === 'man'"
+              *ngIf="profile!.sex === 'man'"
               #sex
               (change)="changeSex(sex.value)"
             >
-              <option default>{{ profile.sex }}</option>
+              <option default>{{ profile!.sex }}</option>
               <option value="woman">woman</option>
             </select>
             <select
-              *ngIf="profile.sex === 'woman'"
+              *ngIf="profile!.sex === 'woman'"
               #sex
               (change)="changeSex(sex.value)"
             >
-              <option default>{{ profile.sex }}</option>
+              <option default>{{ profile!.sex }}</option>
               <option value="man">man</option>
             </select>
           </label>
@@ -80,7 +80,7 @@
           name="description"
           placeholder="Write a short description about your shelf..."
           rows="5"
-          [(ngModel)]="profile.description"
+          [(ngModel)]="profile!.description"
         ></textarea>
       </div>
       <div *ngIf="edit && !ifCrop" class="buttons">

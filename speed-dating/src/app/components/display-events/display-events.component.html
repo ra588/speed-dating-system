@@ -6,7 +6,7 @@
         *ngFor="let event of events; index as i"
         [index]="i"
         [event]="event"
-        [userName]="profile!.userName"
+        [profile]="profile"
       ></app-event-row>
     </tbody>
   </table>

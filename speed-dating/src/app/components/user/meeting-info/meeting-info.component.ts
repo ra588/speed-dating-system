@@ -13,11 +13,7 @@ export class MeetingInfoComponent implements OnInit {
 
   @Input() profile: Profile | null = null;
 
-  // used for routing to next component
-  userName1: string | null = null;
-  userName2: string | null = null;
-  meetingID: string | null = null;
-  eventID: string | null = null;
+  boolean: boolean = false;
 
   ngOnInit(): void {
     /**
@@ -27,12 +23,14 @@ export class MeetingInfoComponent implements OnInit {
 
     if (this.profile == null) {
       const param = this.route.snapshot.paramMap;
-      this.userName1 = param.get('userName1');
-      this.userName2 = param.get('userName2');
-      this.meetingID = param.get('meetingID');
-      this.eventID = param.get('eventID');
-      if (this.userName2 !== null) {
-        this.api.getProfile(this.userName2).subscribe((res) => {
+      const userName = param.get('userName');
+      const bool = param.get('boolean');
+      if (bool === "true") {
+        this.boolean = true;
+      }
+
+      if (userName !== null) {
+        this.api.getProfile(userName).subscribe((res) => {
           this.profile = res;
         });
       } else {
