@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 
@@ -10,14 +10,28 @@ import { Profile } from 'src/app/Interfaces/Profile';
 })
 export class EventPageComponent {
   @Input() profile: Profile | undefined
+  allMatches: Array<Profile> = [];
+
+  matches: boolean = false;
 
   constructor(
     private connection: Connection,
-    private route: ActivatedRoute,) {}
+    private activeRoute: ActivatedRoute,
+    private route: Router) {}
 
   ngOnInit(): void {
     this.getProfile();
   }
+
+  viewProfile() {
+    this.route.navigate(["myProfile/"+this.profile?.name])
+  }
+
+  viewMatches() {
+    console.log(this.allMatches)
+    this.matches = this.matches === true? false: true;
+  }
+
 
   /**
    * fetches profile from database
@@ -28,13 +42,14 @@ export class EventPageComponent {
      * user will be able to see and edit theire profile
      */
     if (this.profile === undefined) {
-      const param = this.route.snapshot.paramMap;
+      const param = this.activeRoute.snapshot.paramMap;
       const userName = param.get("userName");
       if (userName !== null) {
         this.connection
         .getProfile(userName)
         .subscribe((res) => {
           this.profile = res;
+          this.getMatches(res);
         });
       } else {
         console.log("error, no profile found, running default profile")
@@ -42,8 +57,26 @@ export class EventPageComponent {
         .getProfile('carl')
         .subscribe((res) => {
           this.profile = res;
+          this.getMatches(res);
         });
       }
     }
+  }
+
+  getMatches(profile: Profile) {
+    profile.events.forEach(event => {
+      event.meetings.forEach(meeting => {
+        if (profile._id === meeting.user1._id) {
+          if (meeting.user1Results.shareDetails && meeting.user2Results.shareDetails) {
+            this.allMatches.push(meeting.user2)
+          }
+        }
+        if (profile._id === meeting.user2._id) {
+          if (meeting.user1Results.shareDetails && meeting.user2Results.shareDetails) {
+            this.allMatches.push(meeting.user1)
+          }
+        }
+      })
+    })
   }
 }

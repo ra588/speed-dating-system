@@ -17,10 +17,9 @@ import { Profile } from '../../Interfaces/Profile';
  */
 export class DisplayEventsComponent implements OnInit {
   header: string = 'Upcoming events';
+  @Input() profile: Profile | undefined;
   // @Input() credentials: string = "";
-  currentUser: string = 'charlotte';
   events: Array<Event> = [];
-  profile?: Profile;
 
   constructor(private connection: Connection, private route: ActivatedRoute) {}
 
@@ -28,21 +27,26 @@ export class DisplayEventsComponent implements OnInit {
    * Gets the profile of the current user as well as all the events.
    */
   ngOnInit(): void {
-    const currentUser = this.route.snapshot.paramMap.get('profile');
-    if (currentUser !== null) {
-      this.currentUser = currentUser;
+    if (this.profile === undefined) {
 
-      this.connection
-        .getProfile(this.currentUser)
+      const currentUser = this.route.snapshot.paramMap.get('profile');
+      if (currentUser !== null) {
+        
+        this.connection
+        .getProfile(currentUser)
         .subscribe((profile: Profile) => {
           this.profile = profile;
         });
-    }
-
-    this.connection.getEvents().subscribe((events: Array<Event>) => {
-      this.events = events;
+      }
+      
+      this.connection.getEvents().subscribe((events: Array<Event>) => {
+        this.events = events;
+        this.events.sort(this.compareDates);
+      });
+    } else {
+      this.events = this.profile.events;
       this.events.sort(this.compareDates);
-    });
+    }
   }
 
   /**

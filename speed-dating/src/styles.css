@@ -6,11 +6,6 @@
   box-sizing: border-box;
 }
 
-html {
-  margin-left: 10%;
-  margin-right: 10%;
-}
-
 body {
   vertical-align: middle;
   background-color: #c5d5cb;
@@ -27,9 +22,12 @@ input, label, select {
 }
 
 p, input{
-    text-transform: capitalize;
     font-size: 14px;
     text-align: center;
+}
+
+p::first-letter{
+    text-transform: uppercase;
 }
 
 form {
