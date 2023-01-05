@@ -27,11 +27,9 @@ export class EventPageComponent {
     this.route.navigate(["myProfile/"+this.profile?.name])
   }
 
-  viewMatches() {
-    console.log(this.allMatches)
-    this.matches = this.matches === true? false: true;
+  checkoutProfile(profile: Profile) {
+    this.route.navigate(["meetingInfo/"+profile.name])
   }
-
 
   /**
    * fetches profile from database

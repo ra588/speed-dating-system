@@ -10,11 +10,9 @@
     justify-content: center;
 }
 
-.match {
+.border {
     width: 90%;
     display: flex;
-    border: solid 2px;
-    border-radius: 6px;
     margin: auto;
     margin-top: 5px;
 }
@@ -25,7 +23,7 @@ img {
     height: 150px;
 }
 
-.match p {
-    margin-top: 70px;
-    margin-left: 50px;
+.border p {
+    margin-top: 65px;
+    margin-left: 55px;
 }
