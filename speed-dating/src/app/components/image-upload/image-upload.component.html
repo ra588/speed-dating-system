@@ -30,15 +30,12 @@
 </mat-card>
 
 <div *ngIf="image" class="img-preview-container">
-    
     <div class="img-preview{{image.status === 'fail' ? '-error': ''}}" 
         [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
     </div>
-    
     <div *ngIf="image.pending" class="img-loading-overlay">
         <div class="img-spinning-circle"></div>
     </div>
-    
 </div>
 
 
