@@ -12,7 +12,7 @@
             [chosenIndex]="meeting.table.valueOf()"
           ></app-display-tables>
           <app-display-tables
-            *ngIf="event?.tables != undefined"
+            *ngIf="event?.tables != undefined && !meeting"
             [tables]="event?.tables"
             [chosenIndex]="-1"
           ></app-display-tables>

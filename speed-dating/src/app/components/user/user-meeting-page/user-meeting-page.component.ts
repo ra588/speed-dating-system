@@ -43,11 +43,10 @@ export class UserMeetingPageComponent implements OnInit {
      * @param data is a {@link Message}
      */
     next: (data: Message) => {
-      console.log(data)
+      console.log(data);
       switch (data.code) {
         case Codes.START:
           this.started = true;
-          this.socket?.changeMeeting(this.message);
           this.getEvent();
           break;
         case Codes.NEXT:
@@ -55,8 +54,7 @@ export class UserMeetingPageComponent implements OnInit {
           this.getEvent();
           break;
         case Codes.BEFORE_NEXT:
-          if(this.event?.currentStage!! > 0)
-            this.rate = true;
+          if (this.event?.currentStage!! > 0) this.rate = true;
           break;
         case Codes.END:
           this.socket?.close();
@@ -73,7 +71,7 @@ export class UserMeetingPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => { },
+    complete: () => {},
   };
 
   constructor(
@@ -81,7 +79,7 @@ export class UserMeetingPageComponent implements OnInit {
     private currentRoute: ActivatedRoute,
     private router: Router,
     private location: Location
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -114,7 +112,9 @@ export class UserMeetingPageComponent implements OnInit {
   private getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
       return event.meetings.find(
-        (a) => (a.user1._id === this.user?._id || a.user2._id === this.user?._id) && event.currentStage === a.meetingNumber 
+        (a) =>
+          (a.user1._id === this.user?._id || a.user2._id === this.user?._id) &&
+          event.currentStage === a.meetingNumber
       )!!;
     }
     return undefined;
@@ -128,7 +128,10 @@ export class UserMeetingPageComponent implements OnInit {
       next: (event) => {
         this.event = event;
         if (!this.user) this.getProfile(event);
-        else this.meeting = this.getMeeting(event);
+        else {
+          this.meeting = this.getMeeting(event);
+          this.otherUser = this.meeting?.user2;
+        }
       },
       error: (err) => {
         console.log(err);

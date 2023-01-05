@@ -66,23 +66,6 @@ class SocketHandler {
     this.#server.close();
   }
 
-  #updateStage() {
-    eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
-      if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-      eventSchema
-        .findOneAndUpdate(
-          { _id: event._id },
-          { currentStage: event.currentStage + 1 },
-          { new: true }
-        )
-        .exec((err, event) => {
-          if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-          new_msg.stage = event.currentStage;
-          em.next(new_msg);
-        });
-    });
-  }
-
   /**
    * Methd to listen for any connections
    * @param socket is the socket to add to the internal Subject
@@ -91,16 +74,29 @@ class SocketHandler {
     new Observable((em) => {
       socket.on("message", (msg) => {
         var new_msg = JSON.parse(msg);
-        console.log(new_msg);
         switch (new_msg.code) {
           case START:
             eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
               if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-              if (event.currentStage == 0) {
+              console.log(event)
+              if (event.currentStage <= 0) {
                 eventSchema
                   .findOneAndUpdate(
                     { _id: event._id },
-                    { currentStage: event.currentStage + 1 },
+                    { currentStage: 1 },
+                    { new: true }
+                  )
+                  .exec((err, event) => {
+                    console.log(event)
+                    if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                    new_msg.stage = 1;
+                    em.next(new_msg);
+                  });
+              } else {
+                eventSchema
+                  .findOneAndUpdate(
+                    { _id: event._id },
+                    { currentStage: event.currentStage },
                     { new: true }
                   )
                   .exec((err, event) => {
@@ -110,9 +106,23 @@ class SocketHandler {
                   });
               }
             });
+            em.next(new_msg);
             break;
           case NEXT:
-            this.#updateStage()
+            eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+              if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+              eventSchema
+                .findOneAndUpdate(
+                  { _id: event._id },
+                  { currentStage: event.currentStage + 1 },
+                  { new: true }
+                )
+                .exec((err, event) => {
+                  if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                  new_msg.stage = event.currentStage;
+                  em.next(new_msg);
+                });
+            });
             break;
           case BEFORE_NEXT:
             em.next(new_msg);
@@ -121,7 +131,7 @@ class SocketHandler {
             this.#orgSocket.send(JSON.stringify(new_msg));
             break;
           case END:
-            eventSchema.findOne({ _id: this.#event }).exec(() => {
+            eventSchema.findOneAndUpdate({ _id: this.#event }, { currentStage: 0 }).exec(() => {
               em.next(new_msg);
               this.close();
             });

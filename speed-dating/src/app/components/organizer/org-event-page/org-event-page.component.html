@@ -12,8 +12,15 @@
         CHANGE STAGE
       </button>
       <button
+        class="save"
+        *ngIf="started && !beforeNext && event!!.currentStage <= 0;"
+        (click)="nextStage();"
+      >
+        START MEETINGS
+      </button>
+      <button
         class="edit"
-        *ngIf="started && !beforeNext"
+        *ngIf="started && !beforeNext && event!!.currentStage > 0;"
         (click)="beforeNextStage(); beforeNext = true"
       >
         BEFORE NEXT
