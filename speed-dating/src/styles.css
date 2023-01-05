@@ -8,13 +8,19 @@
 
 body {
   vertical-align: middle;
-  background-color: #c5d5cb;
+  background-color: #151618;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  color: black;
+  color: white;
   text-align: center;
     max-width: 700px;
     margin: 0 auto;
 }
+
+/* section { */
+/*   background-color: #202123; */
+/* } */
+/**/
+/* #54545C */
 
 input, label, select {
     display: block;
@@ -49,6 +55,8 @@ input[type="password"] {
   margin: 8px auto;
   display: block;
   border: 1px solid #ccc;
+  background-color: #202123;
+  color: white;
 }
 
 .container {
@@ -62,7 +70,7 @@ input[type="password"] {
 
 /* Set a style for all buttons */
 button {
-  background-color: #929292;
+  background-color: #202123;
   color: white;
   display: block;
   padding: 8px 12px;
@@ -86,6 +94,12 @@ button[disabled] {
 button:hover {
   opacity: 0.8;
   cursor: pointer;
+  background-color: #029e69 !important;
+}
+
+textarea {
+  background-color: #202123;
+  color: white;
 }
 
 button[disabled]:hover {
@@ -93,7 +107,7 @@ button[disabled]:hover {
 }
 
 .edit {
-  background-color: #929292;
+  background-color: #202123;
 }
 
 .editable {
@@ -101,11 +115,28 @@ button[disabled]:hover {
 }
 
 .save {
-  background-color: #4caf50;
+  background-color: #02b075;
+}
+
+.save:hover {
+  background-color: #029e69 !important;
+}
+
+.hover {
+  background-color: #202123;
+}
+
+.hover:hover {
+  border-radius: 5px;
+  background-color: #029e69 !important;
 }
 
 .cancel {
-  background-color: crimson;
+  background-color: #dc143c;
+}
+
+.cancel:hover {
+  background-color: #c61236 !important;
 }
 
 .intop {
