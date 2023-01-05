@@ -39,6 +39,7 @@ img {
 }
 
 input[type="text"],
+input[type="number"],
 input[type="password"] {
   /* width: 30%; */
   padding: 6px 10px;
