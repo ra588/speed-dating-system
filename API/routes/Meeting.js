@@ -60,6 +60,7 @@ router.route("").post(function (req, res) {
       newMeeting.table = data.table;
       newMeeting.user1Results = data.user1Results;
       newMeeting.user2Results = data.user2Results;
+      newMeeting.meetingNumber = data.meetingNumber;
 
       newMeeting.save(function (err) {
         if (err) {
@@ -86,6 +87,7 @@ router.route("/:id").put(function (req, res) {
         table: data.table,
         user1Results: data.user1Results,
         user2Results: data.user2Results,
+        meetingNumber: data.meetingNumber
       },
     },
     function (err, meeting) {
