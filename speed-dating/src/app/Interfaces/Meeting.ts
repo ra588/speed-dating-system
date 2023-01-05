@@ -14,5 +14,6 @@ export interface Meeting {
     shareDetails: boolean,
     disInterests: Array<string>,
     description: string
-  }
+  },
+  meetingNumber: Number,
 }

@@ -1,15 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
 
 @Component({
-  selector: 'app-myprofile',
+  selector: 'app-my-profile',
   templateUrl: './my-profile.component.html',
   styleUrls: ['./my-profile.component.css'],
 })
 export class MyProfileComponent implements OnInit {
-  profile: Profile | null = null; // profile
+  @Input() profile: Profile | undefined; // profile
   intrests: Array<string> = [] // curent instrests
 
   
@@ -70,7 +70,7 @@ export class MyProfileComponent implements OnInit {
    * @param sex sex
    */
   changeSex(sex: string) {
-    if (this.profile !== null) {
+    if (this.profile !== undefined) {
       this.profile.sex = sex;
     }
   }

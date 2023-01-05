@@ -2,7 +2,12 @@
 <section id="event-container">
   <table>
     <tbody>
-      <app-event-row *ngFor="let event of events; index as i" [index]="i" [event]="event" [userName]="profile!.userName"></app-event-row>
+      <app-event-row
+        *ngFor="let event of events; index as i"
+        [index]="i"
+        [event]="event"
+        [profile]="profile"
+      ></app-event-row>
     </tbody>
   </table>
 </section>

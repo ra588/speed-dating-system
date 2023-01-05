@@ -1,7 +1,7 @@
 tr {
   display: block;
   border: 1px solid black;
-  width: 60%;
+  width: 90%;
   margin: 0 auto;
   text-align: center;
   font-size: 14px;
@@ -64,11 +64,11 @@ ul {
   margin-top: 10px;
 }
 
-button:hover {
-  cursor: pointer;
-}
-
 .event-header {
   padding-top: 8px;
+}
+
+.larger {
+  height: 10vh;
 }
 

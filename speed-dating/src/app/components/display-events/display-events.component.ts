@@ -1,16 +1,14 @@
-import {Component, Input, OnInit} from '@angular/core';
-import { Connection } from "../../service/_connections/connection";
-import { Event } from "../../Interfaces/Event";
-import {ActivatedRoute, Router} from '@angular/router';
+import { Component, Input, OnInit } from '@angular/core';
+import { Connection } from '../../service/_connections/connection';
+import { Event } from '../../Interfaces/Event';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { Profile } from "../../Interfaces/Profile";
-
-
+import { Profile } from '../../Interfaces/Profile';
 
 @Component({
   selector: 'app-display-events',
   templateUrl: './display-events.component.html',
-  styleUrls: ['./display-events.component.css']
+  styleUrls: ['./display-events.component.css'],
 })
 
 /**
@@ -18,32 +16,39 @@ import { Profile } from "../../Interfaces/Profile";
  * @author Alexander Berglund
  */
 export class DisplayEventsComponent implements OnInit {
-  header: string = "Upcoming events";
+  header: string = 'Upcoming events';
+  @Input() profile: Profile | undefined;
   // @Input() credentials: string = "";
-  currentUser: string = "charlotte";
   events: Array<Event> = [];
-  profile?: Profile;
 
-  constructor(private connection: Connection, private route: ActivatedRoute) { }
+  constructor(private connection: Connection, private route: ActivatedRoute) {}
 
   /**
    * Gets the profile of the current user as well as all the events.
    */
   ngOnInit(): void {
-    const currentUser = this.route.snapshot.paramMap.get('profile');
-    if (currentUser !== null) {
-      this.currentUser = currentUser;
-    }
+    if (this.profile === undefined) {
 
-    this.connection.getProfile(this.currentUser).subscribe((profile: Profile) => {
-      this.profile = profile;
-    });
-
-    this.connection.getEvents().subscribe(
-      (events: Array<Event>) => {
+      const currentUser = this.route.snapshot.paramMap.get('profile');
+      if (currentUser !== null) {
+        
+        this.connection
+        .getProfile(currentUser)
+        .subscribe((profile: Profile) => {
+          this.profile = profile;
+        });
+      }
+      
+      this.connection.getEvents().subscribe((events: Array<Event>) => {
         this.events = events;
         this.events.sort(this.compareDates);
       });
+    } else {
+      this.connection.getEvents().subscribe((events: Array<Event>) => {
+        this.events = events;
+        this.events.sort(this.compareDates);
+      });
+    }
   }
 
   /**

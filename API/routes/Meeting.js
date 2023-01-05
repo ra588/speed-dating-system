@@ -13,8 +13,6 @@ router.route("").get((req, res) => {
     .find()
     .populate("user1")
     .populate("user2")
-    .populate("user1Results")
-    .populate("user2Results")
     .exec(function (err, meeting) {
       if (err) {
         return res.status(404).send(err);
@@ -29,8 +27,6 @@ router.route("/:id").get(async (req, res) => {
     .findById(req.params.id)
     .populate("user1")
     .populate("user2")
-    .populate("user1Results")
-    .populate("user2Results")
     .exec((err, meeting) => {
       if (err) {
         return res.status(404).send(err);
@@ -60,6 +56,7 @@ router.route("").post(function (req, res) {
       newMeeting.table = data.table;
       newMeeting.user1Results = data.user1Results;
       newMeeting.user2Results = data.user2Results;
+      newMeeting.meetingNumber = data.meetingNumber;
 
       newMeeting.save(function (err) {
         if (err) {
@@ -86,6 +83,7 @@ router.route("/:id").put(function (req, res) {
         table: data.table,
         user1Results: data.user1Results,
         user2Results: data.user2Results,
+        meetingNumber: data.meetingNumber
       },
     },
     function (err, meeting) {

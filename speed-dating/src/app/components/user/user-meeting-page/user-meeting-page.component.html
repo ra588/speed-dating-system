@@ -1,8 +1,8 @@
 <div class="view">
-  <section [ngClass]="clicked? 'shade': ''" class="onbottom">
-    <aside class="formatting">
+  <section [ngClass]="clicked || rate ? 'shade' : ''" class="onbottom">
+    <aside>
       <div>
-        <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
+        <p>Current table: {{ meeting?.table?.valueOf() }}</p>
       </div>
       <div>
         <aside>
@@ -10,25 +10,42 @@
             *ngIf="event?.tables != undefined && meeting"
             [tables]="event?.tables"
             [chosenIndex]="meeting.table.valueOf()"
-            (tableIndex)="clickedIndex($event)"
+          ></app-display-tables>
+          <app-display-tables
+            *ngIf="event?.tables != undefined && !meeting"
+            [tables]="event?.tables"
+            [chosenIndex]="-1"
           ></app-display-tables>
         </aside>
       </div>
+      <div>
+        <p *ngIf="event?.currentStage!! > 0">
+          Current stage: {{ event?.currentStage }}
+        </p>
+        <p *ngIf="event?.currentStage!! <= 0">Event not started</p>
+      </div>
       <div class="flex">
-        <p>Current stage: {{ event?.currentStage }}</p>
-        <input type="button" (click)="connect()" value="connect" />
-        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
-        <div *ngIf="socket !== undefined">
-        <input type="button" (click)="requestNewTable()" value="Request new Table"/>
-        </div>
+        <button class="save" (click)="connect()">connect</button>
+        <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
+      </div>
+      <div class="flex">
+        <button *ngIf="socket !== undefined" (click)="requestNewTable()">Request new Table</button>
+        <button (click)="clicked = true">View Profile</button>
       </div>
     </aside>
   </section>
+  <aside *ngIf="rate" class="intop">
+    <app-rate-meeting
+      [currentMeeting]="meeting!!"
+      [currentProfile]="user!!"
+      [matchProfile]="otherUser!!"
+      (saved)="doneRating($event)"
+    ></app-rate-meeting>
+  </aside>
   <aside *ngIf="clicked" class="intop">
     <div>
-      <app-profile-image [profile]="otherUser!!"></app-profile-image>
-      <p>{{ otherUser?.description }}</p>
+      <app-meeting-info [profile]="otherUser!!"></app-meeting-info>
     </div>
-    <input type="button" (click)="clicked = false" value="close"/>
+    <input type="button" (click)="clicked = false" value="close" />
   </aside>
 </div>
