@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: '', component: LoginComponent },
 
   { path: 'meetingInfo', component: MeetingInfoComponent },
-  { path: 'meetingInfo/:userName', component: MeetingInfoComponent },
+  { path: 'meetingInfo/:userName/:boolean', component: MeetingInfoComponent },
 
   { path: 'eventPage', component: EventPageComponent},
   { path: 'eventPage/:userName', component: EventPageComponent},

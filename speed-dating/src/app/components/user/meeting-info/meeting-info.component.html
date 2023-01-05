@@ -7,6 +7,9 @@
       <div>
         <app-interests class="intrests" [profile]="profile"></app-interests>
       </div>
+      <div class="info" *ngIf="boolean">
+        <p>PhoneNumber: {{ profile?.phoneNumber }}</p>
+      </div>
       <div class="description">
         <p>Description</p>
         <textarea readonly name="description">{{

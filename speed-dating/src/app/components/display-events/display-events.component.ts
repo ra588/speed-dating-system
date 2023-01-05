@@ -44,8 +44,10 @@ export class DisplayEventsComponent implements OnInit {
         this.events.sort(this.compareDates);
       });
     } else {
-      this.events = this.profile.events;
-      this.events.sort(this.compareDates);
+      this.connection.getEvents().subscribe((events: Array<Event>) => {
+        this.events = events;
+        this.events.sort(this.compareDates);
+      });
     }
   }
 

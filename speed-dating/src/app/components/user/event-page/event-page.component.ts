@@ -23,12 +23,26 @@ export class EventPageComponent {
     this.getProfile();
   }
 
+  /**
+   * routes to the users profile page
+   */
   viewProfile() {
     this.route.navigate(["myProfile/"+this.profile?.name])
   }
 
+  /**
+   * shows matches
+   */
+  viewMatches() {
+    this.matches = this.matches === true? false: true;
+  }
+
+  /**
+   * routes to the profile of the person that where met
+   * @param profile profile
+   */
   checkoutProfile(profile: Profile) {
-    this.route.navigate(["meetingInfo/"+profile.name])
+    this.route.navigate(["meetingInfo/"+profile.name+"/true"])
   }
 
   /**
@@ -55,12 +69,17 @@ export class EventPageComponent {
         .getProfile('carl')
         .subscribe((res) => {
           this.profile = res;
+          console.log(res)
           this.getMatches(res);
         });
       }
     }
   }
 
+  /**
+   * get all matches from all events for the user
+   * @param profile user profile
+   */
   getMatches(profile: Profile) {
     profile.events.forEach(event => {
       event.meetings.forEach(meeting => {

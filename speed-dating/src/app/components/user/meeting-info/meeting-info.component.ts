@@ -13,6 +13,7 @@ export class MeetingInfoComponent implements OnInit {
 
   @Input() profile: Profile | null = null;
 
+  boolean: boolean = false;
 
   ngOnInit(): void {
     /**
@@ -23,6 +24,10 @@ export class MeetingInfoComponent implements OnInit {
     if (this.profile == null) {
       const param = this.route.snapshot.paramMap;
       const userName = param.get('userName');
+      const bool = param.get('boolean');
+      if (bool === "true") {
+        this.boolean = true;
+      }
 
       if (userName !== null) {
         this.api.getProfile(userName).subscribe((res) => {

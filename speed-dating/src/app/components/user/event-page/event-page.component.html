@@ -3,7 +3,7 @@
         <div class="content">
             <div *ngIf="!matches">
                 <div class="buttons">
-                    <button class="left" (click)="matches = true">Matches</button>
+                    <button class="left" (click)="viewMatches()">Matches</button>
                     <button class="rigt" (click)="viewProfile()">Profile</button>
                 </div>
                 <div>
@@ -18,7 +18,7 @@
                         <p>{{match.name}}</p>
                     </div>
                 </div>
-                <button (click)="matches = false">Close</button>
+                <button (click)="viewMatches()">Close</button>
             </div>
         </div>
     </body>
