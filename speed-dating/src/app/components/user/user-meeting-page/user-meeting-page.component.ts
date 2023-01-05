@@ -43,7 +43,6 @@ export class UserMeetingPageComponent implements OnInit {
      * @param data is a {@link Message}
      */
     next: (data: Message) => {
-      console.log(data);
       switch (data.code) {
         case Codes.START:
           this.started = true;
