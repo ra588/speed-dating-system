@@ -52,7 +52,7 @@ export class matchmaking
                         disInterests: [],
                         description: ""
                     },
-                    meetingNumber: 0
+                    meetingNumber: m
                 };
 
                 //remove one woman from the pool so they don't get choosen twice per meeting
