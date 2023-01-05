@@ -29,6 +29,10 @@ export class RateMeetingComponent {
   disintrests: Array<string> = [];
   description: string = "";
 
+  userName1: string | null = null;
+  userName2: string | null = null; 
+  meetingID: string | null = null;
+  eventID: string | null = null;
 
   ngOnInit(): void {
     /**
@@ -36,16 +40,17 @@ export class RateMeetingComponent {
      * where the first user will be able to rate the second user
      */
     const param = this.route.snapshot.paramMap;
-    const userName1 = param.get("userName1");
-    const userName2 = param.get("userName2");
-    const eventID = param.get("eventID");
-    if (userName1 !== null && userName2 !== null && eventID !== null) {
-      this.api.getProfile(userName1)
+    this.userName1 = param.get("userName1");
+    this.userName2 = param.get("userName2");
+    this.meetingID = param.get("meetingID");
+    this.eventID = param.get("eventID");
+    if (this.userName1 !== null && this.userName2 !== null && this.meetingID !== null) {
+      this.api.getProfile(this.userName1)
         .subscribe((res) => {this.currentProfile = res;});
-      this.api.getProfile(userName2)
+      this.api.getProfile(this.userName2)
         .subscribe((res) => {this.matchProfile = res;});
-      this.api.getEvent(eventID)
-        .subscribe(res => this.meetings = res.meetings)
+      this.api.getMeeting(this.meetingID)
+        .subscribe(res => this.currentMeeting = res)
     } else {
       console.log("error, no profile found, running default profile")
       this.api
@@ -54,8 +59,8 @@ export class RateMeetingComponent {
       this.api
         .getProfile('amelia')
         .subscribe((res) => (this.matchProfile = res));
-      this.api.getEvent("639448cc504b35e613e02655")
-        .subscribe(res => this.meetings = res.meetings)
+      this.api.getMeeting("6394475e504b35e613e0263b")
+        .subscribe(res => this.currentMeeting = res)
     }
   }
   
@@ -90,7 +95,6 @@ export class RateMeetingComponent {
    * Saves the rating for the meeting
    */
   saveRating()  {
-    this.getCurrentMeeting()
     
     if (this.currentProfile === null) {
       console.log("error: profile dont exists")

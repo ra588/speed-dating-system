@@ -16,16 +16,24 @@ export class MeetingInfoComponent implements OnInit {
 
   profile: Profile | null = null;
 
+  userName1: string | null = null;
+  userName2: string | null = null; 
+  meetingID: string | null = null;
+  eventID: string | null = null;
+
   ngOnInit(): void {
     /**
      * by adding "/<userName>" to the route the
      * profile of the user will be shown
      */    
     const param = this.route.snapshot.paramMap;
-    const userName = param.get("userName");
-    if (userName !== null) {
+    this.userName1 = param.get("userName1");
+    this.userName2 = param.get("userName2");
+    this.meetingID = param.get("meetingID");
+    this.eventID = param.get("eventID");
+    if (this.userName2 !== null) {
       this.api
-      .getProfile(userName)
+      .getProfile(this.userName2)
       .subscribe((res) => {
         this.profile = res;
       });
