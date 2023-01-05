@@ -188,4 +188,5 @@ export class UserMeetingPageComponent implements OnInit {
   back(): void {
     this.location.back();
   }
+
 }
