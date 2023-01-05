@@ -21,7 +21,7 @@
         <div *ngIf="socket !== undefined">
           <button (click)="requestNewTable()">Request new Table</button>
         </div>
-        <a routerLink="/meetingInfo/{{user?.name}}/{{otherUser?.name}}/{{meeting?._id}}/{{event?._id}}" routerLinkActive="active"><input type="button" value="Profile"></a>
+        <button routerLink="/meetingInfo/{{user?.name}}/{{otherUser?.name}}/{{meeting?._id}}/{{event?._id}}" routerLinkActive="active">profile</button>
       </div>
     </aside>
   </section>
