@@ -1,5 +1,5 @@
 <div class="view">
-  <section [ngClass]="clicked? 'shade': ''" class="onbottom">
+  <section [ngClass]="clicked ? 'shade' : ''" class="onbottom">
     <aside class="formatting">
       <div>
         <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
@@ -16,20 +16,25 @@
       </div>
       <div class="flex">
         <p>Current stage: {{ event?.currentStage }}</p>
-        <input type="button" (click)="connect()" value="connect" />
-        <input *ngIf="started" type="button" (click)="close()" value="CLOSE" />
+        <button class="save" (click)="connect()">connect</button>
+        <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
         <div *ngIf="socket !== undefined">
-        <input type="button" (click)="requestNewTable()" value="Request new Table"/>
+          <button (click)="requestNewTable()">Request new Table</button>
         </div>
-        <a routerLink="/meetingInfo/{{user?.name}}/{{otherUser?.name}}/{{meeting?._id}}/{{event?._id}}" routerLinkActive="active"><input type="button" value="Profile"></a>
+        <button routerLink="/meetingInfo/{{user?.name}}/{{otherUser?.name}}/{{meeting?._id}}/{{event?._id}}" routerLinkActive="active">profile</button>
       </div>
     </aside>
   </section>
-  <aside *ngIf="clicked" class="intop">
-    <div>
-      <app-profile-image [profile]="otherUser!!"></app-profile-image>
-      <p>{{ otherUser?.description }}</p>
-    </div>
-    <input type="button" (click)="clicked = false" value="close"/>
+  <aside *ngIf="clicked" class="intop border">
+    <table>
+      <tr>
+        <img src="{{otherUser?.picture}}" alt="{{otherUser?.name}}"/>
+        <h3>Description</h3>
+        <p>{{ otherUser?.description }}</p>
+      </tr>
+      <tr>
+        <button (click)="clicked = false" class="edit">CLOSE</button>
+      </tr>
+    </table>
   </aside>
 </div>

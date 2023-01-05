@@ -2,7 +2,5 @@
     <div *ngFor="let profile of profiles; let i = index" class="content">
         <app-show-matches class="image" [profile]="profile" [meeting]="meeting[i]"></app-show-matches>
     </div>
-    <div class="save">
-        <button mat-button (click)="saveResults()">SAVE</button>
-    </div>
+    <button class="save" (click)="saveResults()">SAVE</button>
 </div>

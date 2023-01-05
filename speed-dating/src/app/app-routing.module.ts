@@ -9,6 +9,7 @@ import { OrgEventPageComponent } from './components/organizer/org-event-page/org
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
 import { MyProfileComponent } from './components/user/my-profile/my-profile.component';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
+import { RegisterComponent } from './components/user/register/register.component'
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 
 const routes: Routes = [
@@ -22,7 +23,10 @@ const routes: Routes = [
   { path: 'meetingInfo/:userName1/:userName2/:meetingID/:eventID', component: MeetingInfoComponent },
   { path: 'rateMeeting/:userName1/:userName2/:meetingID/:eventID', component: RateMeetingComponent },
   { path: 'myProfile/:userName', component: MyProfileComponent },
+  { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
   { path: 'shareContact/:userName1/:userName2/:meetingID/:eventID', component: ShareContactComponent },
+  { path: 'register', component: RegisterComponent },
+  
   { path: 'tableTemplate', component: TableTemplateComponent },
   { path: 'allEvents/:profile', component: DisplayEventsComponent },
 
