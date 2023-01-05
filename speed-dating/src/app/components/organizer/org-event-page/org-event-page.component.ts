@@ -60,6 +60,7 @@ export class OrgEventPageComponent implements OnInit {
           this.getEvent();
           break;
         case Codes.NEXT:
+          this.hasRated = [];
           if (data.stage > 0) this.started = true;
           this.getEvent();
           break;

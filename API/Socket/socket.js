@@ -74,6 +74,7 @@ class SocketHandler {
     new Observable((em) => {
       socket.on("message", (msg) => {
         var new_msg = JSON.parse(msg);
+        console.log(new_msg);
         switch (new_msg.code) {
           case START:
             em.next(new_msg);
