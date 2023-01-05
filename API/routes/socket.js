@@ -10,18 +10,16 @@ const placeHolder = { name: "placeholder" };
 router
   .route("")
   // Get a socket-number
-  .get(async (req, res) => {
-    if (Object.keys(socketArray).length == 0) {
-      eventSchema.find().exec((err, events) => {
-        for (let each of events) {
-          socketArray[each.socket] = placeHolder;
-        }
-      });
-    }
-    let socketNumber = Math.floor(Math.random() * 9000) + 1000;
-    while (socketArray[socketNumber] === placeHolder)
-      socketNumber = Math.floor(Math.random() * 9000) + 1000;
-    return socketNumber;
+  .get((req, res) => {
+    eventSchema.find().exec((err, events) => {
+      for (let each of events) {
+        socketArray[each.socket] = placeHolder;
+      }
+      let socketNumber = Math.floor(Math.random() * 9000) + 1000;
+      while (socketArray[socketNumber] === placeHolder)
+        socketNumber = Math.floor(Math.random() * 9000) + 1000;
+      res.send(socketNumber);
+    });
   });
 router
   .route("/:eventID/:socket")
