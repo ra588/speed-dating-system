@@ -17,8 +17,7 @@ import {Connection} from "../../../service/_connections/connection";
 export class EventRowComponent implements OnInit {
   @Input() index: number | undefined;
   @Input() event: Event | undefined;
-  @Input() userName: string = "";
-  profile?: Profile;
+  @Input() profile: Profile | undefined;
 
   constructor(private connection: Connection, private router: Router) { }
 
@@ -28,13 +27,9 @@ export class EventRowComponent implements OnInit {
     this.isExpanded = !this.isExpanded;
   }
 
-  /**
-   * Gets the profile of the current user.
-   */
+
   ngOnInit(): void {
-    this.connection.getProfile(this.userName).subscribe((profile: Profile) => {
-      this.profile = profile;
-    });
+
   }
 
   /**

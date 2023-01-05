@@ -14,8 +14,17 @@ router.route("").get((req, res) => {
     .populate({
       path: 'events',
       populate: {
-        path: 'meetings'
-      }})
+        path: 'meetings',
+        populate: {
+          path: 'user1'
+      }}})
+      .populate({
+        path: 'events',
+        populate: {
+          path: 'meetings',
+          populate: {
+            path: 'user2'
+        }}})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
@@ -31,8 +40,17 @@ router.route("/:id").get((req, res) => {
     .populate({
       path: 'events',
       populate: {
-        path: 'meetings'
-      }})
+        path: 'meetings',
+        populate: {
+          path: 'user1'
+      }}})
+      .populate({
+        path: 'events',
+        populate: {
+          path: 'meetings',
+          populate: {
+            path: 'user2'
+        }}})
     .exec(function (err, profile) {
       if (err) {
         return res.status(404).json(err);
