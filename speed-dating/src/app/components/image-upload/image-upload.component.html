@@ -1,6 +1,6 @@
 <div class="top"></div>
 <label class="image-upload-container btn btn-bwm">
-    <span *ngIf="!profile">Select Image</span>
+    <button *ngIf="!profile">Select Image</button>
     <img *ngIf="profile && !cropImage" class="img-preview" [src]="profile.picture">
     <img *ngIf="cropImage && croppedImage" class="croped" [src]="croppedImage">
     <input #imageInput 
@@ -30,15 +30,12 @@
 </mat-card>
 
 <div *ngIf="image" class="img-preview-container">
-    
     <div class="img-preview{{image.status === 'fail' ? '-error': ''}}" 
         [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
     </div>
-    
     <div *ngIf="image.pending" class="img-loading-overlay">
         <div class="img-spinning-circle"></div>
     </div>
-    
 </div>
 
 

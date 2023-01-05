@@ -1,9 +1,9 @@
 <div class="view">
-  <body>
+  <section>
     <div class="content" *ngIf="profile !== null">
       <p *ngIf="edit"></p>
       <div *ngIf="!edit">
-        <button class="edit" mat-button (click)="editButton()">EDIT</button>
+        <button class="edit" (click)="editButton()">EDIT</button>
       </div>
       <div class="image">
         <app-profile-image
@@ -84,8 +84,8 @@
         ></textarea>
       </div>
       <div *ngIf="edit && !ifCrop" class="buttons">
-        <button mat-button class="save" (click)="saveProfile()">SAVE</button>
-        <button mat-button class="cancel" (click)="cancel()">CANCEL</button>
+        <button class="save" (click)="saveProfile()">SAVE</button>
+        <button class="cancel" (click)="cancel()">CANCEL</button>
       </div>
       <!-- placeholder divs to keep the size of the page-->
       <div *ngIf="ifCrop"></div>
@@ -94,5 +94,5 @@
       <div *ngIf="ifCrop"></div>
       <div *ngIf="ifCrop"></div>
     </div>
-  </body>
+  </section>
 </div>
