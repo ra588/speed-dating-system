@@ -48,6 +48,7 @@ export class CreateEventComponent implements OnInit {
     const dateString = `${formValues.date}T${formValues!.time}:00`;
     const date = new Date(dateString);
     this.connection.getSocket().subscribe(socketNumber => {
+      console.log("Tjena")
       const newEvent: Event = {
         _id: '',
         location: formValues!.location,
