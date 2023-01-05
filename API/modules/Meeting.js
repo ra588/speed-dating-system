@@ -19,7 +19,8 @@ var meetingSchema = new Schema({
         shareDetails: Boolean,
         disInterests: [String],
         description: String
-    }
+    },
+    meetingNumber: Number
 })
 
 export default model('Meeting', meetingSchema);
