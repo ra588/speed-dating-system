@@ -77,13 +77,14 @@ router.route("/:id").get((req, res) => {
 router.route("").post(function(req, res) {
   var newEvent = new eventSchema();
   var data = req.body.body;
+  console.log(data)
 
   eventSchema.findOne({ _id: req.params.id }, function(err, event) {
     if (err) {
       return res.status(404).send(err);
     }
     if (event === null) {
-      newEvent.location = data.Location;
+      newEvent.location = data.location;
       newEvent.organizer = data.organizer;
       newEvent.map = data.map;
       newEvent.date = data.date;
@@ -91,7 +92,7 @@ router.route("").post(function(req, res) {
       newEvent.currentStage = 0;
       newEvent.socket = 0;
       newEvent.meetings = data.meetings;
-      newEvent.tables = date.tables;
+      newEvent.tables = data.tables;
 
       newEvent.save(function(err) {
         if (err) {
