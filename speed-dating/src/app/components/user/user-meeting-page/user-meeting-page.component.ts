@@ -53,6 +53,7 @@ export class UserMeetingPageComponent implements OnInit {
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
+          this.router.navigate([`/shareContact/`]);
           break;
         default:
           break;
@@ -69,6 +70,7 @@ export class UserMeetingPageComponent implements OnInit {
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
+    private router: Router,
     private location: Location
   ) { }
 
@@ -155,23 +157,11 @@ export class UserMeetingPageComponent implements OnInit {
   }
 
   /**
-   * Used to recieve which index was clicked
-   * Can be used to further go to the meeting itself
-   * @param event is the index-number of the clicked table
-   */
-  clickedIndex(event: Number): void {
-    const meeting = this.event?.meetings.find((a) => a.table == event);
-    if (meeting && meeting._id == this.meeting?._id) {
-      this.clicked = true;
-    } else console.log(meeting);
-  }
-
-  /**
    * Used to close the Socket, and make the variable undefined
    */
   close(): void {
-    this.socket?.close();
     this.started = false;
+    this.socket?.close();
     this.socket = undefined;
   }
 

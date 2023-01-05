@@ -6,6 +6,7 @@
 export enum Codes {
   NONE = 0,
   START = 1,
+  BEFORE_NEXT = 6,
   NEXT = 2,
   END = 3,
   NEW_TABLE = 4,

@@ -10,7 +10,6 @@
             *ngIf="event?.tables != undefined && meeting"
             [tables]="event?.tables"
             [chosenIndex]="meeting.table.valueOf()"
-            (tableIndex)="clickedIndex($event)"
           ></app-display-tables>
         </aside>
       </div>
@@ -21,14 +20,13 @@
         <div *ngIf="socket !== undefined">
         <input type="button" (click)="requestNewTable()" value="Request new Table"/>
         </div>
-        <a routerLink="/meetingInfo/{{user?.name}}/{{otherUser?.name}}/{{meeting?._id}}/{{event?._id}}" routerLinkActive="active"><input type="button" value="Profile"></a>
+        <button (click)="clicked = true">View Profile</button>
       </div>
     </aside>
   </section>
   <aside *ngIf="clicked" class="intop">
     <div>
-      <app-profile-image [profile]="otherUser!!"></app-profile-image>
-      <p>{{ otherUser?.description }}</p>
+      <app-meeting-info [profile]="otherUser!!"></app-meeting-info>
     </div>
     <input type="button" (click)="clicked = false" value="close"/>
   </aside>
