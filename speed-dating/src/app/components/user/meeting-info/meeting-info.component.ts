@@ -16,6 +16,7 @@ export class MeetingInfoComponent implements OnInit {
 
   profile: Profile | null = null;
 
+  // used for routing to next component
   userName1: string | null = null;
   userName2: string | null = null; 
   meetingID: string | null = null;

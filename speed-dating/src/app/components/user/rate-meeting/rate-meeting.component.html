@@ -1,6 +1,7 @@
 <div class="view">
     <body>
         <div class="content">
+            <a routerLink="/userMeetingPage/{{eventID}}/{{userName1}}" routerLinkActive="active"><button mat-button>UserMeeting</button></a>
             <a routerLink="/shareContact/{{userName1}}/{{userName2}}/{{meetingID}}/{{eventID}}" routerLinkActive="active"><button mat-button>ShareContact</button></a>
             <div>
                 <app-profile-image class="image" [profile]="matchProfile"></app-profile-image>

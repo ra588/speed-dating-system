@@ -29,6 +29,7 @@ export class RateMeetingComponent {
   disintrests: Array<string> = [];
   description: string = "";
 
+  // used for routing to next component
   userName1: string | null = null;
   userName2: string | null = null; 
   meetingID: string | null = null;
