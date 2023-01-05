@@ -13,8 +13,6 @@ router.route("").get((req, res) => {
     .find()
     .populate("user1")
     .populate("user2")
-    .populate("user1Results")
-    .populate("user2Results")
     .exec(function (err, meeting) {
       if (err) {
         return res.status(404).send(err);
@@ -29,8 +27,6 @@ router.route("/:id").get(async (req, res) => {
     .findById(req.params.id)
     .populate("user1")
     .populate("user2")
-    .populate("user1Results")
-    .populate("user2Results")
     .exec((err, meeting) => {
       if (err) {
         return res.status(404).send(err);

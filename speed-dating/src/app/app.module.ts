@@ -35,6 +35,7 @@ import { MyProfileComponent } from './components/user/my-profile/my-profile.comp
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { EventPageComponent } from './components/user/event-page/event-page.component';
 
 @NgModule({
   declarations: [
@@ -67,6 +68,7 @@ import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page
     ShareContactComponent,
     ShowMatchesComponent,
     UserMeetingPageComponent,
+    EventPageComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],

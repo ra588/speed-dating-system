@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Connection } from 'src/app/service/_connections/connection';
 import { Profile } from 'src/app/Interfaces/Profile';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-login',
@@ -10,7 +12,8 @@ import { Profile } from 'src/app/Interfaces/Profile';
 export class LoginComponent implements OnInit {
 
   constructor(
-    private connection: Connection
+    private connection: Connection,
+    private route: Router,
   ) { }
 
   profile: Profile | null = null;
@@ -40,7 +43,7 @@ export class LoginComponent implements OnInit {
         }
         else
         {
-          window.location.href = 'https://www.bing.com/';
+          this.route.navigate(["eventPage/"+this.profile?.name])
         }
       }, (error) => {
         //Writing alert and showing what was wrong

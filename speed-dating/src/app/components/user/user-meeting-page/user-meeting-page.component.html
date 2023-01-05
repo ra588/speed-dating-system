@@ -2,7 +2,7 @@
   <section [ngClass]="clicked || rate ? 'shade' : ''" class="onbottom">
     <aside>
       <div>
-        <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
+        <p>Current table: {{ meeting?.table?.valueOf() }}</p>
       </div>
       <div>
         <aside>
@@ -18,16 +18,18 @@
           ></app-display-tables>
         </aside>
       </div>
-      <div class="flex">
+      <div>
         <p *ngIf="event?.currentStage!! > 0">
           Current stage: {{ event?.currentStage }}
         </p>
-        <p *ngIf="event?.currentStage!! <= 0">Event not Started</p>
+        <p *ngIf="event?.currentStage!! <= 0">Event not started</p>
+      </div>
+      <div class="flex">
         <button class="save" (click)="connect()">connect</button>
         <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
-        <div *ngIf="socket !== undefined">
-          <button (click)="requestNewTable()">Request new Table"</button>
-        </div>
+      </div>
+      <div class="flex">
+        <button *ngIf="socket !== undefined" (click)="requestNewTable()">Request new Table</button>
         <button (click)="clicked = true">View Profile</button>
       </div>
     </aside>

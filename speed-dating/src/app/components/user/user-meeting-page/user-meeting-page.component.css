@@ -1,3 +1,12 @@
+.view {
+  margin-top: 35px;
+}
+
+p {
+  margin-bottom: 10px;
+  font-size: x-large;
+}
+
 .onbottom {
   position: relative;
   z-index: 1;
@@ -8,7 +17,14 @@
 }
 
 .flex {
+  width: 90%;
+  margin: auto;
+  justify-content: space-evenly;
   display: flex;
+}
+
+.flex button {
+  width: 45%;
 }
 
 .border {

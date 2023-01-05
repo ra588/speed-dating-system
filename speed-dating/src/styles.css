@@ -22,9 +22,12 @@ input, label, select {
 }
 
 p, input{
-    text-transform: capitalize;
     font-size: 14px;
     text-align: center;
+}
+
+p::first-letter{
+    text-transform: uppercase;
 }
 
 form {
@@ -151,8 +154,4 @@ li > p {
     max-width: 450px;
     margin: auto;
   }
-}
-
-.center {
-  text-align: center;
 }
