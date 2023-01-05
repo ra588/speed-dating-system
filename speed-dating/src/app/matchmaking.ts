@@ -10,47 +10,61 @@ export class matchmaking
     women: Array<Profile> = [];
     men: Array<Profile> = [];
     meetings: Array<Meeting> = [];
-    meeting: Meeting = {
-        _id: "",
-        user1: undefined,
-        user2: undefined,
-        table: 0,
-        user1Results: {
-            shareDetails: false,
-            disInterests: [],
-            description: ""
-        },
-        user2Results: {
-            shareDetails: false,
-            disInterests: [],
-            description: ""
-        },
-        meetingNumber: 0
-    };
+    meeting!: Meeting;
 
+    //takes an event and matchmakes participants
     matchmake(event: Event)
     {
         let temp = this.getRandomInt(this.women.length);
 
         this.meetings = event.meetings;
 
-        this.getParticipants(event);
-
+        //matchmakes one person per meeting
         for(var m=0; m<3; m++)
         {
-            
-            for(var i=0; i<this.men.length; i++)
-            {   
-                
-                while(!this.checkIfMeetingExists(this.women[temp], this.men[i], m))
-                {
-                    temp = this.getRandomInt(this.women.length);
-                }
-                
-            }
-        }
+            //gets all participants
+            this.getParticipants(event);
 
-        
+            //makes sure that every man gets 3 meetings with 3 women
+            for(var i=0; i<this.men.length; i++)
+            {
+                if(m != 0)
+                {
+                    //checks so no dublicates happens
+                    while(!this.checkIfMeetingExists(this.women[temp], this.men[i], m))
+                    {
+                    temp = this.getRandomInt(this.women.length);
+                    }
+                }
+                //makes the meeting
+                this.meeting = {
+                    _id: "",
+                    user1: this.men[i],
+                    user2: this.women[temp],
+                    table: 0,
+                    user1Results: {
+                        shareDetails: false,
+                        disInterests: [],
+                        description: ""
+                    },
+                    user2Results: {
+                        shareDetails: false,
+                        disInterests: [],
+                        description: ""
+                    },
+                    meetingNumber: 0
+                };
+
+                //remove one woman from the pool so they don't get choosen twice per meeting
+                const index = this.women.indexOf(this.women[temp], 0);
+                    if (index > -1) 
+                    {
+                        this.women.splice(index, 1);
+                    }
+            }
+
+            this.meetings.push(this.meeting);
+        }
 
         return event;
     }
@@ -60,6 +74,7 @@ export class matchmaking
         return Math.floor(Math.random() * max);
     }
 
+    //makes men and women into different arrays
     private getParticipants(event: Event)
     {
         for(var i=0; i<event.participants.length; i++)
@@ -75,6 +90,7 @@ export class matchmaking
         }
     }
 
+    //check so they don't get meetings with the same person
     private checkIfMeetingExists(women: Profile, man: Profile, meetingNumber: number)
     {
         for(let i=0; i<this.meetings.length; i++)
