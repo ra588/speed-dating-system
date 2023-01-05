@@ -57,7 +57,6 @@ router.route("/:id").get((req, res) => {
 router.route("").post(function(req, res) {
   var newEvent = new eventSchema();
   var data = req.body.body;
-  console.log(data)
 
   eventSchema.findOne({ _id: req.params.id }, function(err, event) {
     if (err) {
@@ -70,7 +69,7 @@ router.route("").post(function(req, res) {
       newEvent.date = data.date;
       newEvent.participants = data.participants;
       newEvent.currentStage = 0;
-      newEvent.socket = 0;
+      newEvent.socket = data.socket;
       newEvent.meetings = data.meetings;
       newEvent.tables = data.tables;
 

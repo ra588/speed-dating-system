@@ -47,23 +47,25 @@ export class CreateEventComponent implements OnInit {
     const formValues = this.createEventForm.value;
     const dateString = `${formValues.date}T${formValues!.time}:00`;
     const date = new Date(dateString);
-    const newEvent: Event = {
-      _id: '',
-      location: formValues!.location,
-      organizer: this.profile!,
-      tables: this.tableListComponent!.tables!,
-      currentStage: 0,
-      socket: 5000,
-      map: '',
-      date: date,
-      participants: [],
-      meetings: []
-    }
+    this.connection.getSocket().subscribe(socketNumber => {
+      const newEvent: Event = {
+        _id: '',
+        location: formValues!.location,
+        organizer: this.profile!,
+        tables: this.tableListComponent!.tables!,
+        currentStage: 0,
+        socket: socketNumber.socket,
+        map: '',
+        date: date,
+        participants: [],
+        meetings: []
+      }
 
-    this.connection.postEvent(newEvent).subscribe(event => {
-      console.log("Added event")
+      this.connection.postEvent(newEvent).subscribe(event => {
+        console.log("Added event")
+      });
+
+      this.router.navigate(['/orgStartPage', this.profile!.userName]);
     });
-
-    this.router.navigate(['/orgStartPage', this.profile!.userName]);
   }
 }
