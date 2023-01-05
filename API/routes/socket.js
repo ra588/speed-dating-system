@@ -8,7 +8,7 @@ const placeHolder = { name: "placeholder" };
 // TODO add in more security, such as checking for if the correct person
 // closes the connection
 router
-  .route("/:eventID")
+  .route("")
   // Get a socket-number
   .get(async (req, res) => {
     if (Object.keys(socketArray).length == 0) {
