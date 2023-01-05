@@ -23,11 +23,11 @@ Total: 17
 
 | name      | meetings |
 |-----------|----------|
-| Alexander | 16       |
-| Anton     | 17       |
-| Rama      | 11       |
-| Emil      | 16       |
-| sven      | 16       |
+| Alexander | 17       |
+| Anton     | 18       |
+| Rama      | 12       |
+| Emil      | 17       |
+| sven      | 17       |
 
 ### Other Tasks
 

@@ -19,13 +19,12 @@ export class LoginComponent implements OnInit {
   profile: Profile | null = null;
   info: string = "";
 
-    username: string = "";
-    password: string = "";
+  username: string = "";
+  password: string = "";
 
-    private organizer: boolean = false;
+  private organizer: boolean = false;
 
   ngOnInit(): void {
-    
   }
 
   loadFromDB()
@@ -49,6 +48,5 @@ export class LoginComponent implements OnInit {
         //Writing alert and showing what was wrong
         alert(error.error.error);
       });
-      
   }
 }
