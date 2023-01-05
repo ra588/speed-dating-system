@@ -1,8 +1,3 @@
-
-body {
-    text-align: center;
-}
-
 .content {
     overflow: hidden;
     display: flex;
@@ -28,17 +23,6 @@ body {
     margin-bottom: 5px;
 }
 
-.edit {
-    background-color: #929292;
-}
-
-.save {
-    background-color: #4CAF50;
-}
-
-.cancel {
-    background-color: crimson;
-}
 
 .buttons {
     display: flex;
@@ -62,11 +46,6 @@ textarea {
     resize: none;
 }
 
-input, label, select {
-    display: block;
-    margin: auto;
-}
-
 .select {
     margin-bottom: 5px;
 }
@@ -75,11 +54,3 @@ select {
     text-transform: capitalize;
     font-size: 14px;
 }
-
-p, input{
-    text-transform: capitalize;
-    font-size: 14px;
-    text-align: center;
-}
-
-
