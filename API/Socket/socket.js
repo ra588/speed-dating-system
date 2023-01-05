@@ -30,6 +30,16 @@ class SocketHandler {
    */
   constructor(port, event) {
     this.#port = port;
+
+    this.#server = new WebSocketServer({
+      port: this.#port,
+    })
+      .on("error", (err) => {
+        if(err.errno == -98)
+          return null;
+        console.log(err);
+      });
+
     this.#event = event;
 
     this.#connections = new Subject();
@@ -37,10 +47,6 @@ class SocketHandler {
     // this.#stream = [];
     this.#connections.subscribe((e) => this.#listenToSocket(e));
 
-    this.#server = new WebSocketServer({
-      port: this.#port,
-      // path: localWS,
-    });
   }
 
   /**
@@ -78,7 +84,7 @@ class SocketHandler {
           case START:
             eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
               if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-              console.log(event)
+              console.log(event);
               if (event.currentStage <= 0) {
                 eventSchema
                   .findOneAndUpdate(
@@ -87,7 +93,7 @@ class SocketHandler {
                     { new: true }
                   )
                   .exec((err, event) => {
-                    console.log(event)
+                    console.log(event);
                     if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
                     new_msg.stage = 1;
                     em.next(new_msg);
@@ -131,10 +137,12 @@ class SocketHandler {
             this.#orgSocket.send(JSON.stringify(new_msg));
             break;
           case END:
-            eventSchema.findOneAndUpdate({ _id: this.#event }, { currentStage: 0 }).exec(() => {
-              em.next(new_msg);
-              this.close();
-            });
+            eventSchema
+              .findOneAndUpdate({ _id: this.#event }, { currentStage: 0 })
+              .exec(() => {
+                em.next(new_msg);
+                this.close();
+              });
             break;
           case NEW_TABLE:
           case NEW_MEETING:
@@ -170,6 +178,5 @@ class SocketHandler {
  *        close the socket with .terminate() and it will close the internal socket as well
  */
 export function getSocket(port, event) {
-  const socket = new SocketHandler(port, event);
-  return socket;
+  return new SocketHandler(port, event);
 }

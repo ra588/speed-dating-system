@@ -60,7 +60,8 @@ export class UserMeetingPageComponent implements OnInit {
           this.socket?.close();
           this.socket = undefined;
           this.started = false;
-          this.router.navigate([`/shareContact/`]);
+          if(this.event?.currentStage!! > 0)
+            this.router.navigate([`/shareContact/`]);
           this.getEvent();
           break;
         default:
