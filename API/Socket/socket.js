@@ -48,7 +48,7 @@ class SocketHandler {
    */
   connect() {
     this.#server.on("connection", (socket) => {
-      if(!this.#orgSocket) this.#orgSocket = socket;
+      if (!this.#orgSocket) this.#orgSocket = socket;
       // console.log(socket);
       // this.#stream.push(socket);
       new Observable((e) => e.next(socket)).subscribe(this.#connections);
@@ -66,6 +66,23 @@ class SocketHandler {
     this.#server.close();
   }
 
+  #updateStage() {
+    eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+      if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+      eventSchema
+        .findOneAndUpdate(
+          { _id: event._id },
+          { currentStage: event.currentStage + 1 },
+          { new: true }
+        )
+        .exec((err, event) => {
+          if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+          new_msg.stage = event.currentStage;
+          em.next(new_msg);
+        });
+    });
+  }
+
   /**
    * Methd to listen for any connections
    * @param socket is the socket to add to the internal Subject
@@ -77,23 +94,25 @@ class SocketHandler {
         console.log(new_msg);
         switch (new_msg.code) {
           case START:
-            em.next(new_msg);
-            break;
-          case NEXT:
             eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
               if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-              eventSchema
-                .findOneAndUpdate(
-                  { _id: event._id },
-                  { currentStage: event.currentStage + 1 },
-                  { new: true }
-                )
-                .exec((err, event) => {
-                  if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
-                  new_msg.stage = event.currentStage;
-                  em.next(new_msg);
-                });
+              if (event.currentStage == 0) {
+                eventSchema
+                  .findOneAndUpdate(
+                    { _id: event._id },
+                    { currentStage: event.currentStage + 1 },
+                    { new: true }
+                  )
+                  .exec((err, event) => {
+                    if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                    new_msg.stage = event.currentStage;
+                    em.next(new_msg);
+                  });
+              }
             });
+            break;
+          case NEXT:
+            this.#updateStage()
             break;
           case BEFORE_NEXT:
             em.next(new_msg);

@@ -1,7 +1,9 @@
 <section class="onbottom">
   <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
     <div class="flex">
-      <p>Current stage: {{ event?.currentStage }}</p>
+      <p *ngIf="event!!.currentStage > 0">Current stage: {{ event?.currentStage }}</p>
+      <p *ngIf="event!!.currentStage <= 0">Event not Started</p>
+      <br>
       <button
         class="save"
         *ngIf="started && beforeNext"

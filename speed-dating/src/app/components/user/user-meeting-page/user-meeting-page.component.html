@@ -1,6 +1,6 @@
 <div class="view">
-  <section [ngClass]="(clicked || rate) ? 'shade' : ''" class="onbottom">
-    <aside class="formatting">
+  <section [ngClass]="clicked || rate ? 'shade' : ''" class="onbottom">
+    <aside>
       <div>
         <p>Current Table: {{ meeting?.table?.valueOf() }}</p>
       </div>
@@ -11,18 +11,22 @@
             [tables]="event?.tables"
             [chosenIndex]="meeting.table.valueOf()"
           ></app-display-tables>
+          <app-display-tables
+            *ngIf="event?.tables != undefined"
+            [tables]="event?.tables"
+            [chosenIndex]="-1"
+          ></app-display-tables>
         </aside>
       </div>
       <div class="flex">
-        <p>Current stage: {{ event?.currentStage }}</p>
+        <p *ngIf="event?.currentStage!! > 0">
+          Current stage: {{ event?.currentStage }}
+        </p>
+        <p *ngIf="event?.currentStage!! <= 0">Event not Started</p>
         <button class="save" (click)="connect()">connect</button>
         <button class="cancel" *ngIf="started" (click)="close()">CLOSE</button>
         <div *ngIf="socket !== undefined">
-          <input
-            type="button"
-            (click)="requestNewTable()"
-            value="Request new Table"
-          />
+          <button (click)="requestNewTable()">Request new Table"</button>
         </div>
         <button (click)="clicked = true">View Profile</button>
       </div>

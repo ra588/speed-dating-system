@@ -47,6 +47,7 @@ export class UserMeetingPageComponent implements OnInit {
       switch (data.code) {
         case Codes.START:
           this.started = true;
+          this.socket?.changeMeeting(this.message);
           this.getEvent();
           break;
         case Codes.NEXT:
@@ -54,7 +55,8 @@ export class UserMeetingPageComponent implements OnInit {
           this.getEvent();
           break;
         case Codes.BEFORE_NEXT:
-          this.rate = true;
+          if(this.event?.currentStage!! > 0)
+            this.rate = true;
           break;
         case Codes.END:
           this.socket?.close();
@@ -109,10 +111,10 @@ export class UserMeetingPageComponent implements OnInit {
    * @param event - either an {@link Event} or potentially undefined
    * @return a {@link Meeting} or undefined
    */
-  getMeeting(event: Event | undefined): Meeting | undefined {
+  private getMeeting(event: Event | undefined): Meeting | undefined {
     if (event && this.user) {
       return event.meetings.find(
-        (a) => a.user1._id === this.user?._id || a.user2._id === this.user?._id
+        (a) => (a.user1._id === this.user?._id || a.user2._id === this.user?._id) && event.currentStage === a.meetingNumber 
       )!!;
     }
     return undefined;
@@ -124,9 +126,8 @@ export class UserMeetingPageComponent implements OnInit {
   private getEvent() {
     this.conn.getEvent(this.eventID).subscribe({
       next: (event) => {
-        if (event.currentStage == undefined) event.currentStage = 0;
         this.event = event;
-        if (!this.user) this.getProfile(this.event);
+        if (!this.user) this.getProfile(event);
         else this.meeting = this.getMeeting(event);
       },
       error: (err) => {

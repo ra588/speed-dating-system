@@ -106,16 +106,25 @@ export class Socket {
     this.internalSendMessage(token);
   }
 
+  /**
+    * Used to simply send that the socket should update their information
+    */
   public updateInformation(token: Message) {
     token.code = Codes.NONE;
     this.internalSendMessage(token);
   }
 
+  /**
+    * Used to send that it is before the next stage
+    */
   public sendBeforeNext(token: Message) {
     token.code = Codes.BEFORE_NEXT;
     this.internalSendMessage(token);
   }
 
+  /**
+    * Used to send the information that a person has rated their match
+    */
   public sendHasRated(token: Message) {
     token.code = Codes.HAS_RATED;
     this.internalSendMessage(token);
