@@ -49,19 +49,37 @@ Cards create by:
 
 ### Cards
 
-Total number of cards: 76
+| name                     | created cards |
+| :-:                      | :-:           |
+| Reporter                 | 1             |
+| Anton Byström            | 8             |
+| Sven Englsperger Raswill | 69            |
 
-#### Prototype
-
-Number of cards: 3
+| name                     | total completed cards |
+| :-:                        | :-:                     |
+| Alexander Berglund       | 3                     |
+|                          | 1                     |
+| Rama Bito                | 3                     |
+| Emil Sivertsson          | 2                     |
+| Anton Byström            | 19                    |
+| Sven Englsperger Raswill | 24                    |
 
 #### Sprint 1
 
-Number of cards: 
+| name                     | sprint1 completed cards |
+| :-:                        | :-:                       |
+| Alexander Berglund       | 2                       |
+| Rama Bito                | 2                       |
+| Emil Sivertsson          | 1                       |
+| Anton Byström            | 7                       |
+| Sven Englsperger Raswill | 4                       |
 
 #### Sprint 2
 
-Number of cards:
+| name                     | sprint2 completed cards |
+| :-:                        | :-:                       |
+| Anton Byström            | 10                      |
+| Sven Englsperger Raswill | 17                      |
 
 ### Based on Git
 
@@ -74,23 +92,49 @@ Number of cards:
 Command used
   `git shortlog -sne --no-merges`
 
-| name               | commits done |
-|--------------------|--------------|
-| sven               | 192          |
-| Alexander Berglund | 54           |
-| Anton Byström      | 122          |
-| emsi1701           | 8            |
-| Alexander          | 7            |
+
+| name | commits done       |
+|------|--------------------|
+| 213  | theNEOkun          |
+| 132  | anton              |
+| 54   | Alexander Berglund |
+| 12   | emsi1701           |
+| 7    | Alexander          |
 
 ### Git Lines
 
 Information taken from command:
   `git log --author=<name> --no-merges --pretty=tformat: --numstat`
 
-| name        | added | deleted | added - deleted | deleted / added |
-|-------------|-------|---------|-----------------|-----------------|
-| albe2003    | 2042  | 1697    | 345             | 1 : 0.831048    |
-| anby2001    | 1789  | 587     | 1202            | 1 : 0.328116    |
-| anby2001alt | 3689  | 2283    | 1406            | 1 : 0.618867    |
-| emsi1701    | 202   | 587     | -385            | 1 : 2.90594     |
-| sven2000    | 6731  | 3623    | 3108            | 1 : 0.538256    |
+| name           | added   | deleted   | added - deleted   | deleted / added   |
+| -------------- | ------- | --------- | ----------------- | ----------------- |
+| albe200        | 2042    | 1697      | 345               | 1 : 0.831048      |
+| anby2001       | 1789    | 587       | 1202              | 1 : 0.328116      |
+| anton_bystrom  | 3749    | 2306      | 1443              | 1 : 0.615097      |
+| emsi1701       | 297     | 634       | -337              | 1 : 2.13468       |
+| sven           | 7490    | 4308      | 3182              | 1 : 0.575166      |
+| rama           | 233     | 7         | 366               | 1 : 0.030034      |
+
+\pagebreak
+
+### Files worked on by person
+
+Alexander:
+
+
+
+Anton:
+
+
+
+Emil:
+
+
+
+Sven:
+
+
+
+Rama:
+
+
