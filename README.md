@@ -17,9 +17,9 @@
 
 ### Meetings
 
-Meetings held: 14
+Meetings held: 15
 Meetings with product owner: 3
-Total: 17
+Total: 18
 
 | name      | meetings |
 |-----------|----------|
