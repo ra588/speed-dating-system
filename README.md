@@ -1,5 +1,8 @@
 # Speed Dating
 
+- Group 3
+- DT198G
+
 ## Participants
 
 - Alexander Berglund
@@ -52,6 +55,9 @@ Total: 19
 | rabi2000    | 13         |
 | emsi1701    | 18         |
 | sven2000    | 18         |
+
+During all meetings ( notes for which one can find here: [notes](https://sven2000.atlassian.net/l/cp/Ap1abfQM) )
+everyone has participated in discussions and decisions about the product, and how it will be developed.
 
 ## Code participation
 
@@ -156,18 +162,18 @@ our results.
 
 \pagebreak
 
-# Appendage
+### Pages worked on by person
 
-## Pages worked on by person
+This is not an exhaustive list, and overlap exists between the different pages.
 
-### albe2003
+#### albe2003
 
 - Login Page
 - Organiser Frontpage
 - List of Events
 - Backend-support for the functionality of these
 
-### anby2001
+#### anby2001
 
 - Worked on the Backend
 - Created the image-service
@@ -182,24 +188,24 @@ our results.
   - Handled the database
   - Handled image-database
 
-### emsi1701
+#### emsi1701
 
 - Matchmaking-functionality
 - Login-screen functionality
 - Backend-support
 
-### rabi2000
+#### rabi2000
 
 - Register
 - Login-support
 - Organizer view of individual person
 
-### sven2000
+#### sven2000
 
 - Organizer event-page
 - Organizer meeting-page
 - User meeting-page
-- Handled the socket-connection
 - Backend-support for the functionality
+- Handled the socket, with backend support for this
 - Worked on the backend
 - Global styling
