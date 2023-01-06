@@ -1,18 +1,21 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {Profile} from "../../../Interfaces/Profile";
-import {Connection} from "../../../service/_connections/connection";
-import {ActivatedRoute, Router} from "@angular/router";
+import { Component, Input, OnInit } from '@angular/core';
+import { Profile } from '../../../Interfaces/Profile';
+import { Connection } from '../../../service/_connections/connection';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-org-start-page',
   templateUrl: './org-start-page.component.html',
-  styleUrls: ['./org-start-page.component.css']
+  styleUrls: ['./org-start-page.component.css'],
 })
 export class OrgStartPageComponent implements OnInit {
   profile?: Profile;
 
-  constructor(private connection: Connection, private rotuer: Router, private route: ActivatedRoute) {
-  }
+  constructor(
+    private connection: Connection,
+    private rotuer: Router,
+    private route: ActivatedRoute
+  ) { }
 
   ngOnInit(): void {
     const currentUser = this.route.snapshot.paramMap.get('userName');
@@ -24,7 +27,7 @@ export class OrgStartPageComponent implements OnInit {
   }
 
   onCreateEventClick() {
-    this.rotuer.navigate(['/createEvent', this.profile!.userName])
+    this.rotuer.navigate(['/createEvent', this.profile!.userName]);
   }
 
   onViewProfileClick() {

@@ -1,8 +1,8 @@
-import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {Connection} from '../../../service/_connections/connection';
-import {Profile} from '../../../Interfaces/Profile';
-import {Router} from "@angular/router";
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Connection } from '../../../service/_connections/connection';
+import { Profile } from '../../../Interfaces/Profile';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -35,12 +35,10 @@ export class RegisterComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private connection: Connection,
-    private router: Router,
-  ) {
-  }
+    private router: Router
+  ) { }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void { }
 
   get f() {
     return this.registerForm.controls;
@@ -69,13 +67,13 @@ export class RegisterComponent implements OnInit {
     this.newProfile.password = this.registerForm.controls['Password'].value;
     this.newProfile.organizer = false;
 
-
-    this.connection.postProfile(this.newProfile).subscribe(res => {
-
-      this.router.navigate(["eventPage/"+this.newProfile?.name]);
-    },(error) =>{
-      alert(error.error.error);
-      }
-    );
+    this.connection.postProfile(this.newProfile).subscribe({
+      next: (res) => {
+        this.router.navigate(['eventPage/' + this.newProfile?.userName]);
+      },
+      error: (error) => {
+        console.log(error.error.error);
+      },
+    });
   }
 }

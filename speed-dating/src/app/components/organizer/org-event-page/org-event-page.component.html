@@ -1,10 +1,10 @@
 <section class="onbottom">
   <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
     <div class="flex">
-      <p *ngIf="event!!.currentStage > 0">
+      <p *ngIf="event && event!!.currentStage > 0">
         Current stage: {{ event?.currentStage }}
       </p>
-      <p *ngIf="event!!.currentStage <= 0">Event not Started</p>
+      <p *ngIf="event && event!!.currentStage <= 0">Event not Started</p>
       <br />
       <button
         class="save"
@@ -15,14 +15,18 @@
       </button>
       <button
         class="save"
-        *ngIf="started && !beforeNext && event!!.currentStage <= 0"
+        *ngIf="event && event!!.meetings.length > 0 && started && !beforeNext && event!!.currentStage <= 0"
         (click)="nextStage()"
       >
         START MEETINGS
       </button>
+      <button 
+        *ngIf="event && event!!.meetings.length <= 0"
+        (click)="makeMeetings()"
+        >MAKE MEETINGS</button>
       <button
         class="edit"
-        *ngIf="started && !beforeNext && event!!.currentStage > 0"
+        *ngIf="started && !beforeNext && event && event!!.currentStage > 0"
         (click)="beforeNextStage(); beforeNext = true"
       >
         BEFORE NEXT

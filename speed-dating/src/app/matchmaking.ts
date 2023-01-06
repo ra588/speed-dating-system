@@ -2,7 +2,11 @@ import { Connection } from "./service/_connections/connection";
 import { Profile } from './Interfaces/Profile';
 import { Event } from "./Interfaces/Event";
 import { Meeting } from './Interfaces/Meeting';
+import { Injectable } from "@angular/core";
 
+@Injectable({
+    providedIn: 'root'
+})
 export class matchmaking
 {
     constructor(private connection: Connection){}
@@ -15,33 +19,33 @@ export class matchmaking
     //takes an event and matchmakes participants
     matchmake(event: Event)
     {
-        let temp = this.getRandomInt(this.women.length);
 
         this.meetings = event.meetings;
 
         //matchmakes one person per meeting
         for(var m=0; m<3; m++)
         {
+          var meeting: Meeting | undefined = undefined;
             //gets all participants
             this.getParticipants(event);
+            let temp = this.getRandomInt(this.women.length);
 
             //makes sure that every man gets 3 meetings with 3 women
-            for(var i=0; i<this.men.length; i++)
+            for(var i=0; i <= this.men.length; i++)
             {
-                if(m != 0)
+                  //checks so no dublicates happens
+                do
                 {
-                    //checks so no dublicates happens
-                    while(!this.checkIfMeetingExists(this.women[temp], this.men[i], m))
-                    {
-                    temp = this.getRandomInt(this.women.length);
-                    }
+                  temp = this.getRandomInt(this.women.length);
                 }
+                while(this.checkIfMeetingExists(this.women[temp], this.men[i], m))
+
                 //makes the meeting
-                this.meeting = {
+                meeting = {
                     _id: "",
                     user1: this.men[i],
                     user2: this.women[temp],
-                    table: 0,
+                    table: i,
                     user1Results: {
                         shareDetails: false,
                         disInterests: [],
@@ -57,13 +61,22 @@ export class matchmaking
 
                 //remove one woman from the pool so they don't get choosen twice per meeting
                 const index = this.women.indexOf(this.women[temp], 0);
-                    if (index > -1) 
-                    {
-                        this.women.splice(index, 1);
-                    }
+                if (index > -1) 
+                {
+                    this.women.splice(index, 1);
+                }
+
+                if(meeting)
+                  this.meetings.push(meeting);
+
+                if(this.women.length === 0) {
+
+                  break;
+                };
             }
 
-            this.meetings.push(this.meeting);
+            this.men = [];
+
         }
 
         return event;

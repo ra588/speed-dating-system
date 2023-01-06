@@ -38,7 +38,9 @@
             </option>
           </select>
         </label>
-        <label *ngIf="edit && intrests.length >= 3">Click to remove a interest</label>
+        <label *ngIf="edit && intrests.length >= 3"
+          >Click to remove a interest</label
+        >
         <app-interests
           (click)="chosenIntrests($event)"
           [profile]="profile!"
@@ -69,6 +71,15 @@
               (change)="changeSex(sex.value)"
             >
               <option default>{{ profile!.sex }}</option>
+              <option value="man">man</option>
+            </select>
+            <select
+              *ngIf="profile!.sex === ''"
+              #sex
+              (change)="changeSex(sex.value)"
+            >
+              <option default>CHOOSE SEX</option>
+              <option value="woman">woman</option>
               <option value="man">man</option>
             </select>
           </label>

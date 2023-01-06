@@ -85,7 +85,7 @@
                 temp2 = table.user1;
                 meetingNumber = table._id;
                 choice2 = true;
-                chosenElem2 = user1
+                chosenElem2 = user1;
               "
             >
               {{ table.user1.name }}
@@ -99,7 +99,7 @@
                 temp2 = table.user2;
                 meetingNumber = table._id;
                 choice2 = false;
-                chosenElem2 = user2
+                chosenElem2 = user2;
               "
             >
               {{ table.user2.name }}
@@ -109,8 +109,8 @@
         </ng-container>
       </ul>
     </aside>
-    <app-participant-info [ngClass]="show? 'intop': 'hidden'" class="blackGround"
-      (click)="show = false"
+    <app-participant-info *ngIf="showPart2 && showPart" [ngClass]="show? 'intop': 'hidden'" class="blackGround"
+      (click)="show = false;"
       [participant1]="showPart2"
       [participant2]="showPart"
       ></app-participant-info>

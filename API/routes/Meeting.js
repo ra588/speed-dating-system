@@ -37,37 +37,60 @@ router.route("/:id").get(async (req, res) => {
 
 // Creates a new meeting
 router.route("").post(function (req, res) {
-  var newMeeting = new meetingSchema();
   var data = req.body.body;
-
-  if (data.User1 === "" || data.User2 === "") {
-    return res.status(404).send({ message: "users are required" });
-  }
-  meetingSchema.findOne({ _id: req.params.id }, function (err, meeting) {
-    if (err) {
-      return res.status(404).send(err);
-    }
-    if (meeting === null) {
-      if (data.User1 === "" || data.User2 === "") {
+  var retVal = [];
+  if (data.length > 0) {
+    for (const each of data) {
+      var newMeeting = new meetingSchema();
+      if (each.User1 === "" || each.User2 === "") {
         return res.status(404).send({ message: "users are required" });
       }
-      newMeeting.user1 = data.user1;
-      newMeeting.user2 = data.user2;
-      newMeeting.table = data.table;
-      newMeeting.user1Results = data.user1Results;
-      newMeeting.user2Results = data.user2Results;
-      newMeeting.meetingNumber = data.meetingNumber;
+      newMeeting.user1 = each.user1;
+      newMeeting.user2 = each.user2;
+      newMeeting.table = each.table;
+      newMeeting.user1Results = each.user1Results;
+      newMeeting.user2Results = each.user2Results;
+      newMeeting.meetingNumber = each.meetingNumber;
 
       newMeeting.save(function (err) {
         if (err) {
           return res.status(400).send(err);
         }
       });
-      return res.status(201).json(newMeeting);
-    } else {
-      return res.status(404).send({ message: "meeting id already exists" });
+      retVal.push(newMeeting);
     }
-  });
+    return res.status(201).send(retVal);
+  } else {
+    var newMeeting = new meetingSchema();
+    if (data.User1 === "" || data.User2 === "") {
+      return res.status(404).send({ message: "users are required" });
+    }
+    meetingSchema.findOne({ _id: req.params.id }, function (err, meeting) {
+      if (err) {
+        return res.status(404).send(err);
+      }
+      if (meeting === null) {
+        if (data.User1 === "" || data.User2 === "") {
+          return res.status(404).send({ message: "users are required" });
+        }
+        newMeeting.user1 = data.user1;
+        newMeeting.user2 = data.user2;
+        newMeeting.table = data.table;
+        newMeeting.user1Results = data.user1Results;
+        newMeeting.user2Results = data.user2Results;
+        newMeeting.meetingNumber = data.meetingNumber;
+
+        newMeeting.save(function (err) {
+          if (err) {
+            return res.status(400).send(err);
+          }
+        });
+        return res.status(201).json(newMeeting);
+      } else {
+        return res.status(404).send({ message: "meeting id already exists" });
+      }
+    });
+  }
 });
 
 // Updates existing meeting with specified id
@@ -83,7 +106,7 @@ router.route("/:id").put(function (req, res) {
         table: data.table,
         user1Results: data.user1Results,
         user2Results: data.user2Results,
-        meetingNumber: data.meetingNumber
+        meetingNumber: data.meetingNumber,
       },
     },
     function (err, meeting) {

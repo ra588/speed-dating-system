@@ -146,6 +146,10 @@ export class Connection {
     return this.http.post<Meeting>(API_URL + 'meeting/', { body: newInfo });
   }
 
+  postMeetings(newInfo: Array<Meeting>): Observable<Array<Meeting>> {
+    return this.http.post<Array<Meeting>>(API_URL + 'meeting/', { body: newInfo });
+  }
+
   /**
    * Used to update an existing user
    * @param id - is the id of the Meeting to change

@@ -10,6 +10,7 @@ import { Tables } from 'src/app/Tables/Tables';
 import { Codes } from 'src/app/service/Socket/Codes';
 import { Location } from '@angular/common';
 import { Meeting } from 'src/app/Interfaces/Meeting';
+import { matchmaking } from 'src/app/matchmaking';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -34,6 +35,7 @@ export class OrgEventPageComponent implements OnInit {
   event: Event | undefined;
   currentMeeting: Meeting | undefined;
   socket: Socket | undefined;
+
   edit: Boolean = false;
   started: boolean = false;
   beforeNext: boolean = false;
@@ -64,7 +66,7 @@ export class OrgEventPageComponent implements OnInit {
         case Codes.NEXT:
           this.hasRated = [];
           if (data.stage > 0) this.started = true;
-          if (data.stage >= 3) { 
+          if (data.stage >= 3) {
             this.last = true;
           }
           this.getEvent();
@@ -99,15 +101,16 @@ export class OrgEventPageComponent implements OnInit {
     error: (err) => {
       console.log(err);
     },
-    complete: () => {},
+    complete: () => { },
   };
 
   constructor(
     private conn: Connection,
     private currentRoute: ActivatedRoute,
     private router: Router,
-    private location: Location
-  ) {}
+    private location: Location,
+    private match: matchmaking
+  ) { }
 
   ngOnInit(): void {
     // TODO add check for correct user
@@ -173,6 +176,25 @@ export class OrgEventPageComponent implements OnInit {
    */
   close(): void {
     this.socket?.endMeeting(baseMessage);
+  }
+
+  makeMeetings(): void {
+    if(this.event!!.meetings.length > 0) return;
+    const event = this.match.matchmake(this.event!!);
+    if (event)
+      this.conn.postMeetings(event.meetings).subscribe({
+        next: (data) => {
+          event.meetings = data;
+          this.conn.putEvent(event._id, event).subscribe({
+            next: (data) => {
+              this.event = data;
+              console.log(this.event)
+            },
+            error: (err) => console.log(err),
+          });
+        },
+        error: (err) => console.log(err),
+      });
   }
 
   /**
@@ -256,8 +278,17 @@ export class OrgEventPageComponent implements OnInit {
     this.event!!.tables = tables;
   }
 
-  getCurrentTable(user: string): Number | undefined {
-    return this.event?.meetings?.find((a) => (a.user1._id == user || a.user2._id == user) && a.meetingNumber == this.event?.currentStage)?.table
+  getCurrentTable(user: string): Number | string {
+    const table = this.event?.meetings?.find(
+      (a) =>
+        (a.user1._id == user || a.user2._id == user) &&
+        a.meetingNumber == this.event?.currentStage
+    )?.table;
+    if (table || table == 0) {
+      return table.valueOf() + 1;
+    } else {
+      return 'No assigned table';
+    }
   }
 
   public meeting: Meeting | undefined;

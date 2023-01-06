@@ -1,4 +1,5 @@
-<tr class="event-container"
+<tr
+  class="event-container"
   [ngClass]="{ 'odd-row': index! % 2 !== 0, 'even-row': index! % 2 === 0 }"
 >
   <p class="event-header">Event: {{ index! + 1 }}</p>
@@ -16,14 +17,28 @@
         {{ participant.userName }}
       </li>
     </ul>
+    <br />
     <ng-template #joinEventButton>
       <!-- Display the "Join Event" button here -->
       <button class="save" (click)="onJoinEventClick()">Join Event</button>
     </ng-template>
     <ng-template #editEventButton>
       <!-- Display the "Edit Event" button here -->
-      <button class="edit" (click)="onEditEventClick(event!._id)">Edit Event</button>
+      <button class="edit" (click)="onEditEventClick(event!._id)">
+        Edit Event
+      </button>
     </ng-template>
+    <button
+      *ngIf="
+        event &&
+        profile &&
+        event.organizer._id !== profile._id &&
+        profileExistsInEvent()
+      "
+      (click)="goToEvent()"
+    >
+      Go To Event
+    </button>
     <div
       *ngIf="
         event &&

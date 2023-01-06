@@ -1,5 +1,8 @@
 # Speed Dating
 
+- Group 3
+- DT198G
+
 ## Participants
 
 - Alexander Berglund
@@ -30,21 +33,31 @@
     - sven2000@student.miun.se
     - sven@raswill.se
 
+\pagebreak
+
+## Important Links
+
+- [Jira](https://sven2000.atlassian.net/jira/software/projects/SD/boards/2)
+- [Bitbucket](https://bitbucket.org/miun_dt198g/dt198g_group3_ht22/src)
+
 ## Non-code participation
 
 ### Meetings
 
-Meetings held: 15
+Meetings held: 16
 Meetings with product owner: 3
-Total: 18
+Total: 19
 
-| name      | meetings |
-|-----------|----------|
-| Alexander | 17       |
-| Anton     | 18       |
-| Rama      | 12       |
-| Emil      | 17       |
-| sven      | 17       |
+| name        | meetings   |
+| ----------- | ---------- |
+| albe2003    | 18         |
+| anby2001    | 19         |
+| rabi2000    | 13         |
+| emsi1701    | 18         |
+| sven2000    | 18         |
+
+During all meetings ( notes for which one can find here: [notes](https://sven2000.atlassian.net/l/cp/Ap1abfQM) )
+everyone has participated in discussions and decisions about the product, and how it will be developed.
 
 ## Code participation
 
@@ -58,40 +71,39 @@ have created different number of cards. As an example a patch-card that is used 
 something that comes up during development have a very quick lifetime, and increases the number of
 cards completed.
 
-| name                     | total completed cards |
-| -                        | :-:                   |
-| Alexander Berglund       | 5                     |
-|                          | 1                     |
-| Rama Bito                | 5                     |
-| Emil Sivertsson          | 3                     |
-| Anton Byström            | 22                    |
-| Sven Englsperger Raswill | 25                    |
-| total                    | 61                    |
+| name     | total completed cards |
+| -        | :-:                   |
+| albe2003 | 5                     |
+| rabi2000 | 5                     |
+| emsi1701 | 5                     |
+| anby2001 | 22                    |
+| sven2000 | 25                    |
+| total    | 62                    |
 
 #### Sprint 1
 
 Here are the total number of cards completed by a person during sprint 1
 
-| name                     | sprint1 completed cards |
-| -                        | :-:                     |
-| Alexander Berglund       | 2                       |
-| Rama Bito                | 2                       |
-| Emil Sivertsson          | 2                       |
-| Anton Byström            | 7                       |
-| Sven Englsperger Raswill | 4                       |
-| total                    | 17                      |
+| name     | sprint1 completed cards |
+| -        | :-:                     |
+| albe2003 | 2                       |
+| rabi2000 | 2                       |
+| emsi1701 | 2                       |
+| anby2001 | 7                       |
+| sven2000 | 4                       |
+| total    | 17                      |
 
 #### Sprint 2
 
 Here are the total number of cards completed by a person during sprint 2
 
-| name                     | sprint2 completed cards |
-| -                        | :-:                     |
-| Alexander Berglund       | 2                       |
-| Rama Bito                | 1                       |
-| Anton Byström            | 12                      |
-| Sven Englsperger Raswill | 18                      |
-| total                    | 33                      |
+| name     | sprint2 completed cards |
+| -        | :-:                     |
+| albe2003 | 2                       |
+| rabi2000 | 1                       |
+| anby2001 | 12                      |
+| sven2000 | 18                      |
+| total    | 33                      |
 
 ### Based on Git
 
@@ -104,50 +116,35 @@ Here are the total number of cards completed by a person during sprint 2
 Information taken from:
   `git shortlog -sne --no-merges`
 
-| name                      | commits |
-| -                         | :-:     |
-| rabi2000@student.miun.se  | 4       |
-| anby2001@student.miun.se  | 51      |
-| sven@raswill.se           | 225     |
-| anton_bystrom@hotmail.com | 78      |
-| albe2003@student.miun.se  | 80      |
-| emsi1701@student.miun.se  | 17      |
+
+
+| name          | commits |
+| -             | :-:     |
+| rabi2000      | 4       |
+| anby2001      | 129     |
+| sven2000      | 235     |
+| albe2003      | 80      |
+| emsi1701      | 17      |
 
 ### Git Lines
 
 Information taken from command:
   `git log --author=<name> --no-merges --pretty=tformat: --numstat`
 
-| name                      | added | deleted | added - deleted | deleted / added |
-| -                         | :-:   | :-:     | :-:             | :-:             |
-| albe2003@student.miun.se  | 2437  | 1831    | 606             | 1 : 0.751334    |
-| anby2001@student.miun.se  | 1789  | 587     | 1202            | 1 : 0.328116    |
-| anton_bystrom@hotmail.com | 4145  | 2512    | 1633            | 1 : 0.606031    |
-| emsi1701@student.miun.se  | 437   | 664     | -227            | 1 : 1.51945     |
-| rabi2000@student.miun.se  | 553   | 79      | 474             | 1 : 0.142857    |
-| sven@raswill.se           | 7864  | 4603    | 3261            | 1 : 0.585326    |
+| name          | added | deleted | added - deleted | deleted / added |
+| -             | :-:   | :-:     | :-:             | :-:             |
+| albe2003      | 2437  | 1831    | 606             | 1 : 0.751334    |
+| anby2001      | 1789  | 587     | 1202            | 1 : 0.328116    |
+| anton_bystrom | 4145  | 2512    | 1633            | 1 : 0.606031    |
+| emsi1701      | 437   | 664     | -227            | 1 : 1.51945     |
+| rabi2000      | 553   | 79      | 474             | 1 : 0.142857    |
+| sven2000      | 8271  | 4876    | 3395            | 1 : 0.58953     |
+
+The reason for the strange number for emsi1701 is due to a very large removal of code of a common
+component, that everyone did, but for some reason only affected emsi. We believe this is due to his
+change being merged first.
 
 \pagebreak
-
-### Files worked on by person
-
-Alexander:
-
-
-
-Anton:
-
-
-
-Emil:
-
-
-
-Sven:
-
-
-
-Rama:
 
 ## Testing
 
@@ -158,3 +155,57 @@ second-tested again by both other developers, and by people around the developer
 
 Each feature has been developed with the heuristics in mind, and have all been discussed in relation
 to how the feature might be used by a user.
+
+We have also tested the entire application together as a group to check for any inconsitensies, and
+to ensure that the application works like we want it to. Overall we feel that we are very happy with
+our results.
+
+\pagebreak
+
+### Pages worked on by person
+
+This is not an exhaustive list, and overlap exists between the different pages.
+
+#### albe2003
+
+- Login Page
+- Organiser Frontpage
+- List of Events
+- Backend-support for the functionality of these
+
+#### anby2001
+
+- Worked on the Backend
+- Created the image-service
+- Profile-page
+- Profile editing
+- Event-page
+- Rating-page
+- Share contact-page
+- Profile-page before a meeting
+- Backend-support for the functionality.
+  - Created all profiles
+  - Handled the database
+  - Handled image-database
+
+#### emsi1701
+
+- Matchmaking-functionality
+- Login-screen functionality
+- Backend-support
+
+#### rabi2000
+
+- Register
+- Login-support
+- Organizer view of individual person
+
+#### sven2000
+
+- Organizer event-page
+- Organizer meeting-page
+- User meeting-page
+- Backend-support for the functionality
+- Handled the socket, with backend support for this
+- Worked on the backend
+- Global styling
