@@ -24,10 +24,14 @@ export class OrgMeetingPageComponent implements OnInit {
   message: string | undefined;
 
   hidden: boolean = false;
+  show: boolean = false;
 
   meetingList: Array<Meeting> | undefined;
 
   constructor(private conn: Connection, private currentRoute: ActivatedRoute) { }
+
+  showPart: Profile | undefined;
+  showPart2: Profile | undefined;
 
   /**
    * Fetches the meeting

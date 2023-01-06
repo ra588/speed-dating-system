@@ -14,6 +14,7 @@ import { DisplayEventsComponent } from './components/display-events/display-even
 import { EventPageComponent } from './components/user/event-page/event-page.component';
 import {CreateEventComponent} from "./components/organizer/create-event/create-event.component";
 import {OrgStartPageComponent} from "./components/organizer/org-start-page/org-start-page.component";
+import { ParticipantInfoComponent } from './components/organizer/participant-info/participant-info.component';
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
