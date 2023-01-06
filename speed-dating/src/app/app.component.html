@@ -1,4 +1,6 @@
-<header></header>
+<header>
+  <button *ngIf="show" (click)="back()">BACK</button>
+</header>
 <main>
   <section>
     <router-outlet></router-outlet>
