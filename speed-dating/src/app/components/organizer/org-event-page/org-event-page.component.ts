@@ -35,6 +35,7 @@ export class OrgEventPageComponent implements OnInit {
   event: Event | undefined;
   currentMeeting: Meeting | undefined;
   socket: Socket | undefined;
+
   edit: Boolean = false;
   started: boolean = false;
   beforeNext: boolean = false;
@@ -178,13 +179,17 @@ export class OrgEventPageComponent implements OnInit {
   }
 
   makeMeetings(): void {
+    if(this.event!!.meetings.length > 0) return;
     const event = this.match.matchmake(this.event!!);
     if (event)
       this.conn.postMeetings(event.meetings).subscribe({
         next: (data) => {
           event.meetings = data;
           this.conn.putEvent(event._id, event).subscribe({
-            next: (data) => (this.event = data),
+            next: (data) => {
+              this.event = data;
+              console.log(this.event)
+            },
             error: (err) => console.log(err),
           });
         },

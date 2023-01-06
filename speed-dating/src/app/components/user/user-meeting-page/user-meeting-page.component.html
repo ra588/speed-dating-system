@@ -25,7 +25,7 @@
         <p *ngIf="event?.currentStage!! > 0">
           Current stage: {{ event?.currentStage }}
         </p>
-        <p *ngIf="event?.currentStage!! <= 0">Event not started</p>
+        <p *ngIf="event?.currentStage!! < 0">Event not started</p>
       </div>
       <div class="flex">
         <button class="save" (click)="connect()">connect</button>
