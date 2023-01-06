@@ -1,10 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Meeting } from 'src/app/Interfaces/Meeting';
-import { Event } from 'src/app/Interfaces/Event';
-import { Connection } from 'src/app/service/_connections/connection';
-import { ActivatedRoute } from '@angular/router';
-import { Profile } from 'src/app/Interfaces/Profile';
-import { Observable } from 'rxjs/internal/Observable';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Meeting} from 'src/app/Interfaces/Meeting';
+import {Event} from 'src/app/Interfaces/Event';
+import {Connection} from 'src/app/service/_connections/connection';
+import {ActivatedRoute, Router} from '@angular/router';
+import {Profile} from 'src/app/Interfaces/Profile';
+import {Observable} from 'rxjs/internal/Observable';
 
 @Component({
   selector: 'app-org-meeting-page',
@@ -27,7 +27,9 @@ export class OrgMeetingPageComponent implements OnInit {
 
   meetingList: Array<Meeting> | undefined;
 
-  constructor(private conn: Connection, private currentRoute: ActivatedRoute) {}
+  constructor(private conn: Connection, private currentRoute: ActivatedRoute,
+              private router: Router) {
+  }
 
   /**
    * Fetches the meeting
@@ -91,7 +93,13 @@ export class OrgMeetingPageComponent implements OnInit {
   public temp2: Profile | undefined;
   public meetingNumber: string | undefined;
 
-  private reloadMeetings(): void {
+  public tableIndex: Number = -1;
+  public table: boolean = false;
+
+  /**
+   * Used to reload any meeting-switch-related variables
+   */
+  reloadMeetings(): void {
     this.choice1 = true;
     this.choice2 = true;
     this.temp2 = undefined;
@@ -107,28 +115,56 @@ export class OrgMeetingPageComponent implements OnInit {
   }
 
   /**
+   * Used to reset the table-information to default
+   */
+  resetTable(): void {
+    this.table = false;
+    this.tableIndex = -1;
+  }
+
+  /**
    * Used to save and change the participants
    * First checks if the first put goes through, and then does the next one
    */
   save(): void {
-    if (!this.temp2 && !this.meetingNumber) {
-      console.log(this.temp2, this.meetingNumber);
+    if (this.tableIndex != -1 && this.table) {
+      var otherMeet = this.event?.meetings.find(
+        (a) => a.table == this.tableIndex
+      );
+      if (!otherMeet) return;
+      var tempTable = otherMeet.table;
+      otherMeet.table = this.meeting!!.table;
+      this.conn.putMeeting(otherMeet._id, otherMeet).subscribe({
+        next: (data) => {
+          this.meeting!!.table = tempTable;
+          this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
+            next: () => {
+              this.changeTable();
+              this.back(true);
+            },
+            error: (err) => {
+              console.log('Could not put the meeting itself', err);
+            },
+          });
+        },
+        error: (err) => console.log('Could not put the first table', err),
+      });
+    } else if (this.temp2 && this.meetingNumber && !this.table) {
+      this.choices(this.choice1, this.choice2)?.subscribe({
+        next: () => {
+          this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
+            next: () => {
+              this.changeTable();
+              this.back(true);
+            },
+            error: (err) => {
+              console.log('Could not put the meeting itself', err);
+            },
+          });
+        },
+        error: (err) => console.log('Could not put the choices', err),
+      });
     }
-
-    this.choices(this.choice1, this.choice2).subscribe({
-      next: () => {
-        this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
-          next: () => {
-            this.changeTable();
-            this.back(true);
-          },
-          error: (err) => {
-            console.log('Could not put the meeting itself', err);
-          },
-        });
-      },
-      error: (err) => console.log('Could not put the choices', err),
-    });
   }
 
   /**
@@ -138,7 +174,7 @@ export class OrgMeetingPageComponent implements OnInit {
    * @param choice2 - is true if user1 from the other meeting is to be switch,
    *                else user2
    */
-  private choices(choice1: boolean, choice2: boolean): Observable<Meeting> {
+  private choices(choice1: boolean, choice2: boolean): Observable<Meeting> | undefined {
     let tempMeeting = this.meetingList?.find(
       (a) => a._id == this.meetingNumber
     );
@@ -146,9 +182,11 @@ export class OrgMeetingPageComponent implements OnInit {
     // Handles the active-meeting users
     if (choice1) {
       temp = this.meeting!!.user1;
+      if (temp?.sex == this.temp2?.sex) return undefined;
       this.meeting!!.user1 = this.temp2!!;
     } else {
       temp = this.meeting!!.user2;
+      if (temp?.sex == this.temp2?.sex) return undefined;
       this.meeting!!.user2 = this.temp2!!;
     }
     // handles the list-options
@@ -158,5 +196,18 @@ export class OrgMeetingPageComponent implements OnInit {
       tempMeeting!!.user2 = temp;
     }
     return this.conn.putMeeting(tempMeeting!!._id, tempMeeting!!);
+  }
+
+  onUser1Click() {
+    if (this.meeting) {
+      this.router.navigate(['/participants_info',this.meeting._id, "1"]);
+    }
+
+  }
+
+  onUser2Click() {
+    if (this.meeting) {
+      this.router.navigate(['/participants_info',this.meeting._id, "2"]);
+    }
   }
 }

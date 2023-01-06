@@ -10,8 +10,17 @@ var meetingSchema = new Schema({
     user1: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
     user2: {type: _Schema.Types.ObjectId, ref: 'Profile', required: true},
     table: Number,
-    user1Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'},
-    user2Results: {type: _Schema.Types.ObjectId, ref: 'Date-results'}
+    user1Results: {
+        shareDetails: Boolean,
+        disInterests: [String],
+        description: String
+    },
+    user2Results: {
+        shareDetails: Boolean,
+        disInterests: [String],
+        description: String
+    },
+    meetingNumber: Number
 })
 
 export default model('Meeting', meetingSchema);

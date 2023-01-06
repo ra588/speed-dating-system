@@ -1,8 +1,3 @@
-
-body {
-    text-align: center;
-}
-
 .content {
     overflow: hidden;
     display: flex;
@@ -13,7 +8,7 @@ body {
 .content div {
     flex: 1;
     width: 100%;
-    margin-bottom: 12vh;
+    margin-bottom: 6vh;
 }
 
 .content div:first-of-type {
@@ -26,6 +21,11 @@ body {
     flex: 1;
     width: 100%;
     margin-bottom: 5px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-evenly;
 }
 
 .image {
@@ -42,12 +42,7 @@ body {
 
 textarea {
     width: 90%;
-    
-}
-
-input, label, select {
-    display: block;
-    margin: auto;
+    resize: none;
 }
 
 .select {
@@ -57,10 +52,4 @@ input, label, select {
 select {
     text-transform: capitalize;
     font-size: 14px;
-}
-
-p, input{
-    text-transform: capitalize;
-    font-size: 14px;
-    text-align: center;
 }

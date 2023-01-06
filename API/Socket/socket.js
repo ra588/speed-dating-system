@@ -5,6 +5,10 @@ import eventSchema from "../modules/Event.js";
 const START = 1;
 const NEXT = 2;
 const END = 3;
+const NEW_TABLE = 4;
+const NEW_MEETING = 5;
+const BEFORE_NEXT = 6;
+const HAS_RATED = 7;
 
 /**
  * SocketHandler that handles listening to a socket
@@ -17,6 +21,7 @@ class SocketHandler {
   #server;
   #stream;
   #event;
+  #orgSocket;
 
   /**
    * Constructor for the SocketHandler
@@ -25,6 +30,16 @@ class SocketHandler {
    */
   constructor(port, event) {
     this.#port = port;
+
+    this.#server = new WebSocketServer({
+      port: this.#port,
+    })
+      .on("error", (err) => {
+        if(err.errno == -98)
+          return null;
+        console.log(err);
+      });
+
     this.#event = event;
 
     this.#connections = new Subject();
@@ -32,10 +47,6 @@ class SocketHandler {
     // this.#stream = [];
     this.#connections.subscribe((e) => this.#listenToSocket(e));
 
-    this.#server = new WebSocketServer({
-      port: this.#port,
-      // path: localWS,
-    });
   }
 
   /**
@@ -43,6 +54,7 @@ class SocketHandler {
    */
   connect() {
     this.#server.on("connection", (socket) => {
+      if (!this.#orgSocket) this.#orgSocket = socket;
       // console.log(socket);
       // this.#stream.push(socket);
       new Observable((e) => e.next(socket)).subscribe(this.#connections);
@@ -70,6 +82,36 @@ class SocketHandler {
         var new_msg = JSON.parse(msg);
         switch (new_msg.code) {
           case START:
+            eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
+              if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+              console.log(event);
+              if (event.currentStage <= 0) {
+                eventSchema
+                  .findOneAndUpdate(
+                    { _id: event._id },
+                    { currentStage: 1 },
+                    { new: true }
+                  )
+                  .exec((err, event) => {
+                    console.log(event);
+                    if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                    new_msg.stage = 1;
+                    em.next(new_msg);
+                  });
+              } else {
+                eventSchema
+                  .findOneAndUpdate(
+                    { _id: event._id },
+                    { currentStage: event.currentStage },
+                    { new: true }
+                  )
+                  .exec((err, event) => {
+                    if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
+                    new_msg.stage = event.currentStage;
+                    em.next(new_msg);
+                  });
+              }
+            });
             em.next(new_msg);
             break;
           case NEXT:
@@ -88,11 +130,23 @@ class SocketHandler {
                 });
             });
             break;
+          case BEFORE_NEXT:
+            em.next(new_msg);
+            break;
+          case HAS_RATED:
+            this.#orgSocket.send(JSON.stringify(new_msg));
+            break;
           case END:
-            eventSchema.findOne({ _id: this.#event }).exec(() => {
-              em.next(new_msg);
-              this.close();
-            });
+            eventSchema
+              .findOneAndUpdate({ _id: this.#event }, { currentStage: 0 })
+              .exec(() => {
+                em.next(new_msg);
+                this.close();
+              });
+            break;
+          case NEW_TABLE:
+          case NEW_MEETING:
+            this.#orgSocket.send(JSON.stringify(new_msg));
             break;
           default:
             em.next(new_msg);
@@ -124,17 +178,5 @@ class SocketHandler {
  *        close the socket with .terminate() and it will close the internal socket as well
  */
 export function getSocket(port, event) {
-  // const worker = new SocketHandler(port);
-  // const __filename = fileURLToPath(import.meta.url);
-  const socket = new SocketHandler(port, event);
-  // const worker = new Worker(__filename, socket.connect());
-  // worker.on("exit", (code) => {
-  //   console.log("Exit with", code)
-  //   if (code === 0) socket.close();
-  // });
-  // worker.on('error', (err) => {
-  //   console.log(err);
-  //   if (code === 0) socket.close();
-  // });
-  return socket;
+  return new SocketHandler(port, event);
 }

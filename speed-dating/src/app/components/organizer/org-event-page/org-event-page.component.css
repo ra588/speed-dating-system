@@ -26,11 +26,11 @@
   height: 5px;
 }
 
-.hidden {
-  display: none;
-  border: 1px solid green;
+.sizer {
+  width: 15vw;
 }
 
 .wrap {
   overflow-wrap: true;
 }
+

@@ -1,16 +1,14 @@
-<h2>Register Component</h2>
-
 <div class="container">
-  <h2>Register</h2>
+
 
   <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
     <!--    User Name Form Group -->
-
+    <h2>Register</h2>
     <div class="form-group">
-      <label>User Name</label>
 
       <input
         type="text"
+        placeholder="Username"
         formControlName="UserName"
         class="form-control"
         [ngClass]="{ 'is-invalid': submitted && f['UserName'].errors }"
@@ -26,10 +24,10 @@
     <!--   Name Form Group -->
 
     <div class="form-group">
-      <label> Name</label>
 
       <input
         type="text"
+        placeholder="Name"
         formControlName="Name"
         class="form-control"
         [ngClass]="{ 'is-invalid': submitted && f['Name'].errors }"
@@ -41,12 +39,11 @@
     </div>
 
     <!--   Password Form Group -->
-
     <div class="form-group">
-      <label>Password</label>
 
       <input
         type="password"
+        placeholder="Password"
         formControlName="Password"
         class="form-control"
         [ngClass]="{ 'is-invalid': submitted && f['Password'].errors }"
@@ -63,48 +60,14 @@
       </div>
     </div>
 
-    <!--    &lt;!&ndash;    Organizer Form Group &ndash;&gt;-->
 
-    <!--    <div class="form-check">-->
 
-    <!--      <label>Organizer</label>-->
-
-    <!--      <input class="form-check-input" type="radio" name="flexRadioDefault" formControlName="Organizer"-->
-
-    <!--             [ngClass]="{ 'is-invalid': submitted && f['Organizer'].errors }"/>-->
-
-    <!--      <label class="form-check-label" >-->
-
-    <!--        Organizer-->
-
-    <!--      </label>-->
-
-    <!--      <div *ngIf="submitted && f['Organizer'].errors" class="invalid-feedback">-->
-
-    <!--        <div *ngIf="f['Organizer'].errors['required']">Organizer is required</div>-->
-
-    <!--      </div>-->
-
-    <!--      <input class="form-check-input" type="radio" name="flexRadioDefault" formControlName="Organizer"-->
-
-    <!--             [ngClass]="{ 'is-invalid': submitted && f['Organizer'].errors }"/>-->
-
-    <!--      <label class="form-check-label" >-->
-
-    <!--        Not Organizer-->
-
-    <!--      </label>-->
-
-    <!--      <div *ngIf="submitted && f['Organizer'].errors" class="invalid-feedback">-->
-
-    <!--        <div *ngIf="f['Organizer'].errors['required']">Organizer is required</div>-->
-
-    <!--      </div>-->
-
-    <!--    </div>-->
 
     <div class="form-group">
       <button class="btn btn-primary">Register</button>
+      <p>If you already have an account, <a routerLink="/">sign in</a></p>
     </div>
+
+
   </form>
 </div>

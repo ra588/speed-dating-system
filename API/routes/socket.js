@@ -8,7 +8,7 @@ const placeHolder = { name: "placeholder" };
 // TODO add in more security, such as checking for if the correct person
 // closes the connection
 router
-  .route("/:eventID")
+  .route("")
   // Get a socket-number
   .get(async (req, res) => {
     if (Object.keys(socketArray).length == 0) {
@@ -21,15 +21,7 @@ router
     let socketNumber = Math.floor(Math.random() * 9000) + 1000;
     while (socketArray[socketNumber] === placeHolder)
       socketNumber = Math.floor(Math.random() * 9000) + 1000;
-    eventSchema.findOneAndUpdate(
-      { _id: req.params.eventID },
-      { socket: socketNumber },
-      (err, event) => {
-        if (err) return res.status(404).json(err);
-        socketArray[socketNumber] = placeHolder;
-        res.status(201).json({ socket: socketNumber });
-      }
-    );
+    return socketNumber;
   });
 router
   .route("/:eventID/:socket")
@@ -41,12 +33,15 @@ router
         return res.status(404).send({ err: "Need socketnumber" });
       try {
         const socket = getSocket(event.socket, event._id);
-        socketArray[req.params.socket] = socket;
-        socketArray[req.params.socket].connect();
-        console.log(socketArray)
+        if (socket) {
+          socketArray[req.params.socket] = socket;
+          socketArray[req.params.socket].connect();
+        } else {
+          socketArray[req.params.socket];
+        }
       } catch (e) {
         console.log(e);
-        return res.status(404).json({ err: "That socket is already active" })
+        return res.status(404).json({ err: "That socket is already active" });
       }
       res.status(200).json({ socket: req.params.socket });
     });
@@ -54,7 +49,7 @@ router
   // Delete a socket
   .delete((req, res) => {
     console.log(socketArray);
-    if(!socketArray[req.params.socket])
+    if (!socketArray[req.params.socket])
       return res.status(404).send({ err: "No such socket" });
     // socketArray[req.params.socket].terminate();
     socketArray[req.params.socket].close();

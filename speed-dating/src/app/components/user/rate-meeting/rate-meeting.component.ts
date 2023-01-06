@@ -1,22 +1,24 @@
-import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Profile } from 'src/app/Interfaces/Profile';
 import { Connection } from 'src/app/service/_connections/connection';
-import { DateResult } from 'src/app/Interfaces/DateResult';
+import { Meeting } from 'src/app/Interfaces/Meeting';
 
 @Component({
   selector: 'app-rate-meeting',
   templateUrl: './rate-meeting.component.html',
-  styleUrls: ['./rate-meeting.component.css']
+  styleUrls: ['./rate-meeting.component.css'],
 })
 export class RateMeetingComponent {
-  constructor(private api: Connection) { }
-
-  //dateResult
-  dateResult: DateResult | null = null;
+  constructor(private api: Connection, private route: ActivatedRoute) { }
 
   //profiles
-  currentProfile: Profile | null = null;
-  matchProfile: Profile | null = null;
+  @Input() currentProfile: Profile | null = null;
+  @Input() matchProfile: Profile | null = null;
+
+  @Input() currentMeeting: Meeting | null = null;
+
+  @Output('saved') saved: EventEmitter<boolean> = new EventEmitter();
 
   //show interests
   dislike: boolean = false;
@@ -24,22 +26,49 @@ export class RateMeetingComponent {
   //values to store in the database
   shareContact: boolean = false;
   disintrests: Array<string> = [];
-  description: string = "";
-
+  description: string = '';
 
   ngOnInit(): void {
-    // temporariy profiles that should be replaced with the
-    // current user and thier match.
+    /**
+     * by adding "/<userName>/<userName>/<meetingID>" to the route
+     * where the first user will be able to rate the second user
+     */
+    if (this.currentProfile && this.matchProfile && this.currentMeeting) {
 
-    this.api
-      .loginProfile('anton', { password: '123' })
-      .subscribe((res) => (this.currentProfile = res));
-    this.api
-      .loginProfile('petricia', { password: '123' })
-      .subscribe((res) => (this.matchProfile = res));
-
+    } else {
+      const param = this.route.snapshot.paramMap;
+      const userName1 = param.get('userName1');
+      const userName2 = param.get('userName2');
+      const meetingID = param.get('meetingID');
+      if (
+        userName1 !== null &&
+        userName2 !== null &&
+        meetingID !== null
+      ) {
+        this.api.getProfile(userName1).subscribe((res) => {
+          this.currentProfile = res;
+        });
+        this.api.getProfile(userName2).subscribe((res) => {
+          this.matchProfile = res;
+        });
+        this.api
+          .getMeeting(meetingID)
+          .subscribe((res) => (this.currentMeeting = res));
+      } else {
+        console.log('error, no profile found, running default profile');
+        this.api
+          .getProfile('anton')
+          .subscribe((res) => (this.currentProfile = res));
+        this.api
+          .getProfile('amelia')
+          .subscribe((res) => (this.matchProfile = res));
+        this.api
+          .getMeeting('6394475e504b35e613e0263b')
+          .subscribe((res) => (this.currentMeeting = res));
+      }
+    }
   }
-  
+
   /**
    * stores the interests the user did not like.
    * @param event clicked interest
@@ -55,48 +84,48 @@ export class RateMeetingComponent {
         this.disintrests.splice(index, 1);
       }
     }
-    console.log(this.disintrests);
   }
 
   // boolean if the user disliked any of the intrests
   dislikes(event: any) {
-    this.dislike = event.checked === true? true: false;
+    this.dislike = event.checked === true ? true : false;
   }
 
   // boolean if the user whant to share details
   share(event: any) {
-    this.shareContact = event.checked === true? true: false;
+    this.shareContact = event.checked === true ? true : false;
   }
 
   /**
-   * Stores the rated results
-   * updates current result if it allready exsits
-   * Stores the returned result in "this.dateResult" with _id
-   * for the result
+   * Saves the rating for the meeting
    */
   saveRating() {
     if (this.currentProfile === null) {
-      console.log("error: profile dont exists")
-    } else if (this.dateResult === null) {
-      this.dateResult = {
-        _id: "",
-        user: this.currentProfile,
-        disinterests: this.disintrests,
-        shareDetails: this.shareContact,
-        description: this.description
-      }
-      this.api.postDateResult(this.dateResult).subscribe(res => this.dateResult = res)
-      alert("Saved date description")
+      console.log('error: profile dont exists');
+    } else if (this.currentMeeting !== null) {
+      this.currentMeeting.user1Results.shareDetails = this.shareContact;
+      this.currentMeeting.user1Results.disInterests = this.disintrests;
+      this.currentMeeting.user1Results.description = this.description;
+      this.api
+        .putMeeting(this.currentMeeting._id, this.currentMeeting)
+        .subscribe();
+      this.saved.emit(true);
     } else {
-      this.dateResult = {
-        _id: this.dateResult._id,
-        user: this.currentProfile,
-        disinterests: this.disintrests,
-        shareDetails: this.shareContact,
-        description: this.description
-      }
-      this.api.putDateResult(this.dateResult._id, this.dateResult).subscribe(res => this.dateResult = res)
-      alert("Updated date description")
+      alert('No meeting exists between participants');
+      this.saved.emit(false);
     }
+  }
+
+  /**
+   * empty restore fields
+   */
+  cancel() {
+    const dislike = document.getElementById('dislike') as HTMLInputElement;
+    const contact = document.getElementById('contact') as HTMLInputElement;
+    dislike.checked = false;
+    contact.checked = false;
+    this.dislike = false;
+    this.disintrests = [];
+    this.description = '';
   }
 }
