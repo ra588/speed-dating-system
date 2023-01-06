@@ -7,7 +7,7 @@
       <input type="password" [(ngModel)]="password" placeholder="Enter Password" name="psw" required>
       <section class="button-container">
         <button class="save" type="button" (click)="loadFromDB()">Login</button>
-        <button class="save" type="button">Register</button>
+        <button class="save" type="button" [routerLink]="['/register']">Register</button>
       </section>
     </section>
   </form>
