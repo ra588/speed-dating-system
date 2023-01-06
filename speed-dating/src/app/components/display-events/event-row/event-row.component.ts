@@ -27,9 +27,8 @@ export class EventRowComponent implements OnInit {
     this.isExpanded = !this.isExpanded;
   }
 
-
   ngOnInit(): void {
-
+    console.log(this.profile)
   }
 
   /**

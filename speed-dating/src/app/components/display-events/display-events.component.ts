@@ -27,8 +27,7 @@ export class DisplayEventsComponent implements OnInit {
    */
   ngOnInit(): void {
     if (this.profile === undefined) {
-
-      const currentUser = this.route.snapshot.paramMap.get('profile');
+      const currentUser = this.route.snapshot.paramMap.get('userName');
       if (currentUser !== null) {
 
         this.connection
