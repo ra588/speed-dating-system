@@ -3,15 +3,32 @@
 ## Participants
 
 - Alexander Berglund
-  - albe2003
+  - studid:
+    - albe2003
+  - emails:
+    - albe2003@student.miun.se
 - Anton Byström
-  - anby2001
+  - studid:
+    - anby2001
+  - emails:
+    - anby2001@student.miun
+    - anton_bystrom@hotmail.com
 - Rama Bito
-  - rabi2000
+  - studid:
+    - rabi2000
+  - emails:
+    - rabi2000@student.miun.se
 - Emil Sivertsson
-  - emsi1701
+  - studid:
+    - emsi1701
+  - emails:
+    - emsi1701@student.miun.se
 - Sven Englsperger Raswill
-  - sven2000
+  - studid:
+    - sven2000
+  - emails:
+    - sven2000@student.miun.se
+    - sven@raswill.se
 
 ## Non-code participation
 
