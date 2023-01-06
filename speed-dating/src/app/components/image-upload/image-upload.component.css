@@ -20,6 +20,10 @@ image-cropper {
 input {
     display: none;
 }
+
+img {
+    background-color: #202123;
+}
   
 .image-upload-container {
     cursor: pointer;
@@ -30,9 +34,9 @@ button {
     color: white;
 }
 
-.image-upload-container {
-    cursor: pointer;
-  }
+p{
+    font-size: large;
+}
   
 .img-preview-container {
     background-color: #f7f7f7;

@@ -70,10 +70,14 @@ export class EventRowComponent implements OnInit {
     }
 
     this.event!.participants.push(this.profile!);
-
     this.connection.putEvent(this.event!._id, this.event!).subscribe(event => {
       console.log("Updated event");
-    })
+    });
+
+    this.profile!.events.push(this.event!);
+    this.connection.putProfile(this.profile!._id!, this.profile!).subscribe(profile => {
+      console.log("Added event to profile.")
+    });
   }
 
   profileExistsInEvent() {
