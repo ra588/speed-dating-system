@@ -152,7 +152,7 @@ export class OrgMeetingPageComponent implements OnInit {
         error: (err) => console.log('Could not put the first table', err),
       });
     }
-    else if (this.temp2 && this.meetingNumber && !this.table) {
+    else if (this.temp2 && this.meetingNumber) {
       this.choices(this.choice1, this.choice2)?.subscribe({
         next: () => {
           this.conn.putMeeting(this.meeting!!._id, this.meeting!!).subscribe({
