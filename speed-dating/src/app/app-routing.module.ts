@@ -12,32 +12,37 @@ import { UserMeetingPageComponent } from './components/user/user-meeting-page/us
 import { RegisterComponent } from './components/user/register/register.component'
 import { DisplayEventsComponent } from './components/display-events/display-events.component';
 import { EventPageComponent } from './components/user/event-page/event-page.component';
+import {CreateEventComponent} from "./components/organizer/create-event/create-event.component";
+import {OrgStartPageComponent} from "./components/organizer/org-start-page/org-start-page.component";
 
 const routes: Routes = [
   { path: '', component: LoginComponent },
-
   { path: 'meetingInfo', component: MeetingInfoComponent },
   { path: 'meetingInfo/:userName/:boolean', component: MeetingInfoComponent },
-
   { path: 'eventPage', component: EventPageComponent},
   { path: 'eventPage/:userName', component: EventPageComponent},
-
   { path: 'rateMeeting', component: RateMeetingComponent },
   { path: 'rateMeeting/:userName1/:userName2/:meetingID', component: RateMeetingComponent },
-  
   { path: 'myProfile', component: MyProfileComponent },
   { path: 'myProfile/:userName', component: MyProfileComponent },
-
   { path: 'shareContact', component: ShareContactComponent },
   { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
-  
   { path: 'userMeetingPage/:eventID/:userName', component: UserMeetingPageComponent },
   { path: 'orgEventPage/:eventID', component: OrgEventPageComponent },
   { path: 'orgMeetingPage/:meetingID', component: OrgMeetingPageComponent },
+  { path: 'meetingInfo/:userName1/:userName2/:meetingID/:eventID', component: MeetingInfoComponent },
+  { path: 'rateMeeting', component: RateMeetingComponent },
+  { path: 'rateMeeting/:userName1/:userName2/:meetingID/:eventID', component: RateMeetingComponent },
+  { path: 'myProfile', component: MyProfileComponent },
+  { path: 'myProfile/:userName', component: MyProfileComponent },
+  { path: 'shareContact/:userName/:eventID', component: ShareContactComponent },
+  { path: 'shareContact/:userName1/:userName2/:meetingID/:eventID', component: ShareContactComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'allEvents/:profile', component: DisplayEventsComponent },
-
   { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: 'allEvents/:profile', component: DisplayEventsComponent },
+  { path: 'createEvent/:userName', component: CreateEventComponent },
+  { path: 'tableTemplate', component: TableTemplateComponent },
+  { path: 'orgStartPage/:userName', component: OrgStartPageComponent },
 ];
 
 @NgModule({

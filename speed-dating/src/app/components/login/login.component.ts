@@ -38,11 +38,11 @@ export class LoginComponent implements OnInit {
         // If the login is successful, redirect to the right site
         if(res.organizer)
         {
-          window.location.href = 'https://www.google.com/';
+          this.route.navigate(['orgStartPage', this.profile!.userName])
         }
         else
         {
-          this.route.navigate(["eventPage/"+this.profile?.name])
+          this.route.navigate(["eventPage/"+this.profile?.userName])
         }
       }, (error) => {
         //Writing alert and showing what was wrong

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import { base64ToFile } from 'ngx-image-cropper';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { Profile } from 'src/app/Interfaces/Profile';
@@ -26,6 +26,9 @@ class ImageSnippet {
 export class ImageUploadComponent implements OnInit {
   @Input() profile: Profile | null = null; // profile
   @Output() ifCrop = new EventEmitter<boolean>(); // if image croping is active
+
+  @ViewChild("imageInput", {static: false})
+  InputVar: ElementRef | undefined;
 
   cropImage: boolean = false; // if image croping is active
   image!: ImageSnippet; // loading circle
@@ -113,12 +116,14 @@ export class ImageUploadComponent implements OnInit {
       this.imageChangedEvent.target.files[0].name,
       { type: 'image/png' })
       
-      this.onFileSelected(imageFile);
+    this.onFileSelected(imageFile);
+    this.InputVar!.nativeElement.value = "";
   }
 
   cancel() {
     this.cropImage = false;
     this.updateParent();
+    this.InputVar!.nativeElement.value = "";
   }
 
   /**
