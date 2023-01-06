@@ -63,9 +63,11 @@ export class matchmaking
                     }
             }
 
+            //clears the men array to prevent dublicates next loop
+            this.men = [];
             this.meetings.push(this.meeting);
         }
-
+        
         return event;
     }
 
