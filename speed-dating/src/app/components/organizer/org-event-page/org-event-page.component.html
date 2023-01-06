@@ -1,9 +1,11 @@
 <section class="onbottom">
   <aside [ngClass]="meeting != undefined ? ['shade'] : ''" class="formatting">
     <div class="flex">
-      <p *ngIf="event!!.currentStage > 0">Current stage: {{ event?.currentStage }}</p>
+      <p *ngIf="event!!.currentStage > 0">
+        Current stage: {{ event?.currentStage }}
+      </p>
       <p *ngIf="event!!.currentStage <= 0">Event not Started</p>
-      <br>
+      <br />
       <button
         class="save"
         *ngIf="started && beforeNext"
@@ -13,20 +15,25 @@
       </button>
       <button
         class="save"
-        *ngIf="started && !beforeNext && event!!.currentStage <= 0;"
-        (click)="nextStage();"
+        *ngIf="started && !beforeNext && event!!.currentStage <= 0"
+        (click)="nextStage()"
       >
         START MEETINGS
       </button>
       <button
         class="edit"
-        *ngIf="started && !beforeNext && event!!.currentStage > 0;"
+        *ngIf="started && !beforeNext && event!!.currentStage > 0"
         (click)="beforeNextStage(); beforeNext = true"
       >
         BEFORE NEXT
       </button>
-      <button class="save" *ngIf="!started" (click)="start()">START</button>
-      <button class="save" (click)="connect()">connect</button>
+      <button class="save" *ngIf="!started && !last" (click)="start()">
+        START
+      </button>
+      <button class="cancel" *ngIf="started && last" (click)="close()">
+        DONE
+      </button>
+      <!-- <button *ngIf="!started" class="save" (click)="connect()">connect</button> -->
       <button class="cancel" *ngIf="started" type="button" (click)="close()">
         CLOSE
       </button>
@@ -63,48 +70,22 @@
         </tr>
         <tr
           *ngFor="let profile of profiles"
-          (click)="showHide(elem)"
           class="carder"
         >
           <td class="center">{{ profile.name }}</td>
+
           <td class="center">
-            <span class="spanner">
-              <p [ngClass]="elem.id == clickedElem.id ? 'hidden' : ''">
-                Click to show
-              </p>
-              <span
-                #elem
-                [ngClass]="elem.id == clickedElem.id ? '' : 'hidden'"
-                id="{{ profile.userName }}"
-              >
-                <ul>
-                  <li>
-                    Description:
-                    <p class="wrap">
-                      {{ profile.description }}
-                    </p>
-                  </li>
-                  <li>
-                    Interests:
-                    <ul>
-                      <li *ngFor="let int of profile.interests">
-                        {{ int }}
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </span>
-            </span>
+            Table:
+            <p class="wrap">
+              {{ getCurrentTable(profile._id!!) }}
+            </p>
           </td>
         </tr>
       </table>
       <div *ngIf="beforeNext">
         <h3>Has Rated their Match</h3>
         <ol class="border">
-          <li
-            *ngFor="let str of hasRated; index as i"
-            value=""
-          >
+          <li *ngFor="let str of hasRated; index as i" value="">
             {{ str }}
           </li>
         </ol>
@@ -112,7 +93,7 @@
       <div>
         <h3>Anything that shows up here</h3>
         <p>Click to remove</p>
-        <ol class="border">
+        <ol class="border hover">
           <li
             *ngFor="let str of happenings; index as i"
             value=""

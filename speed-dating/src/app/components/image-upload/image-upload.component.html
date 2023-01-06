@@ -24,15 +24,12 @@
         </div>
     </mat-card-content>
     <mat-card-actions>
-        <button class="save" mat-button (click)="saveImage()">Save image</button>
-        <button class="cancel" mat-button (click)="cancel()">Cancel</button>
+        <button class="save" (click)="saveImage()">Save image</button>
+        <button class="cancel" (click)="cancel()">Cancel</button>
     </mat-card-actions>
 </mat-card>
 
 <div *ngIf="image" class="img-preview-container">
-    <div class="img-preview{{image.status === 'fail' ? '-error': ''}}" 
-        [ngStyle]="{'background-image': 'url(' + image.src + ')'}">
-    </div>
     <div *ngIf="image.pending" class="img-loading-overlay">
         <div class="img-spinning-circle"></div>
     </div>
