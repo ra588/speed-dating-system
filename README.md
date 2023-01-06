@@ -46,57 +46,48 @@ Total: 18
 | Emil      | 17       |
 | sven      | 17       |
 
-### Other Tasks
-
-Meeting-notes written by:
-
-| name  | # notes |
-|-------|---------|
-| anton | 10      |
-
-Cards create by:
-
-| name  | # cards |
-|-------|---------|
-| anton | 10      |
-
-\pagebreak
-
 ## Code participation
 
 ### Cards
 
-| name                     | created cards |
-| :-:                      | :-:           |
-| Reporter                 | 1             |
-| Anton Byström            | 8             |
-| Sven Englsperger Raswill | 69            |
+Here we can see the total number of cards that has been completed by any one person.
+If a card does not have a given name, then that card is for example a discussion-card.
+
+These cards have the status COMPLETED, and have been moved to the completed-queue. Different people
+have created different number of cards. As an example a patch-card that is used to quickly fix
+something that comes up during development have a very quick lifetime, and increases the number of
+cards completed.
 
 | name                     | total completed cards |
-| :-:                      | :-:                   |
-| Alexander Berglund       | 3                     |
+| -                        | :-:                   |
+| Alexander Berglund       | 4                     |
 |                          | 1                     |
 | Rama Bito                | 3                     |
-| Emil Sivertsson          | 2                     |
-| Anton Byström            | 19                    |
-| Sven Englsperger Raswill | 24                    |
+| Emil Sivertsson          | 3                     |
+| Anton Byström            | 21                    |
+| Sven Englsperger Raswill | 25                    |
 
 #### Sprint 1
 
+Here are the total number of cards completed by a person during sprint 1
+
 | name                     | sprint1 completed cards |
-| :-:                      | :-:                     |
+| -                        | :-:                     |
 | Alexander Berglund       | 2                       |
 | Rama Bito                | 2                       |
-| Emil Sivertsson          | 1                       |
+| Emil Sivertsson          | 2                       |
 | Anton Byström            | 7                       |
 | Sven Englsperger Raswill | 4                       |
 
 #### Sprint 2
 
+Here are the total number of cards completed by a person during sprint 2
+
 | name                     | sprint2 completed cards |
-| :-:                      | :-:                     |
-| Anton Byström            | 10                      |
-| Sven Englsperger Raswill | 17                      |
+| -                        | :-:                     |
+| Alexander Berglund       | 1                       |
+| Anton Byström            | 11                      |
+| Sven Englsperger Raswill | 18                      |
 
 ### Based on Git
 
@@ -106,31 +97,30 @@ Cards create by:
 
 ### Git Commits
 
-Command used
+Information taken from:
   `git shortlog -sne --no-merges`
 
-
-| name | commits done       |
-|------|--------------------|
-| 213  | theNEOkun          |
-| 132  | anton              |
-| 54   | Alexander Berglund |
-| 12   | emsi1701           |
-| 7    | Alexander          |
+| name                      | commits |
+| -                         | :-:     |
+| anby2001@student.miun.se  | 51      |
+| sven@raswill.se           | 225     |
+| anton_bystrom@hotmail.com | 76      |
+| albe2003@student.miun.se  | 79      |
+| emsi1701@student.miun.se  | 17      |
 
 ### Git Lines
 
 Information taken from command:
   `git log --author=<name> --no-merges --pretty=tformat: --numstat`
 
-| name           | added   | deleted   | added - deleted   | deleted / added   |
-| -------------- | ------- | --------- | ----------------- | ----------------- |
-| albe200        | 2042    | 1697      | 345               | 1 : 0.831048      |
-| anby2001       | 1789    | 587       | 1202              | 1 : 0.328116      |
-| anton_bystrom  | 3749    | 2306      | 1443              | 1 : 0.615097      |
-| emsi1701       | 297     | 634       | -337              | 1 : 2.13468       |
-| sven           | 7490    | 4308      | 3182              | 1 : 0.575166      |
-| rama           | 233     | 7         | 366               | 1 : 0.030034      |
+| name                      | added | deleted | added - deleted | deleted / added |
+| -                         | :-:   | :-:     | :-:             | :-:             |
+| albe2003@student.miun.se  | 2431  | 1828    | 603             | 1 : 0.751954    |
+| anby2001@student.miun.se  | 1789  | 587     | 1202            | 1 : 0.328116    |
+| anton_bystrom@hotmail.com | 4125  | 2500    | 1625            | 1 : 0.606061    |
+| emsi1701@student.miun.se  | 437   | 664     | -227            | 1 : 1.51945     |
+| sven@raswill.se           | 7705  | 4452    | 3253            | 1 : 0.577805    |
+| rabi2000@student.miun.se  | 233   | 7       | 366             | 1 : 0.030034    |
 
 \pagebreak
 
