@@ -14,7 +14,6 @@ export class ProfileImageComponent {
   constructor() { }
 
   ngOnInit(): void {
-    console.log(this.profile)
   }
 
   /**
