@@ -30,14 +30,6 @@ button {
     color: white;
 }
 
-.save {
-    background-color: #4CAF50;
-}
-
-.cancel {
-    background-color: crimson;
-}
-
 .image-upload-container {
     cursor: pointer;
   }
