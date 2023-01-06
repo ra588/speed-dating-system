@@ -20,7 +20,7 @@ export class DisplayEventsComponent implements OnInit {
   @Input() profile: Profile | undefined;
   events: Array<Event> = [];
 
-  constructor(private connection: Connection, private route: ActivatedRoute) {}
+  constructor(private connection: Connection, private route: ActivatedRoute) { }
 
   /**
    * Gets the profile of the current user as well as all the events.
@@ -29,12 +29,11 @@ export class DisplayEventsComponent implements OnInit {
     if (this.profile === undefined) {
       const currentUser = this.route.snapshot.paramMap.get('userName');
       if (currentUser !== null) {
-
         this.connection
-        .getProfile(currentUser)
-        .subscribe((profile: Profile) => {
-          this.profile = profile;
-        });
+          .getProfile(currentUser)
+          .subscribe((profile: Profile) => {
+            this.profile = profile;
+          });
       }
 
       this.connection.getEvents().subscribe((events: Array<Event>) => {

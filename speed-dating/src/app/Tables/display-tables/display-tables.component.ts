@@ -135,6 +135,8 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
    */
   private draw() {
     if (this.tables == undefined || this.context == undefined) return;
+    var i = 0;
+    this.context.font = "20px Arial"
     for (let each of this.tables.tableList) {
       if (each == undefined) continue;
       let color = !(
@@ -144,6 +146,9 @@ export class DisplayTablesComponent implements OnInit, OnChanges {
         : '#00FF00';
       this.context.fillStyle = color;
       this.context.fillRect(each.x, each.y, this.size, this.size);
+      this.context.fillStyle = '#000000';
+      this.context.fillText(i.toString(), each.x + this.size / 2, each.y + this.size / 2);
+      i++;
     }
   }
 
