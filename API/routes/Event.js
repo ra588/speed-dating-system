@@ -58,7 +58,7 @@ router.route("").post(function(req, res) {
   var newEvent = new eventSchema();
   var data = req.body.body;
 
-  eventSchema.findOne({ _id: req.params.id }, function(err, event) {
+  eventSchema.findOne({ _id: data._id }, function(err, event) {
     if (err) {
       return res.status(404).send(err);
     }
@@ -95,8 +95,8 @@ router.route("/:id").put(function(req, res) {
     width: data.tables.width,
     height: data.tables.height,
   };
-  eventSchema.findByIdAndUpdate(
-    req.params.id,
+  eventSchema.findOneAndUpdate(
+    {_id: req.params.id},
     {
       $set: {
         location: data.location,
@@ -109,6 +109,7 @@ router.route("/:id").put(function(req, res) {
     },
     function(err, event) {
       if (err) {
+        console.log(err)
         return res.status(404).send({ error: "event not found" });
       }
       return res.status(200).json(event);

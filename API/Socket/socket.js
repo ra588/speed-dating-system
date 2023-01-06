@@ -85,7 +85,7 @@ class SocketHandler {
             eventSchema.findOne({ _id: this.#event }).exec((err, event) => {
               if (err) new_msg.message += "DIFF: COULD NOT UPDATE";
               console.log(event);
-              if (event.currentStage <= 0) {
+              if (event.currentStage < 0) {
                 eventSchema
                   .findOneAndUpdate(
                     { _id: event._id },

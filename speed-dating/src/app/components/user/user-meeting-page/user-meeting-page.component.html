@@ -1,8 +1,11 @@
 <div class="view">
   <section [ngClass]="clicked || rate ? 'shade' : ''" class="onbottom">
     <aside>
-      <div>
-        <p>Current table: {{ meeting?.table?.valueOf() }}</p>
+      <div *ngIf="meeting?.table">
+        <p>Current table: {{ meeting?.table?.valueOf()!! + 1 }}</p>
+      </div>
+      <div *ngIf="!(meeting?.table)">
+        <p>No Assigned Table</p>
       </div>
       <div>
         <aside>
