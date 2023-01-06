@@ -60,12 +60,13 @@ cards completed.
 
 | name                     | total completed cards |
 | -                        | :-:                   |
-| Alexander Berglund       | 4                     |
+| Alexander Berglund       | 5                     |
 |                          | 1                     |
-| Rama Bito                | 3                     |
+| Rama Bito                | 5                     |
 | Emil Sivertsson          | 3                     |
-| Anton Byström            | 21                    |
+| Anton Byström            | 22                    |
 | Sven Englsperger Raswill | 25                    |
+| total                    | 61                    |
 
 #### Sprint 1
 
@@ -78,6 +79,7 @@ Here are the total number of cards completed by a person during sprint 1
 | Emil Sivertsson          | 2                       |
 | Anton Byström            | 7                       |
 | Sven Englsperger Raswill | 4                       |
+| total                    | 17                      |
 
 #### Sprint 2
 
@@ -85,9 +87,11 @@ Here are the total number of cards completed by a person during sprint 2
 
 | name                     | sprint2 completed cards |
 | -                        | :-:                     |
-| Alexander Berglund       | 1                       |
-| Anton Byström            | 11                      |
+| Alexander Berglund       | 2                       |
+| Rama Bito                | 1                       |
+| Anton Byström            | 12                      |
 | Sven Englsperger Raswill | 18                      |
+| total                    | 33                      |
 
 ### Based on Git
 
@@ -102,10 +106,11 @@ Information taken from:
 
 | name                      | commits |
 | -                         | :-:     |
+| rabi2000@student.miun.se  | 4       |
 | anby2001@student.miun.se  | 51      |
 | sven@raswill.se           | 225     |
-| anton_bystrom@hotmail.com | 76      |
-| albe2003@student.miun.se  | 79      |
+| anton_bystrom@hotmail.com | 78      |
+| albe2003@student.miun.se  | 80      |
 | emsi1701@student.miun.se  | 17      |
 
 ### Git Lines
@@ -115,12 +120,12 @@ Information taken from command:
 
 | name                      | added | deleted | added - deleted | deleted / added |
 | -                         | :-:   | :-:     | :-:             | :-:             |
-| albe2003@student.miun.se  | 2431  | 1828    | 603             | 1 : 0.751954    |
+| albe2003@student.miun.se  | 2437  | 1831    | 606             | 1 : 0.751334    |
 | anby2001@student.miun.se  | 1789  | 587     | 1202            | 1 : 0.328116    |
-| anton_bystrom@hotmail.com | 4125  | 2500    | 1625            | 1 : 0.606061    |
+| anton_bystrom@hotmail.com | 4145  | 2512    | 1633            | 1 : 0.606031    |
 | emsi1701@student.miun.se  | 437   | 664     | -227            | 1 : 1.51945     |
-| sven@raswill.se           | 7705  | 4452    | 3253            | 1 : 0.577805    |
-| rabi2000@student.miun.se  | 233   | 7       | 366             | 1 : 0.030034    |
+| rabi2000@student.miun.se  | 553   | 79      | 474             | 1 : 0.142857    |
+| sven@raswill.se           | 7864  | 4603    | 3261            | 1 : 0.585326    |
 
 \pagebreak
 
