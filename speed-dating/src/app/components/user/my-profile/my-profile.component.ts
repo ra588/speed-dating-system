@@ -60,8 +60,10 @@ export class MyProfileComponent implements OnInit {
     const index = this.intrests.indexOf(intres, 0)
     if (this.intrests.length < 3 && index === -1) {
       this.intrests.push(intres)
+    } else if (this.intrests.length >= 3){
+      alert("You already got 3 interests click on a interest to remove it")
     } else {
-      alert("You already got this intres")
+      alert("You already got this interest")
     }
   }
 

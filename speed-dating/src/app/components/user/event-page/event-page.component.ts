@@ -27,7 +27,7 @@ export class EventPageComponent {
    * routes to the users profile page
    */
   viewProfile() {
-    this.route.navigate(["myProfile/"+this.profile?.name])
+    this.route.navigate(["myProfile/"+this.profile?.userName])
   }
 
   /**
@@ -42,7 +42,7 @@ export class EventPageComponent {
    * @param profile profile
    */
   checkoutProfile(profile: Profile) {
-    this.route.navigate(["meetingInfo/"+profile.name+"/true"])
+    this.route.navigate(["meetingInfo/"+profile.userName+"/true"])
   }
 
   /**

@@ -24,20 +24,21 @@
         </div>
       </div>
       <div *ngIf="!ifCrop" class="intrests">
-        <label *ngIf="edit" class="select"
-          >Select a maximum of 3 intrests:
+        <label *ngIf="edit && intrests.length < 3" class="select"
+          >Select a maximum of 3 interests:
           <select
             name="intres"
             id="intres"
             #intres
             (change)="onSelected(intres.value)"
           >
-            <option default>Select your intrest</option>
+            <option default>Select your interest</option>
             <option *ngFor="let i of allIntrests" value="{{ i }}">
               {{ i }}
             </option>
           </select>
         </label>
+        <label *ngIf="edit && intrests.length >= 3">Click to remove a interest</label>
         <app-interests
           (click)="chosenIntrests($event)"
           [profile]="profile!"
