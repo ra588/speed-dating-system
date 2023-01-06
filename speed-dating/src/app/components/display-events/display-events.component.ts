@@ -18,7 +18,6 @@ import { Profile } from '../../Interfaces/Profile';
 export class DisplayEventsComponent implements OnInit {
   header: string = 'Upcoming events';
   @Input() profile: Profile | undefined;
-  // @Input() credentials: string = "";
   events: Array<Event> = [];
 
   constructor(private connection: Connection, private route: ActivatedRoute) {}
@@ -31,14 +30,14 @@ export class DisplayEventsComponent implements OnInit {
 
       const currentUser = this.route.snapshot.paramMap.get('profile');
       if (currentUser !== null) {
-        
+
         this.connection
         .getProfile(currentUser)
         .subscribe((profile: Profile) => {
           this.profile = profile;
         });
       }
-      
+
       this.connection.getEvents().subscribe((events: Array<Event>) => {
         this.events = events;
         this.events.sort(this.compareDates);
@@ -49,6 +48,11 @@ export class DisplayEventsComponent implements OnInit {
         this.events.sort(this.compareDates);
       });
     }
+
+    this.connection.getEvents().subscribe((events: Array<Event>) => {
+      this.events = events;
+      this.events.sort(this.compareDates);
+    });
   }
 
   /**

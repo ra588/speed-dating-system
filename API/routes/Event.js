@@ -63,15 +63,15 @@ router.route("").post(function(req, res) {
       return res.status(404).send(err);
     }
     if (event === null) {
-      newEvent.location = data.Location;
+      newEvent.location = data.location;
       newEvent.organizer = data.organizer;
       newEvent.map = data.map;
       newEvent.date = data.date;
       newEvent.participants = data.participants;
       newEvent.currentStage = 0;
-      newEvent.socket = 0;
+      newEvent.socket = data.socket;
       newEvent.meetings = data.meetings;
-      newEvent.tables = date.tables;
+      newEvent.tables = data.tables;
 
       newEvent.save(function(err) {
         if (err) {
