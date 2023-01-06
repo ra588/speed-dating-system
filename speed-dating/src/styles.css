@@ -48,6 +48,7 @@ img {
 }
 
 input[type="text"],
+input[type="number"],
 input[type="password"] {
   /* width: 30%; */
   padding: 6px 10px;
@@ -80,6 +81,15 @@ button {
   justify-content: space-evenly;
 }
 
+button[disabled] {
+  /* Style for disabled button */
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  border: none;
+  border-radius: 5px;
+}
+
 /* Add a hover effect for buttons */
 button:hover {
   opacity: 0.8;
@@ -90,6 +100,10 @@ button:hover {
 textarea {
   background-color: #202123;
   color: white;
+}
+
+button[disabled]:hover {
+  cursor: not-allowed;
 }
 
 .edit {

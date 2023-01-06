@@ -35,7 +35,9 @@ import { MyProfileComponent } from './components/user/my-profile/my-profile.comp
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { UserMeetingPageComponent } from './components/user/user-meeting-page/user-meeting-page.component';
 import { OrgMeetingPageComponent } from './components/organizer/org-meeting-page/org-meeting-page.component';
+import { CreateEventComponent } from './components/organizer/create-event/create-event.component';
 import { EventPageComponent } from './components/user/event-page/event-page.component';
+import { OrgStartPageComponent } from "./components/organizer/org-start-page/org-start-page.component";
 
 @NgModule({
   declarations: [
@@ -60,6 +62,7 @@ import { EventPageComponent } from './components/user/event-page/event-page.comp
     ShareContactComponent,
     ShowMatchesComponent,
     RateMeetingComponent,
+    OrgStartPageComponent,
     MyProfileComponent,
     DisplayEventsComponent,
     ChunkPipe,
@@ -68,6 +71,7 @@ import { EventPageComponent } from './components/user/event-page/event-page.comp
     ShareContactComponent,
     ShowMatchesComponent,
     UserMeetingPageComponent,
+    CreateEventComponent,
     EventPageComponent,
   ],
   providers: [],
