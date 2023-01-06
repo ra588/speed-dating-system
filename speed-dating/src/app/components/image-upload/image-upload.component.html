@@ -1,6 +1,6 @@
 <div class="top"></div>
 <label class="image-upload-container btn btn-bwm">
-    <button *ngIf="!profile">Select Image</button>
+    Upload image
     <img *ngIf="profile && !cropImage" class="img-preview" [src]="profile.picture">
     <img *ngIf="cropImage && croppedImage" class="croped" [src]="croppedImage">
     <input #imageInput 
