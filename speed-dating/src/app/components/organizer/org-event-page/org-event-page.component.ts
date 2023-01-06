@@ -10,6 +10,7 @@ import { Tables } from 'src/app/Tables/Tables';
 import { Codes } from 'src/app/service/Socket/Codes';
 import { Location } from '@angular/common';
 import { Meeting } from 'src/app/Interfaces/Meeting';
+import { matchmaking } from 'src/app/matchmaking';
 
 const baseMessage: Message = {
   name: 'placeholder',
@@ -106,7 +107,8 @@ export class OrgEventPageComponent implements OnInit {
     private conn: Connection,
     private currentRoute: ActivatedRoute,
     private router: Router,
-    private location: Location
+    private location: Location,
+    private match: matchmaking,
   ) {}
 
   ngOnInit(): void {
@@ -173,6 +175,10 @@ export class OrgEventPageComponent implements OnInit {
    */
   close(): void {
     this.socket?.endMeeting(baseMessage);
+  }
+
+  makeMeetings(): void {
+    this.event = this.match.matchmake(this.event!!);
   }
 
   /**

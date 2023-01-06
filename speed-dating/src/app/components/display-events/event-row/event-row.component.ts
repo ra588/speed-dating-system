@@ -28,7 +28,6 @@ export class EventRowComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.profile)
   }
 
   /**
@@ -55,6 +54,10 @@ export class EventRowComponent implements OnInit {
 
   onEditEventClick(eventID: string) {
     this.router.navigate(['/orgEventPage', eventID]);
+  }
+
+  goToEvent():void {
+    this.router.navigate([`/userMeetingPage/${this.event?._id}/${this.profile?.userName}`])
   }
 
   onJoinEventClick() {

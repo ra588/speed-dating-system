@@ -40,7 +40,7 @@ const routes: Routes = [
   { path: 'shareContact/:userName1/:userName2/:meetingID/:eventID', component: ShareContactComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
-  { path: 'allEvents/:profile', component: DisplayEventsComponent },
+  { path: 'allEvents/:userName', component: DisplayEventsComponent },
   { path: 'createEvent/:userName', component: CreateEventComponent },
   { path: 'tableTemplate', component: TableTemplateComponent },
   { path: 'orgStartPage/:userName', component: OrgStartPageComponent },

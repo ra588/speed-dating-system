@@ -2,7 +2,11 @@ import { Connection } from "./service/_connections/connection";
 import { Profile } from './Interfaces/Profile';
 import { Event } from "./Interfaces/Event";
 import { Meeting } from './Interfaces/Meeting';
+import { Injectable } from "@angular/core";
 
+@Injectable({
+    providedIn: 'root'
+})
 export class matchmaking
 {
     constructor(private connection: Connection){}

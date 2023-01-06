@@ -15,11 +15,15 @@
       </button>
       <button
         class="save"
-        *ngIf="started && !beforeNext && event!!.currentStage <= 0"
+        *ngIf="event!!.meetings.length > 0 && started && !beforeNext && event!!.currentStage <= 0"
         (click)="nextStage()"
       >
         START MEETINGS
       </button>
+      <button 
+        *ngIf="event!!.meetings.length <= 0"
+        (click)="makeMeetings()"
+        >MAKE MEETINGS</button>
       <button
         class="edit"
         *ngIf="started && !beforeNext && event!!.currentStage > 0"
