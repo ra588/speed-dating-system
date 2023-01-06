@@ -24,9 +24,6 @@ export class ParticipantInfoComponent implements OnInit {
   user1_Description: string = '';
   user2_Description: string = '';
 
-
-
-
   constructor(
     private connection: Connection,
     private currentRoute: ActivatedRoute
@@ -38,8 +35,6 @@ export class ParticipantInfoComponent implements OnInit {
     this.getUserNumber();
 
   }
-
-
 
   getMeetingInfo() {
     const param = this.currentRoute.snapshot.paramMap;
